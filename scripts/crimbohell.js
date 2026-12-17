@@ -3587,6 +3587,7 @@ var POI_TYPES = [
   "Tub",
   "Helletype Terminal"
 ];
+var PILE_RESIST_PREF = "crimbo26PileResist";
 var HellLabyrinth = /* @__PURE__ */ (function() {
   function HellLabyrinth2() {
     _classCallCheck4(this, HellLabyrinth2);
@@ -3616,6 +3617,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       "used",
       []
     );
+    _defineProperty4(this, "pileResist", /* @__PURE__ */ new Map());
     _defineProperty4(
       this,
       "stopAtTurn",
@@ -3683,10 +3685,16 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
   } }, { key: "getRooms", value: function getRooms() {
     var rooms = _toConsumableArray4(this.rooms.values());
-    rooms.sort((a, b) => {
-      return this.getX(b) + this.getY(b) - (this.getX(a) + this.getY(a));
-    });
+    rooms.sort((a, b) => this.getMinResist(b) - this.getMinResist(a));
     return rooms;
+  } }, { key: "getMinResist", value: function getMinResist(room) {
+    var known = this.pileResist.get(this.getPos(room));
+    if (known !== void 0) {
+      return known;
+    }
+    return Math.round(
+      (Math.abs(this.getX(room)) + Math.abs(this.getY(room))) / 45
+    );
   } }, { key: "getX", value: function getX(room) {
     return room[0] % 1333 - 666;
   } }, {
@@ -3913,10 +3921,11 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       false
     );
     if (!(0, import_kolmafia6.handlingChoice)()) {
-      var requires = page.match(/\((requires \d+ [a-zA-Z ]+)\)/);
+      var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
       var name = this.getPoiName(room).replace(/^(A|An|The) /, "");
       var reason = `No choice at ${this.getPos(room)}? You likely failed a ${ELEMENTS[room[1] & 7]} resistance test.`;
       if (requires) {
+        this.pileResist.set(this.getPos(room), parseInt(requires[2]));
         reason = `The <font color="${ELEMENT_COLORS[ELEMENTS[room[1] & 7]]}">${name}</font> at ${this.getPos(room)} ${requires[1]}`;
       } else if ((0, import_kolmafia6.myAdventures)() <= 0) {
         reason = `${name} has no choice at ${this.getPos(room)}, <font color="red">NOTE: You're out of adventures.</font>`;
@@ -3941,6 +3950,23 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
     (0, import_kolmafia6.visitUrl)("crimbo26.php?action=leave", false);
   } }, { key: "visitPois", value: function visitPois(targets) {
+    var _iterator5 = _createForOfIteratorHelper5((0, import_kolmafia6.getProperty)(PILE_RESIST_PREF).split(",")), _step5;
+    try {
+      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
+        var entry = _step5.value;
+        var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray3(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
+        var _room = this.rooms.get(
+          (parseInt(y) + 666) * 1333 + parseInt(x) + 666
+        );
+        if (_room && !this.isUsed(_room)) {
+          this.pileResist.set(`${x},${y}`, parseInt(resist));
+        }
+      }
+    } catch (err) {
+      _iterator5.e(err);
+    } finally {
+      _iterator5.f();
+    }
     var poiNames = _toConsumableArray4(
       new Set(
         this.getRooms().filter((room2) => room2[3] !== 10).map((room2) => this.getPoiName(room2))
@@ -3948,12 +3974,12 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     ).filter((poi) => poi !== "");
     var wanted = [];
     var failed = false;
-    var _iterator5 = _createForOfIteratorHelper5(
+    var _iterator6 = _createForOfIteratorHelper5(
       targets
-    ), _step5;
+    ), _step6;
     try {
       var _loop2 = function _loop22() {
-        var target = _step5.value;
+        var target = _step6.value;
         var search = ` ${target.toLowerCase().trim()} `;
         var matches = poiNames.filter(
           (poi) => ` ${poi.toLowerCase()} `.includes(search)
@@ -3972,13 +3998,13 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
           );
         }
       };
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
+      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
         if (_loop2()) continue;
       }
     } catch (err) {
-      _iterator5.e(err);
+      _iterator6.e(err);
     } finally {
-      _iterator5.f();
+      _iterator6.f();
     }
     if (failed) {
       (0, import_kolmafia6.printHtml)(
@@ -3988,18 +4014,49 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       );
       return;
     }
-    var _iterator6 = _createForOfIteratorHelper5(
+    var toVisit = [];
+    var skipped = [];
+    var _iterator7 = _createForOfIteratorHelper5(
       this.getRooms()
-    ), _step6;
+    ), _step7;
     try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-        var room = _step6.value;
-        if (!wanted.includes(this.getPoiName(room))) {
+      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
+        var _room2 = _step7.value;
+        if (!wanted.includes(this.getPoiName(_room2))) {
           continue;
         }
-        if (this.isUsed(room) || this.isLocked(room)) {
+        if (this.isUsed(_room2) || this.isLocked(_room2)) {
           continue;
         }
+        var element = ELEMENTS[_room2[1] & 7];
+        var _resist = (0, import_kolmafia6.numericModifier)(`${element} Resistance`);
+        if (_room2[3] === 7 && _resist < this.getMinResist(_room2)) {
+          skipped.push(
+            `<font color="gray">Skipping ${this.getPoiName(_room2)} at ${this.getPos(_room2)}, needs at least <font color="${ELEMENT_COLORS[element]}">${this.getMinResist(_room2)} ${element} resistance</font>, you have ${_resist}</font>`
+          );
+          continue;
+        }
+        toVisit.push(_room2);
+      }
+    } catch (err) {
+      _iterator7.e(err);
+    } finally {
+      _iterator7.f();
+    }
+    if (skipped.length > 10) {
+      skipped.splice(
+        5,
+        skipped.length - 10,
+        `<font color="gray">(${skipped.length - 10} piles skipped...)</font>`
+      );
+    }
+    for (var _i3 = 0, _skipped = skipped; _i3 < _skipped.length; _i3++) {
+      var line = _skipped[_i3];
+      (0, import_kolmafia6.printHtml)(line);
+    }
+    try {
+      for (var _i4 = 0, _toVisit = toVisit; _i4 < _toVisit.length; _i4++) {
+        var room = _toVisit[_i4];
         if ((0, import_kolmafia6.myAdventures)() <= 0) {
           (0, import_kolmafia6.print)(`Not continuing, you're out of adventures.`, "red");
           return;
@@ -4010,10 +4067,14 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         }
         this.visitPoi(room);
       }
-    } catch (err) {
-      _iterator6.e(err);
     } finally {
-      _iterator6.f();
+      (0, import_kolmafia6.setProperty)(
+        PILE_RESIST_PREF,
+        _toConsumableArray4(this.pileResist).map((_ref) => {
+          var _ref2 = _slicedToArray3(_ref, 2), pos = _ref2[0], resist2 = _ref2[1];
+          return `${pos.replace(",", ":")}:${resist2}`;
+        }).join(",")
+      );
     }
   } }, { key: "dumpRooms", value: function dumpRooms() {
     var lines = [
@@ -4022,12 +4083,12 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       "# used: you already did this POI",
       "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
     ];
-    var _iterator7 = _createForOfIteratorHelper5(
+    var _iterator8 = _createForOfIteratorHelper5(
       this.getRooms()
-    ), _step7;
+    ), _step8;
     try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        var room = _step7.value;
+      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
+        var room = _step8.value;
         var fields = [
           room[0],
           this.getX(room),
@@ -4045,9 +4106,9 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         lines.push(fields.join("	"));
       }
     } catch (err) {
-      _iterator7.e(err);
+      _iterator8.e(err);
     } finally {
-      _iterator7.f();
+      _iterator8.f();
     }
     (0, import_kolmafia6.bufferToFile)(`${lines.join("\n")}
 `, "crimbo26_poi_dump.tsv");
