@@ -23,7 +23,9 @@ __export(index_exports, {
   main: () => main
 });
 module.exports = __toCommonJS(index_exports);
-var import_kolmafia8 = require("kolmafia");
+
+// src/actions/farm.ts
+var import_kolmafia10 = require("kolmafia");
 
 // node_modules/libram/dist/combat.js
 var import_kolmafia5 = require("kolmafia");
@@ -2836,391 +2838,6 @@ function maximizeCached(objectives) {
   return result;
 }
 
-// src/data.ts
-var ELEMENTS = [
-  "",
-  "physical",
-  "hot",
-  "cold",
-  "stench",
-  "spooky",
-  "sleaze"
-];
-var ELEMENT_COLORS = {
-  physical: "gray",
-  hot: "red",
-  cold: "cyan",
-  stench: "green",
-  spooky: "gray",
-  sleaze: "purple"
-};
-var WORDS = {
-  all_3: [
-    "abattoir",
-    "bordello",
-    "casino",
-    "dungeon",
-    "edifice",
-    "fortress",
-    "gazebo",
-    "henge",
-    "igloo",
-    "jail",
-    "kiosk",
-    "library",
-    "museum",
-    "nursery",
-    "orphanage",
-    "prison",
-    "quarry",
-    "restaurant",
-    "spire",
-    "theater",
-    "undercroft",
-    "vault",
-    "windmill",
-    "xylophone-Store",
-    "yurt",
-    "ziggurat"
-  ],
-  physical_1: [
-    "awful",
-    "bestial",
-    "calamitous",
-    "detestable",
-    "evil",
-    "fiendish",
-    "grody",
-    "horrible",
-    "insufferable",
-    "junk-Cluttered",
-    "karmic",
-    "loathsome",
-    "malignant",
-    "nasty",
-    "obscene",
-    "pernicious",
-    "quiet",
-    "ruined",
-    "scary",
-    "terrible",
-    "uninviting",
-    "vexatious",
-    "wretched",
-    "x-Shaped",
-    "yawning",
-    "zero-Fun"
-  ],
-  hot_1: [
-    "ashen",
-    "blazing",
-    "charred",
-    "diabolical",
-    "exothermic",
-    "fiery",
-    "gas-Fired",
-    "hot",
-    "ignited",
-    "jungle-Hot",
-    "kindled",
-    "lava-Soaked",
-    "molten",
-    "nuclear",
-    "overheated",
-    "pyroclastic",
-    "qibli-Temperature",
-    "red-Hot",
-    "scalding",
-    "tandoori",
-    "unquenchable",
-    "volcanic",
-    "white-Hot",
-    "xerothermic",
-    "yellow-Hot",
-    "zoroastrian"
-  ],
-  cold_1: [
-    "arctic",
-    "boreal",
-    "chilling",
-    "deep-Frozen",
-    "endothermic",
-    "frigid",
-    "glacial",
-    "hypothermic",
-    "icy",
-    "j\xF6kulhlaupian",
-    "klondikesque",
-    "low-Temperature",
-    "mid-Winter",
-    "nippy",
-    "overcooled",
-    "polar",
-    "quite-Cold",
-    "refrigerated",
-    "snowy",
-    "tundral",
-    "unheated",
-    "very-Cold",
-    "winter",
-    "xenon-Cooled",
-    "yakhch\u0101l-Temperature",
-    "zero-Degree"
-  ],
-  stench_1: [
-    "acrid",
-    "bilious",
-    "contaminated",
-    "dirty",
-    "effluvious",
-    "feculent",
-    "grody",
-    "hurl-Inducing",
-    "impure",
-    "jungle-Scented",
-    "kimchi-Scented",
-    "leprous",
-    "miasmatic",
-    "noisome",
-    "odoriferous",
-    "putrescent",
-    "queasiness-Inducing",
-    "rancid",
-    "stinking",
-    "toxic",
-    "unclean",
-    "vile",
-    "worm-Ridden",
-    "xylene-Stinking",
-    "yeasty",
-    "zoo-Scented"
-  ],
-  spooky_1: [
-    "abandoned",
-    "bloodstained",
-    "creepy",
-    "dreadful",
-    "eldritch",
-    "frightening",
-    "ghoulish",
-    "haunted",
-    "ill-omened",
-    "jinxed",
-    "keening",
-    "lightless",
-    "macabre",
-    "nightmarish",
-    "ominous",
-    "paranormal",
-    "quaking",
-    "ruined",
-    "sinister",
-    "terrifying",
-    "uncanny",
-    "voodoo",
-    "witchy",
-    "x-Rayed-Bones",
-    "yawning",
-    "zombie"
-  ],
-  sleaze_1: [
-    "adulterous",
-    "burlesque",
-    "clandestine",
-    "deviant",
-    "embarrassing",
-    "fetishistic",
-    "greasy",
-    "hedonistic",
-    "indecent",
-    "juicy",
-    "kinky",
-    "lurid",
-    "moist",
-    "naughty",
-    "oleaginous",
-    "profane",
-    "quasi-Pornographic",
-    "raunchy",
-    "sordid",
-    "tawdry",
-    "unwholesome",
-    "venal",
-    "wanton",
-    "x-Rated",
-    "yielding",
-    "zipperless"
-  ],
-  physical_2: [
-    "angst",
-    "blood",
-    "culling",
-    "demon",
-    "evil",
-    "flensing",
-    "ghoul",
-    "horror",
-    "injustice",
-    "judgment",
-    "kitsch",
-    "ligament",
-    "murder",
-    "non-Pleasant",
-    "oblivion",
-    "prison",
-    "quisling's",
-    "rending",
-    "sacrifice",
-    "torture",
-    "ugliness",
-    "vivisection",
-    "wasting",
-    "x-Ray",
-    "yucky-Looking",
-    "zealot's"
-  ],
-  hot_2: [
-    "arson",
-    "blaze",
-    "conflagration",
-    "dutch-Oven",
-    "eruption",
-    "flame",
-    "gasoline",
-    "heatstroke",
-    "ignition",
-    "jet-Fuel",
-    "kerosene",
-    "lava",
-    "magma",
-    "napalm",
-    "oven",
-    "pyre",
-    "quicklime",
-    "radiation",
-    "sauna",
-    "thermite",
-    "uranium",
-    "volcano",
-    "woodfire",
-    "xylophone-Burning",
-    "yule-Log",
-    "zinc-Smelting"
-  ],
-  cold_2: [
-    "avalanche",
-    "bone-Chilling",
-    "cryogenics",
-    "dry-Ice",
-    "evaporative-Cooling",
-    "frost",
-    "glacier",
-    "hoarfrost",
-    "ice",
-    "j\xF6kulhlaup",
-    "kelvin(0)",
-    "leg-Freezing",
-    "mistral",
-    "numbing",
-    "overcooling",
-    "permafrost",
-    "quick-Freeze",
-    "refrigerator",
-    "snow",
-    "torpor",
-    "unwarming",
-    "vein-Freezing",
-    "winter",
-    "xylophone-Chilling",
-    "yeti's",
-    "zamboni"
-  ],
-  stench_2: [
-    "armpit",
-    "belch",
-    "crud",
-    "dung",
-    "effluent",
-    "flatus",
-    "gunk",
-    "halitosis",
-    "ichor",
-    "jenkem",
-    "kitchen-Waste",
-    "latrine",
-    "manure",
-    "nausea",
-    "odor",
-    "putrefaction",
-    "queasiness",
-    "rot",
-    "stink",
-    "trash",
-    "urine",
-    "vomit",
-    "waste",
-    "xenocoprophagy",
-    "yuckiness",
-    "zymurgy"
-  ],
-  spooky_2: [
-    "apparition",
-    "bone",
-    "corpse",
-    "death",
-    "evil",
-    "funeral",
-    "grave",
-    "hag's",
-    "idolatry",
-    "jack-O-Lantern",
-    "knucklebone",
-    "lich's",
-    "mortuary",
-    "necromancer's",
-    "occult",
-    "poltergeist",
-    "quiet(Eerily)",
-    "revenant's",
-    "shadow",
-    "terror",
-    "undead",
-    "vampire's",
-    "wraith",
-    "xenoglossia",
-    "yellowed-Bone",
-    "zombie"
-  ],
-  sleaze_2: [
-    "aphrodisiac",
-    "butter",
-    "courtesan's",
-    "debauchery",
-    "exploitation",
-    "fishnet",
-    "grease",
-    "hookup",
-    "innuendo",
-    "jiggle",
-    "kissing",
-    "lubrication",
-    "makeout",
-    "nudity",
-    "oleomargarine",
-    "pomade",
-    "quivering",
-    "reprobate's",
-    "sebum",
-    "triglyceride",
-    "underwear",
-    "va-Va-Va-Voom",
-    "waterbed",
-    "xenophile's",
-    "yak-Butter",
-    "zoot-Suit"
-  ]
-};
-
 // src/GrimArgs.ts
 var import_kolmafia7 = require("kolmafia");
 function _toConsumableArray5(r) {
@@ -4139,120 +3756,7 @@ var CommandParser = /* @__PURE__ */ (function() {
   } }]);
 })();
 
-// src/index.ts
-function _slicedToArray4(r, e) {
-  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray7(r, e) || _nonIterableRest4();
-}
-function _nonIterableRest4() {
-  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArrayLimit4(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
-  if (null != t) {
-    var e, n, i, a, o = [], u = true, f = false;
-    try {
-      if (i = (t = t.call(r)).next, 0 === l) {
-        if (Object(t) !== t) return;
-        u = false;
-      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
-    } catch (r2) {
-      f = true, n = r2;
-    } finally {
-      try {
-        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
-      } finally {
-        if (f) throw n;
-      }
-    }
-    return o;
-  }
-}
-function _toConsumableArray6(r) {
-  var a = _iterableToArray6(r);
-  return a === r ? _arrayLikeToArray7(r) : a || _unsupportedIterableToArray7(r) || _nonIterableSpread6();
-}
-function _nonIterableSpread6() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArray6(r) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-  if (null != e) {
-    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
-    return o;
-  }
-}
-function _createForOfIteratorHelper6(r, t) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray7(r)) || t && r && "number" == typeof r.length) {
-      e && (r = e);
-      var _n = 0, F = function F2() {
-      };
-      return { s: F, n: function n() {
-        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
-      }, e: function e2(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, i = false;
-  return { s: function s() {
-    e = e.call(r);
-  }, n: function n() {
-    var r2 = e.next();
-    return a = r2.done, r2;
-  }, e: function e2(r2) {
-    i = true, o = r2;
-  }, f: function f() {
-    try {
-      if (!a) {
-        var r2 = e.return;
-        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
-      }
-    } finally {
-      if (i) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray7(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray7(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray7(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function _classCallCheck6(a, o) {
-  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
-}
-function _defineProperties6(e, r) {
-  for (var t = 0; t < r.length; t++) {
-    var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey6(o.key), o);
-  }
-}
-function _createClass6(e, r, t) {
-  return r && _defineProperties6(e.prototype, r), t && _defineProperties6(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
-}
-function _defineProperty6(e, r, t) {
-  return (r = _toPropertyKey6(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
-}
-function _toPropertyKey6(t) {
-  var i = _toPrimitive6(t, "string");
-  return "symbol" == typeof i ? i : i + "";
-}
-function _toPrimitive6(t, e) {
-  if ("object" != typeof t && "function" != typeof t || !t) return t;
-  for (var i, o, r = _toPrimitive6.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
-  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
-}
+// src/args.ts
 var args = Args.create(
   "crimbo_26",
   `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options`,
@@ -4301,6 +3805,414 @@ var args = Args.create(
     })
   }
 );
+
+// src/gamedata/data.ts
+var ELEMENTS = [
+  "",
+  "physical",
+  "hot",
+  "cold",
+  "stench",
+  "spooky",
+  "sleaze"
+];
+var ELEMENT_COLORS = {
+  physical: "gray",
+  hot: "red",
+  cold: "cyan",
+  stench: "green",
+  spooky: "gray",
+  sleaze: "purple"
+};
+var WORDS = {
+  all_3: [
+    "abattoir",
+    "bordello",
+    "casino",
+    "dungeon",
+    "edifice",
+    "fortress",
+    "gazebo",
+    "henge",
+    "igloo",
+    "jail",
+    "kiosk",
+    "library",
+    "museum",
+    "nursery",
+    "orphanage",
+    "prison",
+    "quarry",
+    "restaurant",
+    "spire",
+    "theater",
+    "undercroft",
+    "vault",
+    "windmill",
+    "xylophone-Store",
+    "yurt",
+    "ziggurat"
+  ],
+  physical_1: [
+    "awful",
+    "bestial",
+    "calamitous",
+    "detestable",
+    "evil",
+    "fiendish",
+    "grody",
+    "horrible",
+    "insufferable",
+    "junk-Cluttered",
+    "karmic",
+    "loathsome",
+    "malignant",
+    "nasty",
+    "obscene",
+    "pernicious",
+    "quiet",
+    "ruined",
+    "scary",
+    "terrible",
+    "uninviting",
+    "vexatious",
+    "wretched",
+    "x-Shaped",
+    "yawning",
+    "zero-Fun"
+  ],
+  hot_1: [
+    "ashen",
+    "blazing",
+    "charred",
+    "diabolical",
+    "exothermic",
+    "fiery",
+    "gas-Fired",
+    "hot",
+    "ignited",
+    "jungle-Hot",
+    "kindled",
+    "lava-Soaked",
+    "molten",
+    "nuclear",
+    "overheated",
+    "pyroclastic",
+    "qibli-Temperature",
+    "red-Hot",
+    "scalding",
+    "tandoori",
+    "unquenchable",
+    "volcanic",
+    "white-Hot",
+    "xerothermic",
+    "yellow-Hot",
+    "zoroastrian"
+  ],
+  cold_1: [
+    "arctic",
+    "boreal",
+    "chilling",
+    "deep-Frozen",
+    "endothermic",
+    "frigid",
+    "glacial",
+    "hypothermic",
+    "icy",
+    "j\xF6kulhlaupian",
+    "klondikesque",
+    "low-Temperature",
+    "mid-Winter",
+    "nippy",
+    "overcooled",
+    "polar",
+    "quite-Cold",
+    "refrigerated",
+    "snowy",
+    "tundral",
+    "unheated",
+    "very-Cold",
+    "winter",
+    "xenon-Cooled",
+    "yakhch\u0101l-Temperature",
+    "zero-Degree"
+  ],
+  stench_1: [
+    "acrid",
+    "bilious",
+    "contaminated",
+    "dirty",
+    "effluvious",
+    "feculent",
+    "grody",
+    "hurl-Inducing",
+    "impure",
+    "jungle-Scented",
+    "kimchi-Scented",
+    "leprous",
+    "miasmatic",
+    "noisome",
+    "odoriferous",
+    "putrescent",
+    "queasiness-Inducing",
+    "rancid",
+    "stinking",
+    "toxic",
+    "unclean",
+    "vile",
+    "worm-Ridden",
+    "xylene-Stinking",
+    "yeasty",
+    "zoo-Scented"
+  ],
+  spooky_1: [
+    "abandoned",
+    "bloodstained",
+    "creepy",
+    "dreadful",
+    "eldritch",
+    "frightening",
+    "ghoulish",
+    "haunted",
+    "ill-omened",
+    "jinxed",
+    "keening",
+    "lightless",
+    "macabre",
+    "nightmarish",
+    "ominous",
+    "paranormal",
+    "quaking",
+    "ruined",
+    "sinister",
+    "terrifying",
+    "uncanny",
+    "voodoo",
+    "witchy",
+    "x-Rayed-Bones",
+    "yawning",
+    "zombie"
+  ],
+  sleaze_1: [
+    "adulterous",
+    "burlesque",
+    "clandestine",
+    "deviant",
+    "embarrassing",
+    "fetishistic",
+    "greasy",
+    "hedonistic",
+    "indecent",
+    "juicy",
+    "kinky",
+    "lurid",
+    "moist",
+    "naughty",
+    "oleaginous",
+    "profane",
+    "quasi-Pornographic",
+    "raunchy",
+    "sordid",
+    "tawdry",
+    "unwholesome",
+    "venal",
+    "wanton",
+    "x-Rated",
+    "yielding",
+    "zipperless"
+  ],
+  physical_2: [
+    "angst",
+    "blood",
+    "culling",
+    "demon",
+    "evil",
+    "flensing",
+    "ghoul",
+    "horror",
+    "injustice",
+    "judgment",
+    "kitsch",
+    "ligament",
+    "murder",
+    "non-Pleasant",
+    "oblivion",
+    "prison",
+    "quisling's",
+    "rending",
+    "sacrifice",
+    "torture",
+    "ugliness",
+    "vivisection",
+    "wasting",
+    "x-Ray",
+    "yucky-Looking",
+    "zealot's"
+  ],
+  hot_2: [
+    "arson",
+    "blaze",
+    "conflagration",
+    "dutch-Oven",
+    "eruption",
+    "flame",
+    "gasoline",
+    "heatstroke",
+    "ignition",
+    "jet-Fuel",
+    "kerosene",
+    "lava",
+    "magma",
+    "napalm",
+    "oven",
+    "pyre",
+    "quicklime",
+    "radiation",
+    "sauna",
+    "thermite",
+    "uranium",
+    "volcano",
+    "woodfire",
+    "xylophone-Burning",
+    "yule-Log",
+    "zinc-Smelting"
+  ],
+  cold_2: [
+    "avalanche",
+    "bone-Chilling",
+    "cryogenics",
+    "dry-Ice",
+    "evaporative-Cooling",
+    "frost",
+    "glacier",
+    "hoarfrost",
+    "ice",
+    "j\xF6kulhlaup",
+    "kelvin(0)",
+    "leg-Freezing",
+    "mistral",
+    "numbing",
+    "overcooling",
+    "permafrost",
+    "quick-Freeze",
+    "refrigerator",
+    "snow",
+    "torpor",
+    "unwarming",
+    "vein-Freezing",
+    "winter",
+    "xylophone-Chilling",
+    "yeti's",
+    "zamboni"
+  ],
+  stench_2: [
+    "armpit",
+    "belch",
+    "crud",
+    "dung",
+    "effluent",
+    "flatus",
+    "gunk",
+    "halitosis",
+    "ichor",
+    "jenkem",
+    "kitchen-Waste",
+    "latrine",
+    "manure",
+    "nausea",
+    "odor",
+    "putrefaction",
+    "queasiness",
+    "rot",
+    "stink",
+    "trash",
+    "urine",
+    "vomit",
+    "waste",
+    "xenocoprophagy",
+    "yuckiness",
+    "zymurgy"
+  ],
+  spooky_2: [
+    "apparition",
+    "bone",
+    "corpse",
+    "death",
+    "evil",
+    "funeral",
+    "grave",
+    "hag's",
+    "idolatry",
+    "jack-O-Lantern",
+    "knucklebone",
+    "lich's",
+    "mortuary",
+    "necromancer's",
+    "occult",
+    "poltergeist",
+    "quiet(Eerily)",
+    "revenant's",
+    "shadow",
+    "terror",
+    "undead",
+    "vampire's",
+    "wraith",
+    "xenoglossia",
+    "yellowed-Bone",
+    "zombie"
+  ],
+  sleaze_2: [
+    "aphrodisiac",
+    "butter",
+    "courtesan's",
+    "debauchery",
+    "exploitation",
+    "fishnet",
+    "grease",
+    "hookup",
+    "innuendo",
+    "jiggle",
+    "kissing",
+    "lubrication",
+    "makeout",
+    "nudity",
+    "oleomargarine",
+    "pomade",
+    "quivering",
+    "reprobate's",
+    "sebum",
+    "triglyceride",
+    "underwear",
+    "va-Va-Va-Voom",
+    "waterbed",
+    "xenophile's",
+    "yak-Butter",
+    "zoot-Suit"
+  ]
+};
+
+// src/gamedata/room.ts
+function _classCallCheck6(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties6(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey6(o.key), o);
+  }
+}
+function _createClass6(e, r, t) {
+  return r && _defineProperties6(e.prototype, r), t && _defineProperties6(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+}
+function _toPropertyKey6(t) {
+  var i = _toPrimitive6(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive6(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive6.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
 var POI_TYPES = [
   "",
   "???",
@@ -4316,174 +4228,962 @@ var POI_TYPES = [
   "???",
   // Not seen yet
   "Dig Reward",
-  // Not seen yet, but exists?
+  // Not seen yet
   "Giant Vein of Gems",
   "Accursed Oven",
   "Tub",
   "Helletype Terminal"
 ];
-var PILE_RESIST_PREF = "crimbo26PileResist";
-var HellLabyrinth = /* @__PURE__ */ (function() {
-  function HellLabyrinth2() {
-    _classCallCheck6(this, HellLabyrinth2);
-    _defineProperty6(
-      this,
-      "roomsFile",
-      "crimbo26_rooms.txt"
+var NO_POI = 0;
+var PILE_OF_GEMS = 7;
+var GUARD_TOWER = 10;
+var Room = /* @__PURE__ */ (function() {
+  function Room2(raw) {
+    _classCallCheck6(this, Room2);
+    this.raw = raw;
+  }
+  return _createClass6(Room2, [{ key: "id", get: function get2() {
+    return this.raw[0];
+  } }, { key: "x", get: function get2() {
+    return this.id % 1333 - 666;
+  } }, { key: "y", get: function get2() {
+    return Math.floor(this.id / 1333) - 666;
+  } }, { key: "pos", get: function get2() {
+    return `${this.x},${this.y}`;
+  } }, { key: "element", get: function get2() {
+    return ELEMENTS[this.raw[1] & 7];
+  } }, {
+    key: "exits",
+    get: function get2() {
+      var exits = this.raw[1] >> 3;
+      return ["n", "e", "s", "w"].filter((_, i) => exits & 1 << i).join(",");
+    }
+    // Same as c26code() on the map
+  }, { key: "code", get: function get2() {
+    var n = this.raw[2];
+    return String.fromCharCode(
+      97 + Math.floor(n / 676),
+      97 + Math.floor(n / 26) % 26,
+      97 + n % 26
     );
-    _defineProperty6(
-      this,
-      "stateFile",
-      "crimbo26_state.json"
+  } }, { key: "zoneName", get: function get2() {
+    var n = this.raw[2];
+    var words = [
+      WORDS[`${this.element}_1`][Math.floor(n / 676)],
+      WORDS[`${this.element}_2`][Math.floor(n / 26) % 26],
+      WORDS["all_3"][n % 26]
+    ];
+    return `The ${words.map((word) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`).join(" ")}`;
+  } }, { key: "poiType", get: function get2() {
+    return this.raw[3];
+  } }, { key: "customPoiName", get: function get2() {
+    return this.raw[4];
+  } }, { key: "gateTower", get: function get2() {
+    return this.raw[5];
+  } }, { key: "image", get: function get2() {
+    return this.raw[6];
+  } }], [{ key: "idAt", value: function idAt(x, y) {
+    return (y + 666) * 1333 + x + 666;
+  } }]);
+})();
+
+// src/turns.ts
+var import_kolmafia8 = require("kolmafia");
+var stopAtTurn = Infinity;
+var keepAdvs = 0;
+function setTurnLimit(turns) {
+  if (turns === void 0) {
+    return;
+  }
+  if (turns < 0) {
+    keepAdvs = -turns;
+  } else {
+    stopAtTurn = (0, import_kolmafia8.myTurncount)() + turns;
+  }
+}
+function reachedTurnLimit() {
+  return (0, import_kolmafia8.myTurncount)() >= stopAtTurn || (0, import_kolmafia8.myAdventures)() <= keepAdvs;
+}
+
+// src/actions/zones.ts
+var import_kolmafia9 = require("kolmafia");
+function _createForOfIteratorHelper6(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray7(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _unsupportedIterableToArray7(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray7(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray7(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+var DUMP_FILE = "crimbo26_poi_dump.tsv";
+function printZones(labyrinth, search) {
+  var rooms = labyrinth.findZones(search);
+  if (rooms.length === 0) {
+    (0, import_kolmafia9.printHtml)(`<font color="red">Couldn't find any zones for ${search}</font>`);
+    return;
+  }
+  var _iterator = _createForOfIteratorHelper6(
+    rooms
+  ), _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+      var room = _step.value;
+      var line = `<font color="blue">${room.zoneName}</font> at <font color="green">${room.pos}</font>`;
+      if (labyrinth.isLocked(room)) {
+        line += ` <font color="red">(locked)</font>`;
+      }
+      (0, import_kolmafia9.printHtml)(line);
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+}
+function dumpRooms(labyrinth) {
+  var lines = [
+    "# gateTower: id of the guard tower blocking this room",
+    "# locked: a guard tower is still blocking it",
+    "# used: you already did this POI",
+    "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
+  ];
+  var _iterator2 = _createForOfIteratorHelper6(
+    labyrinth.sortedRooms()
+  ), _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+      var room = _step2.value;
+      var fields = [
+        room.id,
+        room.x,
+        room.y,
+        room.element,
+        room.exits,
+        room.zoneName.replace(/^The /, ""),
+        room.poiType === NO_POI ? "" : POI_TYPES[room.poiType] || room.poiType,
+        labyrinth.poiName(room),
+        room.gateTower,
+        labyrinth.isLocked(room),
+        labyrinth.isUsed(room),
+        room.image
+      ];
+      lines.push(fields.join("	"));
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  (0, import_kolmafia9.bufferToFile)(`${lines.join("\n")}
+`, DUMP_FILE);
+  (0, import_kolmafia9.print)(`Dumped ${labyrinth.rooms.size} rooms to ${DUMP_FILE}`, "blue");
+}
+
+// src/actions/farm.ts
+function farmZone(labyrinth, search) {
+  var tower = labyrinth.sortedRooms().find(
+    (room2) => room2.poiType === GUARD_TOWER && (room2.pos === search || labyrinth.poiName(room2).toLowerCase().includes(search.toLowerCase()))
+  );
+  var rooms = tower ? [tower] : labyrinth.findZones(search).filter((room2) => !labyrinth.isLocked(room2));
+  if (rooms.length !== 1) {
+    (0, import_kolmafia10.printHtml)(
+      `<font color="red">Found ${rooms.length} unlocked zones for ${search}, need exactly one to farm</font>`
     );
+    printZones(labyrinth, search);
+    return;
+  }
+  var room = rooms[0];
+  (0, import_kolmafia10.printHtml)(
+    `Farming <font color="blue">${tower ? labyrinth.poiName(room) : room.zoneName}</font> at <font color="green">${room.pos}</font>`
+  );
+  (0, import_kolmafia10.setProperty)("_lastCombatLost", "false");
+  while (true) {
+    if ((0, import_kolmafia10.getProperty)("_lastCombatLost") === "true") {
+      (0, import_kolmafia10.print)("Lost last combat", "red");
+      return;
+    } else if ((0, import_kolmafia10.myAdventures)() === 0) {
+      (0, import_kolmafia10.print)("Out of advs", "red");
+      return;
+    } else if (reachedTurnLimit()) {
+      (0, import_kolmafia10.print)(`Reached turn limit of ${args.turns}`, "red");
+      return;
+    } else if ((0, import_kolmafia10.myMp)() <= 100) {
+      (0, import_kolmafia10.print)("Out of MP", "red");
+      return;
+    }
+    if ((0, import_kolmafia10.myHp)() < (0, import_kolmafia10.myMaxhp)()) {
+      (0, import_kolmafia10.useSkill)(
+        $skill`Cannelloni Cocoon`,
+        Math.ceil(((0, import_kolmafia10.myMaxhp)() - (0, import_kolmafia10.myHp)()) / 1e3)
+      );
+    }
+    if (tower) {
+      (0, import_kolmafia10.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+      if (!(0, import_kolmafia10.handlingChoice)()) {
+        (0, import_kolmafia10.print)(
+          `The tower has stopped giving a choice, seems like you're done here.`,
+          "red"
+        );
+        return;
+      }
+      (0, import_kolmafia10.runChoice)(1);
+      (0, import_kolmafia10.visitUrl)("main.php");
+    } else {
+      (0, import_kolmafia10.visitUrl)(`crimbo26.php?action=adventure&pos=${room.pos}`, false);
+    }
+    if ((0, import_kolmafia10.currentRound)() === 0) {
+      (0, import_kolmafia10.abort)("Adventured but didn't get a fight!");
+    }
+    Macro.skill($skill`Saucegeyser`).repeat().submit();
+  }
+}
+
+// src/actions/poi.ts
+var import_kolmafia12 = require("kolmafia");
+
+// src/actions/resistance.ts
+var import_kolmafia11 = require("kolmafia");
+function _createForOfIteratorHelper7(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray8(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _unsupportedIterableToArray8(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray8(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray8(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _classCallCheck7(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties7(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey7(o.key), o);
+  }
+}
+function _createClass7(e, r, t) {
+  return r && _defineProperties7(e.prototype, r), t && _defineProperties7(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+}
+function _defineProperty6(e, r, t) {
+  return (r = _toPropertyKey7(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey7(t) {
+  var i = _toPrimitive7(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive7(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive7.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var MAXIMIZE_SWITCHES = "+switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie";
+var ALL_RES_MAXIMIZE = `all res, ${MAXIMIZE_SWITCHES}`;
+var RESIST_BUFFS = $effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`;
+function wear(expr, element, target) {
+  maximizeCached([expr]);
+  if (resistance(element) < target) {
+    (0, import_kolmafia11.maximize)(expr, 0, 0, -1, "equip");
+  }
+}
+function resistance(element) {
+  return (0, import_kolmafia11.numericModifier)(`${element} Resistance`);
+}
+var ResistancePlanner = /* @__PURE__ */ (function() {
+  function ResistancePlanner2() {
+    _classCallCheck7(this, ResistancePlanner2);
     _defineProperty6(
       this,
-      "rooms",
+      "allResOutfit",
       /* @__PURE__ */ new Map()
     );
-    _defineProperty6(this, "protos", {});
     _defineProperty6(
       this,
-      "towers",
-      {}
+      "bestSpecialized",
+      /* @__PURE__ */ new Map()
     );
-    _defineProperty6(
-      this,
-      "used",
-      []
-    );
-    _defineProperty6(this, "pileResist", /* @__PURE__ */ new Map());
-    _defineProperty6(
-      this,
-      "stopAtTurn",
-      Infinity
-    );
-    _defineProperty6(this, "keepAdvs", 0);
-    _defineProperty6(this, "seq", 0);
   }
-  return _createClass6(HellLabyrinth2, [{ key: "loadRooms", value: function loadRooms() {
-    var _iterator = _createForOfIteratorHelper6((0, import_kolmafia8.fileToBuffer)(this.roomsFile).split("\n")), _step;
+  return _createClass7(ResistancePlanner2, [{ key: "wearAllRes", value: function wearAllRes() {
+    maximizeCached([ALL_RES_MAXIMIZE]);
+    this.readAllRes();
+  } }, { key: "mightReach", value: function mightReach(element, needed) {
+    return (this.allResOutfit.get(element) ?? 0) >= needed || (this.bestSpecialized.get(element) ?? Infinity) >= needed;
+  } }, { key: "reach", value: function reach(element, needed) {
+    if (resistance(element) >= needed) {
+      return true;
+    }
+    var allRes = this.allResOutfit.get(element) ?? 0;
+    if (allRes >= needed) {
+      wear(ALL_RES_MAXIMIZE, element, allRes);
+      this.readAllRes();
+    }
+    if (resistance(element) < needed && (this.bestSpecialized.get(element) ?? Infinity) >= needed) {
+      var reached = specialize(element, needed);
+      this.bestSpecialized.set(element, reached + castableResist(element));
+    }
+    return resistance(element) >= needed;
+  } }, { key: "readAllRes", value: function readAllRes() {
+    var _iterator = _createForOfIteratorHelper7(
+      ELEMENTS.filter((s) => s)
+    ), _step;
     try {
       for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        var line = _step.value;
-        if (line === "") {
-          continue;
-        }
-        var room = JSON.parse(line);
-        this.rooms.set(room[0], room);
+        var element = _step.value;
+        this.allResOutfit.set(element, resistance(element));
       }
     } catch (err) {
       _iterator.e(err);
     } finally {
       _iterator.f();
     }
-    var state = (0, import_kolmafia8.fileToBuffer)(this.stateFile);
+  } }]);
+})();
+function castableResist(element) {
+  return RESIST_BUFFS.filter(
+    (effect) => !have(effect) && have((0, import_kolmafia11.toSkill)(effect))
+  ).reduce(
+    (total, effect) => total + Math.max(0, (0, import_kolmafia11.numericModifier)(effect, `${element} Resistance`)),
+    0
+  );
+}
+function specialize(element, needed) {
+  wear(`${element} Resistance, ${MAXIMIZE_SWITCHES}`, element, needed);
+  var _iterator2 = _createForOfIteratorHelper7(
+    RESIST_BUFFS
+  ), _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+      var effect = _step2.value;
+      if (resistance(element) >= needed) {
+        break;
+      }
+      if (have(effect) || !have((0, import_kolmafia11.toSkill)(effect)) || (0, import_kolmafia11.numericModifier)(effect, `${element} Resistance`) <= 0 || (0, import_kolmafia11.mpCost)((0, import_kolmafia11.toSkill)(effect)) >= (0, import_kolmafia11.myMp)()) {
+        continue;
+      }
+      if (effect === $effect`Scariersauce`) {
+        if (!have($item`velour viscometer`)) continue;
+        if ((0, import_kolmafia11.equippedAmount)($item`velour viscometer`) === 0) {
+          var oldEquip = (0, import_kolmafia11.equippedItem)($slot`acc1`);
+          (0, import_kolmafia11.equip)($slot`acc1`, $item`velour viscometer`);
+          (0, import_kolmafia11.useSkill)((0, import_kolmafia11.toSkill)(effect));
+          (0, import_kolmafia11.equip)($slot`acc1`, oldEquip);
+          continue;
+        }
+      }
+      (0, import_kolmafia11.useSkill)((0, import_kolmafia11.toSkill)(effect));
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  return resistance(element);
+}
+
+// src/actions/poi.ts
+function _slicedToArray4(r, e) {
+  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray9(r, e) || _nonIterableRest4();
+}
+function _nonIterableRest4() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArrayLimit4(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e, n, i, a, o = [], u = true, f = false;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = false;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
+    } catch (r2) {
+      f = true, n = r2;
+    } finally {
+      try {
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _toConsumableArray6(r) {
+  var a = _iterableToArray6(r);
+  return a === r ? _arrayLikeToArray9(r) : a || _unsupportedIterableToArray9(r) || _nonIterableSpread6();
+}
+function _nonIterableSpread6() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArray6(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _createForOfIteratorHelper8(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray9(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _unsupportedIterableToArray9(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray9(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray9(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function visitPois(labyrinth, targets) {
+  labyrinth.loadPileResist();
+  var wanted = resolveTargets(labyrinth, targets);
+  if (!wanted) {
+    return;
+  }
+  var rooms = labyrinth.sortedRooms().filter(
+    (room) => wanted.includes(labyrinth.poiName(room)) && !labyrinth.isUsed(room) && !labyrinth.isLocked(room) && matchesElementArg(room)
+  );
+  var planner = new ResistancePlanner();
+  if (rooms.some((room) => room.poiType === PILE_OF_GEMS)) {
+    planner.wearAllRes();
+  }
+  try {
+    var _iterator = _createForOfIteratorHelper8(
+      rooms
+    ), _step;
+    try {
+      var _loop = function _loop2() {
+        var room = _step.value;
+        if ((0, import_kolmafia12.myAdventures)() <= 0) {
+          (0, import_kolmafia12.print)(`Not continuing, you're out of adventures.`, "red");
+          return { v: void 0 };
+        }
+        if (reachedTurnLimit()) {
+          (0, import_kolmafia12.print)(`Reached turn limit of ${args.turns}`, "blue");
+          return { v: void 0 };
+        }
+        var needsVisit = () => room.poiType !== PILE_OF_GEMS || !labyrinth.pileResist.has(room.pos);
+        if (needsVisit()) {
+          visitPoi(labyrinth, room);
+          if (needsVisit()) {
+            return 0;
+          }
+        }
+        var needed = labyrinth.minResist(room);
+        if (resistance(room.element) < needed && planner.mightReach(room.element, needed)) {
+          (0, import_kolmafia12.printHtml)(
+            `<font color="gray"><font color="${ELEMENT_COLORS[room.element]}">${labyrinth.poiName(room)}</font> at ${room.pos} needs at least <font color="${ELEMENT_COLORS[room.element]}">${needed} ${room.element} resistance</font>, you have ${resistance(room.element)}, switching outfits...</font>`
+          );
+        }
+        if (!planner.reach(room.element, needed)) {
+          (0, import_kolmafia12.printHtml)(
+            `<font color="gray">Skipping <font color="${ELEMENT_COLORS[room.element]}">${labyrinth.poiName(room)}</font> at ${room.pos}, needs at least <font color="${ELEMENT_COLORS[room.element]}">${needed} ${room.element} resistance</font>, you have ${resistance(room.element)}</font>`
+          );
+          return 0;
+        }
+        visitPoi(labyrinth, room);
+      }, _ret;
+      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+        _ret = _loop();
+        if (_ret === 0) continue;
+        if (_ret) return _ret.v;
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+  } finally {
+    labyrinth.savePileResist();
+  }
+}
+function resolveTargets(labyrinth, targets) {
+  var poiNames = _toConsumableArray6(
+    new Set(
+      _toConsumableArray6(labyrinth.rooms.values()).filter((room) => room.poiType !== GUARD_TOWER).map((room) => labyrinth.poiName(room))
+    )
+  ).filter((poi) => poi !== "");
+  var wanted = [];
+  var _iterator2 = _createForOfIteratorHelper8(
+    targets
+  ), _step2;
+  try {
+    var _loop2 = function _loop22() {
+      var target = _step2.value;
+      var search = ` ${target.toLowerCase().trim()} `;
+      var matches = poiNames.filter(
+        (poi) => ` ${poi.toLowerCase()} `.includes(search)
+      );
+      if (matches.length === 1) {
+        wanted.push(matches[0]);
+        return 1;
+      }
+      if (matches.length === 0) {
+        (0, import_kolmafia12.print)(`Don't know the POI: ${target}`, "red");
+      } else {
+        (0, import_kolmafia12.print)(`'${target}' matches too many POIs: ${matches.join(", ")}`, "red");
+      }
+    };
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+      if (_loop2()) continue;
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  if (wanted.length === targets.length) {
+    return wanted;
+  }
+  (0, import_kolmafia12.printHtml)(
+    `<font color="purple">Valid POIs are: ${poiNames.sort().map(
+      (s, ind) => `<font color="${ind % 2 === 0 ? "darkgreen" : "lightgreen"}">${s}</font>`
+    ).join(", ")}</font>`
+  );
+  return void 0;
+}
+function matchesElementArg(room) {
+  return args.element === void 0 || room.element === (args.element === "none" ? "" : args.element);
+}
+function visitPoi(labyrinth, room) {
+  var retried = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
+  var page = (0, import_kolmafia12.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+  if ((0, import_kolmafia12.handlingChoice)()) {
+    if (labyrinth.poiName(room) !== "A Sober Demon" || shouldFeedDemon(page, room)) {
+      if (!(0, import_kolmafia12.handlingChoice)()) {
+        (0, import_kolmafia12.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+      }
+      (0, import_kolmafia12.runChoice)(1);
+    }
+  } else {
+    var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
+    if (requires) {
+      var firstFailure = !labyrinth.pileResist.has(room.pos);
+      labyrinth.pileResist.set(room.pos, parseInt(requires[2]));
+      if (firstFailure) {
+        (0, import_kolmafia12.visitUrl)("crimbo26.php?action=leave", false);
+        return;
+      }
+    } else if ((0, import_kolmafia12.myAdventures)() > 0 && !retried) {
+      return visitPoi(labyrinth, room, true);
+    }
+    (0, import_kolmafia12.printHtml)(
+      highlightResistances(describeNoChoice(labyrinth, room, requires))
+    );
+  }
+  (0, import_kolmafia12.visitUrl)("crimbo26.php?action=leave", false);
+}
+function describeNoChoice(labyrinth, room, requires) {
+  var name = labyrinth.poiName(room).replace(/^(A|An|The) /, "");
+  if (requires) {
+    return `The <font color="${ELEMENT_COLORS[room.element]}">${name}</font> at ${room.pos} ${requires[1]}`;
+  }
+  if ((0, import_kolmafia12.myAdventures)() <= 0) {
+    return `${name} has no choice at ${room.pos}, <font color="red">NOTE: You're out of adventures.</font>`;
+  }
+  return `No choice at ${room.pos}? You likely failed a ${room.element} resistance test.`;
+}
+function highlightResistances(text) {
+  var _loop3 = function _loop32() {
+    var _Object$entries$_i = _slicedToArray4(_Object$entries[_i], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
+    text = text.replace(
+      new RegExp(`(\\d+ )?${element} resistance`, "g"),
+      (match) => `<font color="${color}">${match}</font> (You have ${(0, import_kolmafia12.numericModifier)(`${element} Resistance`)})`
+    );
+  };
+  for (var _i = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i < _Object$entries.length; _i++) {
+    _loop3();
+  }
+  return text;
+}
+function shouldFeedDemon(page, room) {
+  var match = page.match(/descitem\((\d+)\)/);
+  if (import_kolmafia12.sessionStorage.getItem("checkedMall") !== "true") {
+    import_kolmafia12.sessionStorage.setItem("checkedMall", "true");
+    (0, import_kolmafia12.cliExecute)("mallcheck");
+  }
+  if (!match) {
+    (0, import_kolmafia12.print)(`Couldn't figure out what the demon at ${room.pos} wants`, "red");
+    return false;
+  }
+  var item = (0, import_kolmafia12.descToItem)(match[1]);
+  if ((0, import_kolmafia12.historicalPrice)(item) > args.demonprice) {
+    (0, import_kolmafia12.print)(
+      `Demon wants ${item} but that's ${(0, import_kolmafia12.historicalPrice)(item)} meat, skipping`,
+      "gray"
+    );
+    return false;
+  }
+  if ((0, import_kolmafia12.itemAmount)(item) === 0) {
+    if (args.demonbuy && (0, import_kolmafia12.buy)(item, 1)) {
+      (0, import_kolmafia12.print)(`Demon wanted ${item} which you now have...`, "gray");
+      return true;
+    }
+    (0, import_kolmafia12.print)(`Demon wants ${item} but you don't have any, skipping`, "gray");
+    return false;
+  }
+  return true;
+}
+
+// src/gamedata/labyrinth.ts
+var import_kolmafia13 = require("kolmafia");
+function _slicedToArray5(r, e) {
+  return _iterableToArrayLimit5(r, e) || _unsupportedIterableToArray10(r, e) || _nonIterableRest5();
+}
+function _nonIterableRest5() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArrayLimit5(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e, n, i, a, o = [], u = true, f = false;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = false;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
+    } catch (r2) {
+      f = true, n = r2;
+    } finally {
+      try {
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _toConsumableArray7(r) {
+  var a = _iterableToArray7(r);
+  return a === r ? _arrayLikeToArray10(r) : a || _unsupportedIterableToArray10(r) || _nonIterableSpread7();
+}
+function _nonIterableSpread7() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArray7(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _createForOfIteratorHelper9(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray10(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _unsupportedIterableToArray10(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray10(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray10(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray10(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _classCallCheck8(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties8(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey8(o.key), o);
+  }
+}
+function _createClass8(e, r, t) {
+  return r && _defineProperties8(e.prototype, r), t && _defineProperties8(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+}
+function _defineProperty7(e, r, t) {
+  return (r = _toPropertyKey8(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey8(t) {
+  var i = _toPrimitive8(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive8(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive8.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var ROOMS_FILE = "crimbo26_rooms.txt";
+var STATE_FILE = "crimbo26_state.json";
+var PILE_RESIST_PREF = "crimbo26PileResist";
+var Labyrinth = /* @__PURE__ */ (function() {
+  function Labyrinth2() {
+    _classCallCheck8(this, Labyrinth2);
+    _defineProperty7(
+      this,
+      "rooms",
+      /* @__PURE__ */ new Map()
+    );
+    _defineProperty7(this, "pileResist", /* @__PURE__ */ new Map());
+    _defineProperty7(
+      this,
+      "protos",
+      {}
+    );
+    _defineProperty7(
+      this,
+      "towers",
+      {}
+    );
+    _defineProperty7(
+      this,
+      "used",
+      []
+    );
+    _defineProperty7(
+      this,
+      "seq",
+      0
+    );
+  }
+  return _createClass8(Labyrinth2, [{ key: "load", value: function load() {
+    this.loadFiles();
+    this.fetchUpdates();
+  } }, { key: "loadFiles", value: function loadFiles() {
+    var _iterator = _createForOfIteratorHelper9(
+      (0, import_kolmafia13.fileToBuffer)(ROOMS_FILE).split("\n")
+    ), _step;
+    try {
+      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+        var line = _step.value;
+        if (line === "") {
+          continue;
+        }
+        var raw = JSON.parse(line);
+        this.rooms.set(raw[0], new Room(raw));
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    var state = (0, import_kolmafia13.fileToBuffer)(STATE_FILE);
     if (state !== "") {
       var json = JSON.parse(state);
       this.seq = json.seq;
       this.protos = json.protos;
     }
-  } }, { key: "updateRooms", value: function updateRooms() {
+  } }, { key: "fetchUpdates", value: function fetchUpdates() {
     var more = true;
     while (more) {
       var json = JSON.parse(
-        (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}`, false)
+        (0, import_kolmafia13.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}`, false)
       );
       var newLines = "";
-      var _iterator2 = _createForOfIteratorHelper6(
-        json.rooms
-      ), _step2;
-      try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-          var room = _step2.value;
-          this.rooms.set(room[0], room);
-          newLines += `${JSON.stringify(room)}
+      for (var _i = 0, _arr = json.rooms; _i < _arr.length; _i++) {
+        var raw = _arr[_i];
+        this.rooms.set(raw[0], new Room(raw));
+        newLines += `${JSON.stringify(raw)}
 `;
-        }
-      } catch (err) {
-        _iterator2.e(err);
-      } finally {
-        _iterator2.f();
       }
-      (0, import_kolmafia8.appendBufferToFile)(newLines, this.roomsFile);
+      (0, import_kolmafia13.appendBufferToFile)(newLines, ROOMS_FILE);
       Object.assign(this.protos, json.protos);
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
       if (json.spent || json.towersused) {
-        this.used = [].concat(_toConsumableArray6(json.spent ?? []), _toConsumableArray6(json.towersused ?? []));
+        this.used = [].concat(_toConsumableArray7(json.spent ?? []), _toConsumableArray7(json.towersused ?? []));
       }
       more = json.more;
-      (0, import_kolmafia8.bufferToFile)(
+      (0, import_kolmafia13.bufferToFile)(
         JSON.stringify({ seq: this.seq, protos: this.protos }),
-        this.stateFile
+        STATE_FILE
       );
     }
-  } }, { key: "getRooms", value: function getRooms() {
-    var rooms = _toConsumableArray6(this.rooms.values());
-    rooms.sort((a, b) => this.getMinResist(b) - this.getMinResist(a));
-    return rooms;
-  } }, { key: "getMinResist", value: function getMinResist(room) {
-    var known = this.pileResist.get(this.getPos(room));
+  } }, { key: "loadPileResist", value: function loadPileResist() {
+    var _iterator2 = _createForOfIteratorHelper9(
+      (0, import_kolmafia13.getProperty)(PILE_RESIST_PREF).split(",")
+    ), _step2;
+    try {
+      for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+        var entry = _step2.value;
+        var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray5(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
+        var room = this.rooms.get(Room.idAt(parseInt(x), parseInt(y)));
+        if (room && !this.isUsed(room)) {
+          this.pileResist.set(room.pos, parseInt(resist));
+        }
+      }
+    } catch (err) {
+      _iterator2.e(err);
+    } finally {
+      _iterator2.f();
+    }
+  } }, {
+    key: "savePileResist",
+    value: function savePileResist() {
+      (0, import_kolmafia13.setProperty)(
+        PILE_RESIST_PREF,
+        _toConsumableArray7(this.pileResist).map((_ref) => {
+          var _ref2 = _slicedToArray5(_ref, 2), pos = _ref2[0], resist = _ref2[1];
+          return `${pos.replace(",", ":")}:${resist}`;
+        }).join(",")
+      );
+    }
+    // Furthest out first, for the highest rewards
+  }, { key: "sortedRooms", value: function sortedRooms() {
+    return _toConsumableArray7(this.rooms.values()).sort(
+      (a, b) => this.minResist(b) - this.minResist(a)
+    );
+  } }, { key: "minResist", value: function minResist(room) {
+    var known = this.pileResist.get(room.pos);
     if (known !== void 0) {
       return known;
     }
-    return Math.round(
-      (Math.abs(this.getX(room)) + Math.abs(this.getY(room))) / 45
-    );
-  } }, { key: "getX", value: function getX(room) {
-    return room[0] % 1333 - 666;
-  } }, {
-    key: "getY",
-    value: function getY(room) {
-      return Math.floor(room[0] / 1333) - 666;
+    return Math.round((Math.abs(room.x) + Math.abs(room.y)) / 45);
+  } }, { key: "poiName", value: function poiName(room) {
+    var _this$protos$room$poi;
+    if (room.poiType === NO_POI) {
+      return "";
     }
-    /**
-     * Cords of the room for url requests
-     */
-  }, {
-    key: "getPos",
-    value: function getPos(room) {
-      return `${this.getX(room)},${this.getY(room)}`;
-    }
-    // Taken from c26code() on the map
-  }, { key: "getCode", value: function getCode(room) {
-    var n = room[2];
-    return String.fromCharCode(
-      97 + Math.floor(n / 676),
-      97 + Math.floor(n / 26) % 26,
-      97 + n % 26
-    );
-  } }, { key: "getZoneName", value: function getZoneName(room) {
-    var element = ELEMENTS[room[1] & 7];
-    var n = room[2];
-    var words = [
-      WORDS[`${element}_1`][Math.floor(n / 676)],
-      WORDS[`${element}_2`][Math.floor(n / 26) % 26],
-      WORDS["all_3"][n % 26]
-    ];
-    var name = "The";
-    for (var _i = 0, _words = words; _i < _words.length; _i++) {
-      var word = _words[_i];
-      name += ` ${word.charAt(0).toUpperCase()}${word.slice(1)}`;
-    }
-    return name;
-  } }, { key: "getExits", value: function getExits(room) {
-    var exits = room[1] >> 3;
-    return ["n", "e", "s", "w"].filter((_, i) => exits & 1 << i).join(",");
-  } }, {
-    key: "getPoiName",
-    value: function getPoiName(room) {
-      var _this$protos$room$;
-      if (room[3] === 0) {
-        return "";
-      }
-      return room[4] || ((_this$protos$room$ = this.protos[room[3]]) === null || _this$protos$room$ === void 0 ? void 0 : _this$protos$room$.n) || "";
-    }
-    /**
-     * Unknown if locked is a thing we see, no towers existed at this time
-     */
-  }, { key: "isLocked", value: function isLocked(room) {
-    var tower = room[5];
+    return room.customPoiName || ((_this$protos$room$poi = this.protos[room.poiType]) === null || _this$protos$room$poi === void 0 ? void 0 : _this$protos$room$poi.n) || "";
+  } }, { key: "isLocked", value: function isLocked(room) {
+    var tower = room.gateTower;
     while (tower && this.towers[tower]) {
       if (!this.towers[tower][1]) {
         return true;
@@ -4492,23 +5192,22 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
     return false;
   } }, { key: "isUsed", value: function isUsed(room) {
-    return this.used.includes(room[0]);
+    return this.used.includes(room.id);
   } }, { key: "findZones", value: function findZones(search) {
     search = search.toLowerCase();
-    var posSearch = this.getRooms().filter(
-      (room) => this.getPos(room) === search
-    );
+    var rooms = this.sortedRooms();
+    var posSearch = rooms.filter((room) => room.pos === search);
     if (posSearch.length) {
       return posSearch;
     }
     if (search.length > 3) {
-      return this.getRooms().filter(
-        (room) => this.getZoneName(room).toLowerCase().includes(search)
+      return rooms.filter(
+        (room) => room.zoneName.toLowerCase().includes(search)
       );
     }
-    return this.getRooms().filter((room) => {
-      var letters = this.getCode(room).split("");
-      var _iterator3 = _createForOfIteratorHelper6(
+    return rooms.filter((room) => {
+      var letters = room.code.split("");
+      var _iterator3 = _createForOfIteratorHelper9(
         search.split("")
       ), _step3;
       try {
@@ -4530,397 +5229,10 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       }
       return true;
     });
-  } }, { key: "printZones", value: function printZones(search) {
-    var rooms = this.findZones(search);
-    if (rooms.length === 0) {
-      (0, import_kolmafia8.printHtml)(
-        `<font color="red">Couldn't find any zones for ${search}</font>`
-      );
-      return;
-    }
-    var _iterator4 = _createForOfIteratorHelper6(rooms), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        var room = _step4.value;
-        var line = `<font color="blue">${this.getZoneName(room)}</font> at <font color="green">${this.getPos(room)}</font>`;
-        if (this.isLocked(room)) {
-          line += ` <font color="red">(locked)</font>`;
-        }
-        (0, import_kolmafia8.printHtml)(line);
-      }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
-    }
-  } }, { key: "farmZone", value: function farmZone(search) {
-    var tower = this.getRooms().find(
-      (room2) => (
-        // Tower POI
-        room2[3] === 10 && (this.getPos(room2) === search || this.getPoiName(room2).toLowerCase().includes(search.toLowerCase()))
-      )
-    );
-    var rooms = tower ? [tower] : this.findZones(search).filter((room2) => !this.isLocked(room2));
-    if (rooms.length !== 1) {
-      (0, import_kolmafia8.printHtml)(
-        `<font color="red">Found ${rooms.length} unlocked zones for ${search}, need exactly one to farm</font>`
-      );
-      this.printZones(search);
-      return;
-    }
-    var room = rooms[0];
-    (0, import_kolmafia8.printHtml)(
-      `Farming <font color="blue">${tower ? this.getPoiName(room) : this.getZoneName(room)}</font> at <font color="green">${this.getPos(room)}</font>`
-    );
-    (0, import_kolmafia8.setProperty)("_lastCombatLost", "false");
-    while (true) {
-      if ((0, import_kolmafia8.getProperty)("_lastCombatLost") === "true") {
-        (0, import_kolmafia8.print)("Lost last combat", "red");
-        return;
-      } else if ((0, import_kolmafia8.myAdventures)() === 0) {
-        (0, import_kolmafia8.print)("Out of advs", "red");
-        return;
-      } else if (this.reachedTurnLimit()) {
-        (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "red");
-        return;
-      } else if ((0, import_kolmafia8.myMp)() <= 100) {
-        (0, import_kolmafia8.print)("Out of MP", "red");
-        return;
-      }
-      if ((0, import_kolmafia8.myHp)() < (0, import_kolmafia8.myMaxhp)()) {
-        (0, import_kolmafia8.useSkill)(
-          $skill`Cannelloni Cocoon`,
-          Math.ceil(((0, import_kolmafia8.myMaxhp)() - (0, import_kolmafia8.myHp)()) / 1e3)
-        );
-      }
-      if (tower) {
-        (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
-        if (!(0, import_kolmafia8.handlingChoice)()) {
-          (0, import_kolmafia8.print)(
-            `The tower has stopped giving a choice, seems like you're done here.`,
-            "red"
-          );
-          return;
-        }
-        (0, import_kolmafia8.runChoice)(1);
-        (0, import_kolmafia8.visitUrl)("main.php");
-      } else {
-        (0, import_kolmafia8.visitUrl)(
-          `crimbo26.php?action=adventure&pos=${this.getPos(room)}`,
-          false
-        );
-      }
-      if ((0, import_kolmafia8.currentRound)() === 0) {
-        (0, import_kolmafia8.abort)("Adventured but didn't get a fight!");
-      }
-      Macro.skill($skill`Saucegeyser`).repeat().submit();
-    }
-  } }, { key: "reachedTurnLimit", value: function reachedTurnLimit() {
-    return (0, import_kolmafia8.myTurncount)() >= this.stopAtTurn || (0, import_kolmafia8.myAdventures)() <= this.keepAdvs;
-  } }, { key: "shouldFeedDemon", value: function shouldFeedDemon(page, room) {
-    var match = page.match(/descitem\((\d+)\)/);
-    if (import_kolmafia8.sessionStorage.getItem("checkedMall") !== "true") {
-      import_kolmafia8.sessionStorage.setItem("checkedmall", "true");
-      (0, import_kolmafia8.cliExecute)("mallcheck");
-    }
-    if (!match) {
-      (0, import_kolmafia8.print)(
-        `Couldn't figure out what the demon at ${this.getPos(room)} wants`,
-        "red"
-      );
-      return false;
-    }
-    var item = (0, import_kolmafia8.descToItem)(match[1]);
-    if ((0, import_kolmafia8.historicalPrice)(item) > args.demonprice) {
-      (0, import_kolmafia8.print)(
-        `Demon wants ${item} but that's ${(0, import_kolmafia8.historicalPrice)(item)} meat, skipping`,
-        "gray"
-      );
-      return false;
-    }
-    if ((0, import_kolmafia8.itemAmount)(item) === 0) {
-      if (args.demonbuy) {
-        var result = (0, import_kolmafia8.buy)(item, 1);
-        if (result) {
-          (0, import_kolmafia8.print)(`Demon wanted ${item} which you now have...`, "gray");
-          return true;
-        }
-      }
-      (0, import_kolmafia8.print)(`Demon wants ${item} but you don't have any, skipping`, "gray");
-      return false;
-    }
-    return true;
-  } }, {
-    key: "visitPoi",
-    value: function visitPoi(room) {
-      var attempt = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 0;
-      var page = (0, import_kolmafia8.visitUrl)(
-        `crimbo26.php?action=poi&pos=${this.getPos(room)}`,
-        false
-      );
-      if (!(0, import_kolmafia8.handlingChoice)()) {
-        var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
-        var name = this.getPoiName(room).replace(/^(A|An|The) /, "");
-        var reason = `No choice at ${this.getPos(room)}? You likely failed a ${ELEMENTS[room[1] & 7]} resistance test.`;
-        if (requires) {
-          this.pileResist.set(this.getPos(room), parseInt(requires[2]));
-          reason = `The <font color="${ELEMENT_COLORS[ELEMENTS[room[1] & 7]]}">${name}</font> at ${this.getPos(room)} ${requires[1]}`;
-        } else if ((0, import_kolmafia8.myAdventures)() <= 0) {
-          reason = `${name} has no choice at ${this.getPos(room)}, <font color="red">NOTE: You're out of adventures.</font>`;
-        } else if (attempt === 0) {
-          return this.visitPoi(room, attempt + 1);
-        }
-        var _loop = function _loop2() {
-          var _Object$entries$_i = _slicedToArray4(_Object$entries[_i2], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
-          var modifier = `${element.charAt(0).toUpperCase()}${element.slice(1)} Resistance`;
-          reason = reason.replace(
-            new RegExp(`(\\d+ )?${element} resistance`, "g"),
-            (text) => `<font color="${color}">${text}</font> (You have ${(0, import_kolmafia8.numericModifier)(modifier)})`
-          );
-        };
-        for (var _i2 = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i2 < _Object$entries.length; _i2++) {
-          _loop();
-        }
-        (0, import_kolmafia8.printHtml)(reason);
-      } else if (this.getPoiName(room) !== "A Sober Demon" || this.shouldFeedDemon(page, room)) {
-        if (!(0, import_kolmafia8.handlingChoice)()) {
-          (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
-        }
-        (0, import_kolmafia8.runChoice)(1);
-      }
-      (0, import_kolmafia8.visitUrl)("crimbo26.php?action=leave", false);
-    }
-    /**
-     * Attempts to conversvatively maximize and buff to cap the res test
-     */
-  }, { key: "prepareResistance", value: function prepareResistance(element, needed) {
-    var resist = () => (0, import_kolmafia8.numericModifier)(`${element} Resistance`);
-    if (resist() < needed) {
-      var resistMaximize = `${element} Resistance, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie`;
-      maximizeCached([resistMaximize]);
-      if (resist() < needed) {
-        (0, import_kolmafia8.maximize)(resistMaximize, false);
-      }
-    }
-    var _iterator5 = _createForOfIteratorHelper6($effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        var effect = _step5.value;
-        if (resist() >= needed) {
-          break;
-        }
-        if (have(effect) || !have((0, import_kolmafia8.toSkill)(effect)) || (0, import_kolmafia8.numericModifier)(effect, `${element} Resistance`) <= 0 || (0, import_kolmafia8.mpCost)((0, import_kolmafia8.toSkill)(effect)) >= (0, import_kolmafia8.myMp)()) {
-          continue;
-        }
-        if (effect === $effect`Scariersauce`) {
-          if (!have($item`velour viscometer`)) continue;
-          if ((0, import_kolmafia8.equippedAmount)($item`velour viscometer`) === 0) {
-            var oldEquip = (0, import_kolmafia8.equippedItem)($slot`acc1`);
-            (0, import_kolmafia8.equip)($slot`acc1`, $item`velour viscometer`);
-            (0, import_kolmafia8.useSkill)((0, import_kolmafia8.toSkill)(effect));
-            (0, import_kolmafia8.equip)($slot`acc1`, oldEquip);
-            continue;
-          }
-        }
-        (0, import_kolmafia8.useSkill)((0, import_kolmafia8.toSkill)(effect));
-      }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
-    }
-    return resist();
-  } }, { key: "visitPois", value: function visitPois(targets) {
-    var _this = this;
-    var _iterator6 = _createForOfIteratorHelper6((0, import_kolmafia8.getProperty)(PILE_RESIST_PREF).split(",")), _step6;
-    try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-        var entry = _step6.value;
-        var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray4(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
-        var room = this.rooms.get(
-          (parseInt(y) + 666) * 1333 + parseInt(x) + 666
-        );
-        if (room && !this.isUsed(room)) {
-          this.pileResist.set(`${x},${y}`, parseInt(resist));
-        }
-      }
-    } catch (err) {
-      _iterator6.e(err);
-    } finally {
-      _iterator6.f();
-    }
-    var poiNames = _toConsumableArray6(
-      new Set(
-        this.getRooms().filter((room2) => room2[3] !== 10).map((room2) => this.getPoiName(room2))
-      )
-    ).filter((poi) => poi !== "");
-    var wanted = [];
-    var failed = false;
-    var _iterator7 = _createForOfIteratorHelper6(
-      targets
-    ), _step7;
-    try {
-      var _loop3 = function _loop32() {
-        var target = _step7.value;
-        var search = ` ${target.toLowerCase().trim()} `;
-        var matches = poiNames.filter(
-          (poi) => ` ${poi.toLowerCase()} `.includes(search)
-        );
-        if (matches.length === 1) {
-          wanted.push(matches[0]);
-          return 1;
-        }
-        failed = true;
-        if (matches.length === 0) {
-          (0, import_kolmafia8.print)(`Don't know the POI: ${target}`, "red");
-        } else {
-          (0, import_kolmafia8.print)(
-            `'${target}' matches too many POIs: ${matches.join(", ")}`,
-            "red"
-          );
-        }
-      };
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        if (_loop3()) continue;
-      }
-    } catch (err) {
-      _iterator7.e(err);
-    } finally {
-      _iterator7.f();
-    }
-    if (failed) {
-      (0, import_kolmafia8.printHtml)(
-        `<font color="purple">Valid POIs are: ${poiNames.sort().map(
-          (s, ind) => `<font color="${ind % 2 === 0 ? "darkgreen" : "lightgreen"}">${s}</font>`
-        ).join(", ")}</font>`
-      );
-      return;
-    }
-    var rooms = this.getRooms().filter(
-      (room2) => wanted.includes(this.getPoiName(room2)) && !this.isUsed(room2) && !this.isLocked(room2) && (args.element === void 0 || ELEMENTS[room2[1] & 7] === (args.element === "none" ? "" : args.element))
-    );
-    var allResMaximize = "all res, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie";
-    var allRes = /* @__PURE__ */ new Map();
-    if (rooms.some((room2) => room2[3] === 7)) {
-      maximizeCached([allResMaximize]);
-    }
-    ELEMENTS.filter((s) => s).forEach(
-      (s) => allRes.set(s, (0, import_kolmafia8.numericModifier)(`${s} Resistance`))
-    );
-    var elementRes = /* @__PURE__ */ new Map();
-    try {
-      var _iterator8 = _createForOfIteratorHelper6(
-        rooms
-      ), _step8;
-      try {
-        var _loop2 = function _loop22() {
-          var room2 = _step8.value;
-          if ((0, import_kolmafia8.myAdventures)() <= 0) {
-            (0, import_kolmafia8.print)(`Not continuing, you're out of adventures.`, "red");
-            return { v: void 0 };
-          }
-          if (_this.reachedTurnLimit()) {
-            (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "blue");
-            return { v: void 0 };
-          }
-          var element = ELEMENTS[room2[1] & 7];
-          if (room2[3] !== 7 || !_this.pileResist.has(_this.getPos(room2))) {
-            _this.visitPoi(room2);
-            if (room2[3] !== 7 || !_this.pileResist.has(_this.getPos(room2))) {
-              return 0;
-            }
-          }
-          var needed = _this.getMinResist(room2);
-          if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
-            if ((allRes.get(element) ?? 0) >= needed) {
-              maximizeCached([allResMaximize]);
-              if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < (allRes.get(element) ?? 0)) {
-                (0, import_kolmafia8.maximize)(allResMaximize, false);
-              }
-              ELEMENTS.filter((s) => s).forEach(
-                (s) => allRes.set(s, (0, import_kolmafia8.numericModifier)(`${s} Resistance`))
-              );
-            }
-            if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed && (elementRes.get(element) ?? Infinity) >= needed) {
-              var reached = _this.prepareResistance(element, needed);
-              elementRes.set(
-                element,
-                $effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`.filter((effect) => !have(effect) && have((0, import_kolmafia8.toSkill)(effect))).reduce(
-                  (total, effect) => total + Math.max(
-                    0,
-                    (0, import_kolmafia8.numericModifier)(effect, `${element} Resistance`)
-                  ),
-                  reached
-                )
-              );
-            }
-            if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
-              (0, import_kolmafia8.printHtml)(
-                `<font color="gray">Skipping ${_this.getPoiName(room2)} at ${_this.getPos(room2)}, needs at least <font color="${ELEMENT_COLORS[element]}">${needed} ${element} resistance</font>, you have ${(0, import_kolmafia8.numericModifier)(`${element} Resistance`)}</font>`
-              );
-              return 0;
-            }
-          }
-          _this.visitPoi(room2);
-        }, _ret;
-        for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-          _ret = _loop2();
-          if (_ret === 0) continue;
-          if (_ret) return _ret.v;
-        }
-      } catch (err) {
-        _iterator8.e(err);
-      } finally {
-        _iterator8.f();
-      }
-    } finally {
-      (0, import_kolmafia8.setProperty)(
-        PILE_RESIST_PREF,
-        _toConsumableArray6(this.pileResist).map((_ref) => {
-          var _ref2 = _slicedToArray4(_ref, 2), pos = _ref2[0], resist2 = _ref2[1];
-          return `${pos.replace(",", ":")}:${resist2}`;
-        }).join(",")
-      );
-    }
-  } }, { key: "dumpRooms", value: function dumpRooms() {
-    var lines = [
-      "# gateTower: id of the guard tower blocking this room",
-      "# locked: a guard tower is still blocking it",
-      "# used: you already did this POI",
-      "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
-    ];
-    var _iterator9 = _createForOfIteratorHelper6(
-      this.getRooms()
-    ), _step9;
-    try {
-      for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-        var room = _step9.value;
-        var fields = [
-          room[0],
-          this.getX(room),
-          this.getY(room),
-          ELEMENTS[room[1] & 7],
-          this.getExits(room),
-          this.getZoneName(room).replace(/^The /, ""),
-          room[3] === 0 ? "" : POI_TYPES[room[3]] || room[3],
-          this.getPoiName(room),
-          room[5],
-          this.isLocked(room),
-          this.isUsed(room),
-          room[6]
-        ];
-        lines.push(fields.join("	"));
-      }
-    } catch (err) {
-      _iterator9.e(err);
-    } finally {
-      _iterator9.f();
-    }
-    (0, import_kolmafia8.bufferToFile)(`${lines.join("\n")}
-`, "crimbo26_poi_dump.tsv");
-    (0, import_kolmafia8.print)(`Dumped ${this.rooms.size} rooms to crimbo26_poi_dump.tsv`, "blue");
   } }]);
 })();
+
+// src/index.ts
 function main() {
   var argString = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : "";
   Args.fill(args, argString);
@@ -4928,21 +5240,16 @@ function main() {
     Args.showHelp(args);
     return;
   }
-  var labyrinth = new HellLabyrinth();
-  labyrinth.loadRooms();
-  labyrinth.updateRooms();
-  if (args.turns !== void 0 && args.turns < 0) {
-    labyrinth.keepAdvs = -args.turns;
-  } else if (args.turns !== void 0) {
-    labyrinth.stopAtTurn = (0, import_kolmafia8.myTurncount)() + args.turns;
-  }
+  var labyrinth = new Labyrinth();
+  labyrinth.load();
+  setTurnLimit(args.turns);
   if (args.dump) {
-    labyrinth.dumpRooms();
+    dumpRooms(labyrinth);
   } else if (args.zone) {
-    labyrinth.printZones(args.zone);
+    printZones(labyrinth, args.zone);
   } else if (args.farm) {
-    labyrinth.farmZone(args.farm);
+    farmZone(labyrinth, args.farm);
   } else {
-    labyrinth.visitPois(args.targetpoi);
+    visitPois(labyrinth, args.targetpoi);
   }
 }
