@@ -5053,6 +5053,7 @@ function _toPrimitive8(t, e) {
 var ROOMS_FILE = "crimbo26_rooms.txt";
 var STATE_FILE = "crimbo26_state.json";
 var PILE_RESIST_PREF = "crimbo26PileResist";
+var PILE_RESIST_URL = "https://crimbo26.lib.co.nz/piles.json";
 var Labyrinth = /* @__PURE__ */ (function() {
   function Labyrinth2() {
     _classCallCheck8(this, Labyrinth2);
@@ -5154,6 +5155,35 @@ var Labyrinth = /* @__PURE__ */ (function() {
     } finally {
       _iterator2.f();
     }
+    var unknownPiles = _toConsumableArray7(this.rooms.values()).filter(
+      (room2) => room2.poiType === PILE_OF_GEMS && !this.isUsed(room2) && !this.isLocked(room2) && !this.pileResist.has(room2.pos)
+    );
+    if (unknownPiles.length > 2) {
+      this.loadSharedPileResist();
+    }
+  } }, { key: "loadSharedPileResist", value: function loadSharedPileResist() {
+    var piles;
+    try {
+      piles = JSON.parse((0, import_kolmafia13.visitUrl)(PILE_RESIST_URL, false)).piles;
+    } catch (_unused) {
+      return;
+    }
+    var _iterator3 = _createForOfIteratorHelper9(
+      piles
+    ), _step3;
+    try {
+      for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
+        var pile = _step3.value;
+        var room = this.rooms.get(Room.idAt(pile.x, pile.y));
+        if (room && !this.isUsed(room)) {
+          this.pileResist.set(room.pos, pile.resist);
+        }
+      }
+    } catch (err) {
+      _iterator3.e(err);
+    } finally {
+      _iterator3.f();
+    }
   } }, {
     key: "savePileResist",
     value: function savePileResist() {
@@ -5207,12 +5237,12 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     return rooms.filter((room) => {
       var letters = room.code.split("");
-      var _iterator3 = _createForOfIteratorHelper9(
+      var _iterator4 = _createForOfIteratorHelper9(
         search.split("")
-      ), _step3;
+      ), _step4;
       try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          var letter = _step3.value;
+        for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
+          var letter = _step4.value;
           if (letter === "*") {
             continue;
           }
@@ -5223,9 +5253,9 @@ var Labyrinth = /* @__PURE__ */ (function() {
           letters.splice(index, 1);
         }
       } catch (err) {
-        _iterator3.e(err);
+        _iterator4.e(err);
       } finally {
-        _iterator3.f();
+        _iterator4.f();
       }
       return true;
     });
