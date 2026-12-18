@@ -4278,7 +4278,8 @@ var args = Args.create(
         ["stench"],
         ["spooky"],
         ["sleaze"],
-        ["none"]
+        ["none"],
+        ["physical"]
       ]
     }),
     demonprice: Args.number({
