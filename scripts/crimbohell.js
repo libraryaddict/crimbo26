@@ -5203,7 +5203,8 @@ var Labyrinth = /* @__PURE__ */ (function() {
     return _toConsumableArray7(this.rooms.values()).sort(
       (a, b) => (
         // Unknown piles are prioritized as they're probably "larger"
-        Number(this.isUnknownPile(b)) - Number(this.isUnknownPile(a)) || this.minResist(b) - this.minResist(a)
+        Number(this.isUnknownPile(b)) - Number(this.isUnknownPile(a)) || this.minResist(b) - this.minResist(a) || // Groups elements together
+        a.element.localeCompare(b.element)
       )
     );
   } }, { key: "isUnknownPile", value: function isUnknownPile(room) {
