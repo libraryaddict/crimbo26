@@ -5156,7 +5156,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
       _iterator2.f();
     }
     var unknownPiles = _toConsumableArray7(this.rooms.values()).filter(
-      (room2) => room2.poiType === PILE_OF_GEMS && !this.isUsed(room2) && !this.isLocked(room2) && !this.pileResist.has(room2.pos)
+      (room2) => this.isUnknownPile(room2) && !this.isUsed(room2) && !this.isLocked(room2)
     );
     if (unknownPiles.length > 2) {
       this.loadSharedPileResist();
@@ -5198,8 +5198,13 @@ var Labyrinth = /* @__PURE__ */ (function() {
     // Furthest out first, for the highest rewards
   }, { key: "sortedRooms", value: function sortedRooms() {
     return _toConsumableArray7(this.rooms.values()).sort(
-      (a, b) => this.minResist(b) - this.minResist(a)
+      (a, b) => (
+        // Unknown piles are prioritized as they're probably "larger"
+        Number(this.isUnknownPile(b)) - Number(this.isUnknownPile(a)) || this.minResist(b) - this.minResist(a)
+      )
     );
+  } }, { key: "isUnknownPile", value: function isUnknownPile(room) {
+    return room.poiType === PILE_OF_GEMS && !this.pileResist.has(room.pos);
   } }, { key: "minResist", value: function minResist(room) {
     var known = this.pileResist.get(room.pos);
     if (known !== void 0) {
