@@ -4821,8 +4821,14 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
             return { v: void 0 };
           }
           var element = ELEMENTS[room2[1] & 7];
+          if (room2[3] !== 7 || !_this.pileResist.has(_this.getPos(room2))) {
+            _this.visitPoi(room2);
+            if (room2[3] !== 7 || !_this.pileResist.has(_this.getPos(room2))) {
+              return 0;
+            }
+          }
           var needed = _this.getMinResist(room2);
-          if (room2[3] === 7 && (0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
+          if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
             if ((allRes.get(element) ?? 0) >= needed) {
               maximizeCached([allResMaximize]);
               if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < (allRes.get(element) ?? 0)) {
