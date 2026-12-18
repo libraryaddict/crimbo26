@@ -4653,6 +4653,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
   } }, {
     key: "visitPoi",
     value: function visitPoi(room) {
+      var attempt = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 0;
       var page = (0, import_kolmafia8.visitUrl)(
         `crimbo26.php?action=poi&pos=${this.getPos(room)}`,
         false
@@ -4666,6 +4667,8 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
           reason = `The <font color="${ELEMENT_COLORS[ELEMENTS[room[1] & 7]]}">${name}</font> at ${this.getPos(room)} ${requires[1]}`;
         } else if ((0, import_kolmafia8.myAdventures)() <= 0) {
           reason = `${name} has no choice at ${this.getPos(room)}, <font color="red">NOTE: You're out of adventures.</font>`;
+        } else if (attempt === 0) {
+          return this.visitPoi(room, attempt + 1);
         }
         var _loop = function _loop2() {
           var _Object$entries$_i = _slicedToArray4(_Object$entries[_i2], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
