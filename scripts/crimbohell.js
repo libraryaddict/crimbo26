@@ -4693,11 +4693,11 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
   }, { key: "prepareResistance", value: function prepareResistance(element, needed) {
     var resist = () => (0, import_kolmafia8.numericModifier)(`${element} Resistance`);
     if (resist() < needed) {
-      maximizeCached(
-        [
-          `${element} Resistance, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie`
-        ]
-      );
+      var resistMaximize = `${element} Resistance, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie`;
+      maximizeCached([resistMaximize]);
+      if (resist() < needed) {
+        (0, import_kolmafia8.maximize)(resistMaximize, false);
+      }
     }
     var _iterator5 = _createForOfIteratorHelper6($effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`), _step5;
     try {
@@ -4728,15 +4728,16 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
     return resist();
   } }, { key: "visitPois", value: function visitPois(targets) {
+    var _this = this;
     var _iterator6 = _createForOfIteratorHelper6((0, import_kolmafia8.getProperty)(PILE_RESIST_PREF).split(",")), _step6;
     try {
       for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
         var entry = _step6.value;
         var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray4(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
-        var _room = this.rooms.get(
+        var room = this.rooms.get(
           (parseInt(y) + 666) * 1333 + parseInt(x) + 666
         );
-        if (_room && !this.isUsed(_room)) {
+        if (room && !this.isUsed(room)) {
           this.pileResist.set(`${x},${y}`, parseInt(resist));
         }
       }
@@ -4756,7 +4757,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       targets
     ), _step7;
     try {
-      var _loop2 = function _loop22() {
+      var _loop3 = function _loop32() {
         var target = _step7.value;
         var search = ` ${target.toLowerCase().trim()} `;
         var matches = poiNames.filter(
@@ -4777,7 +4778,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         }
       };
       for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        if (_loop2()) continue;
+        if (_loop3()) continue;
       }
     } catch (err) {
       _iterator7.e(err);
@@ -4795,92 +4796,73 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     var rooms = this.getRooms().filter(
       (room2) => wanted.includes(this.getPoiName(room2)) && !this.isUsed(room2) && !this.isLocked(room2) && (args.element === void 0 || ELEMENTS[room2[1] & 7] === (args.element === "none" ? "" : args.element))
     );
-    var highest = /* @__PURE__ */ new Map();
-    var _iterator8 = _createForOfIteratorHelper6(
-      rooms
-    ), _step8;
+    var allResMaximize = "all res, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie";
+    var allRes = /* @__PURE__ */ new Map();
+    if (rooms.some((room2) => room2[3] === 7)) {
+      maximizeCached([allResMaximize]);
+    }
+    ELEMENTS.filter((s) => s).forEach(
+      (s) => allRes.set(s, (0, import_kolmafia8.numericModifier)(`${s} Resistance`))
+    );
+    var elementRes = /* @__PURE__ */ new Map();
     try {
-      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-        var _room2 = _step8.value;
-        if (_room2[3] === 7) {
-          var element = ELEMENTS[_room2[1] & 7];
-          highest.set(
-            element,
-            Math.max(highest.get(element) ?? 0, this.getMinResist(_room2))
-          );
+      var _iterator8 = _createForOfIteratorHelper6(
+        rooms
+      ), _step8;
+      try {
+        var _loop2 = function _loop22() {
+          var room2 = _step8.value;
+          if ((0, import_kolmafia8.myAdventures)() <= 0) {
+            (0, import_kolmafia8.print)(`Not continuing, you're out of adventures.`, "red");
+            return { v: void 0 };
+          }
+          if (_this.reachedTurnLimit()) {
+            (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "blue");
+            return { v: void 0 };
+          }
+          var element = ELEMENTS[room2[1] & 7];
+          var needed = _this.getMinResist(room2);
+          if (room2[3] === 7 && (0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
+            if ((allRes.get(element) ?? 0) >= needed) {
+              maximizeCached([allResMaximize]);
+              if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < (allRes.get(element) ?? 0)) {
+                (0, import_kolmafia8.maximize)(allResMaximize, false);
+              }
+              ELEMENTS.filter((s) => s).forEach(
+                (s) => allRes.set(s, (0, import_kolmafia8.numericModifier)(`${s} Resistance`))
+              );
+            }
+            if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed && (elementRes.get(element) ?? Infinity) >= needed) {
+              var reached = _this.prepareResistance(element, needed);
+              elementRes.set(
+                element,
+                $effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`.filter((effect) => !have(effect) && have((0, import_kolmafia8.toSkill)(effect))).reduce(
+                  (total, effect) => total + Math.max(
+                    0,
+                    (0, import_kolmafia8.numericModifier)(effect, `${element} Resistance`)
+                  ),
+                  reached
+                )
+              );
+            }
+            if ((0, import_kolmafia8.numericModifier)(`${element} Resistance`) < needed) {
+              (0, import_kolmafia8.printHtml)(
+                `<font color="gray">Skipping ${_this.getPoiName(room2)} at ${_this.getPos(room2)}, needs at least <font color="${ELEMENT_COLORS[element]}">${needed} ${element} resistance</font>, you have ${(0, import_kolmafia8.numericModifier)(`${element} Resistance`)}</font>`
+              );
+              return 0;
+            }
+          }
+          _this.visitPoi(room2);
+        }, _ret;
+        for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
+          _ret = _loop2();
+          if (_ret === 0) continue;
+          if (_ret) return _ret.v;
         }
-      }
-    } catch (err) {
-      _iterator8.e(err);
-    } finally {
-      _iterator8.f();
-    }
-    var reached = /* @__PURE__ */ new Map();
-    var _iterator9 = _createForOfIteratorHelper6(
-      highest
-    ), _step9;
-    try {
-      for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-        var _step9$value = _slicedToArray4(_step9.value, 2), _element = _step9$value[0], needed = _step9$value[1];
-        reached.set(_element, this.prepareResistance(_element, needed));
-      }
-    } catch (err) {
-      _iterator9.e(err);
-    } finally {
-      _iterator9.f();
-    }
-    var toVisit = [];
-    var skipped = [];
-    var _iterator0 = _createForOfIteratorHelper6(
-      rooms
-    ), _step0;
-    try {
-      for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
-        var _room3 = _step0.value;
-        var _element2 = ELEMENTS[_room3[1] & 7];
-        var _resist = reached.get(_element2) ?? 0;
-        if (_room3[3] === 7 && _resist < this.getMinResist(_room3)) {
-          skipped.push(
-            `<font color="gray">Skipping ${this.getPoiName(_room3)} at ${this.getPos(_room3)}, needs at least <font color="${ELEMENT_COLORS[_element2]}">${this.getMinResist(_room3)} ${_element2} resistance</font>, you have ${_resist}</font>`
-          );
-          continue;
-        }
-        toVisit.push(_room3);
-      }
-    } catch (err) {
-      _iterator0.e(err);
-    } finally {
-      _iterator0.f();
-    }
-    if (skipped.length > 10) {
-      skipped.splice(
-        5,
-        skipped.length - 10,
-        `<font color="gray">(${skipped.length - 10} piles skipped...)</font>`
-      );
-    }
-    for (var _i3 = 0, _skipped = skipped; _i3 < _skipped.length; _i3++) {
-      var line = _skipped[_i3];
-      (0, import_kolmafia8.printHtml)(line);
-    }
-    try {
-      for (var _i4 = 0, _toVisit = toVisit; _i4 < _toVisit.length; _i4++) {
-        var room = _toVisit[_i4];
-        if ((0, import_kolmafia8.myAdventures)() <= 0) {
-          (0, import_kolmafia8.print)(`Not continuing, you're out of adventures.`, "red");
-          return;
-        }
-        if (this.reachedTurnLimit()) {
-          (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "blue");
-          return;
-        }
-        if (room[3] === 7) {
-          this.prepareResistance(
-            ELEMENTS[room[1] & 7],
-            this.getMinResist(room)
-          );
-        }
-        this.visitPoi(room);
+      } catch (err) {
+        _iterator8.e(err);
+      } finally {
+        _iterator8.f();
       }
     } finally {
       (0, import_kolmafia8.setProperty)(
@@ -4898,12 +4880,12 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       "# used: you already did this POI",
       "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
     ];
-    var _iterator1 = _createForOfIteratorHelper6(
+    var _iterator9 = _createForOfIteratorHelper6(
       this.getRooms()
-    ), _step1;
+    ), _step9;
     try {
-      for (_iterator1.s(); !(_step1 = _iterator1.n()).done; ) {
-        var room = _step1.value;
+      for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
+        var room = _step9.value;
         var fields = [
           room[0],
           this.getX(room),
@@ -4921,9 +4903,9 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         lines.push(fields.join("	"));
       }
     } catch (err) {
-      _iterator1.e(err);
+      _iterator9.e(err);
     } finally {
-      _iterator1.f();
+      _iterator9.f();
     }
     (0, import_kolmafia8.bufferToFile)(`${lines.join("\n")}
 `, "crimbo26_poi_dump.tsv");
