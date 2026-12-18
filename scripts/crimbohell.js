@@ -3797,6 +3797,9 @@ var args = Args.create(
     turns: Args.number({
       help: "Turns to spend, eg 'turns=100'. Use a negative number to stop at that many adventures left instead, eg 'turns=-100'. Unlimited if not set"
     }),
+    nofetch: Args.flag({
+      help: "If using this flag, doesn't fetch cached pile resists from https://crimbo26.lib.co.nz/piles.json"
+    }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv"
     }),
@@ -5158,7 +5161,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     var unknownPiles = _toConsumableArray7(this.rooms.values()).filter(
       (room2) => this.isUnknownPile(room2) && !this.isUsed(room2) && !this.isLocked(room2)
     );
-    if (unknownPiles.length > 2) {
+    if (!args.nofetch && unknownPiles.length > 2) {
       this.loadSharedPileResist();
     }
   } }, { key: "loadSharedPileResist", value: function loadSharedPileResist() {
