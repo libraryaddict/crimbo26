@@ -23,16 +23,107 @@ __export(index_exports, {
   main: () => main
 });
 module.exports = __toCommonJS(index_exports);
-var import_kolmafia6 = require("kolmafia");
+var import_kolmafia8 = require("kolmafia");
 
 // node_modules/libram/dist/combat.js
-var import_kolmafia4 = require("kolmafia");
+var import_kolmafia5 = require("kolmafia");
 
 // node_modules/libram/dist/lib.js
-var import_kolmafia3 = require("kolmafia");
+var import_kolmafia4 = require("kolmafia");
+
+// node_modules/libram/dist/logger.js
+var import_kolmafia = require("kolmafia");
+function _classCallCheck(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
+}
+function _defineProperties(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey(o.key), o);
+  }
+}
+function _createClass(e, r, t) {
+  return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+}
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+var LogLevels;
+(function(LogLevels2) {
+  LogLevels2[LogLevels2["NONE"] = 0] = "NONE";
+  LogLevels2[LogLevels2["ERROR"] = 1] = "ERROR";
+  LogLevels2[LogLevels2["WARNING"] = 2] = "WARNING";
+  LogLevels2[LogLevels2["INFO"] = 3] = "INFO";
+  LogLevels2[LogLevels2["DEBUG"] = 4] = "DEBUG";
+})(LogLevels || (LogLevels = {}));
+var defaultHandlers = {
+  [LogLevels.INFO]: (message) => {
+    (0, import_kolmafia.printHtml)(`<b>[Libram Info]</b> ${message}`);
+    (0, import_kolmafia.logprint)(`[Libram] ${message}`);
+    return;
+  },
+  [LogLevels.WARNING]: (message) => {
+    (0, import_kolmafia.printHtml)(`<span style="background: orange; color: white;"><b>[Libram Warning]</b> ${message}</span>`);
+    (0, import_kolmafia.logprint)(`[Libram] ${message}`);
+    return;
+  },
+  [LogLevels.ERROR]: (error) => {
+    (0, import_kolmafia.printHtml)(`<span style="background: red; color: white;"><b>[Libram Error]</b> ${error.toString()}</span>`);
+    (0, import_kolmafia.logprint)(`[Libram] ${error}`);
+    return;
+  },
+  [LogLevels.DEBUG]: (message) => {
+    (0, import_kolmafia.printHtml)(`<span style="background: red; color: white;"><b>[Libram Debug]</b> ${message}</span>`);
+    (0, import_kolmafia.logprint)(`[Libram] ${message}`);
+    return;
+  }
+};
+var Logger = /* @__PURE__ */ (function() {
+  function Logger2() {
+    _classCallCheck(this, Logger2);
+    _defineProperty(
+      this,
+      "handlers",
+      defaultHandlers
+    );
+  }
+  return _createClass(Logger2, [{ key: "level", get: function get2() {
+    return Logger2.currentLevel;
+  } }, { key: "setLevel", value: function setLevel(level) {
+    Logger2.currentLevel = level;
+  } }, {
+    key: "setHandler",
+    value: function setHandler(level, callback) {
+      this.handlers[level] = callback;
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  }, { key: "log", value: function log(level, message) {
+    if (this.level >= level)
+      this.handlers[level](message);
+  } }, { key: "info", value: function info(message) {
+    this.log(LogLevels.INFO, message);
+  } }, { key: "warning", value: function warning(message) {
+    this.log(LogLevels.WARNING, message);
+  } }, { key: "error", value: function error(message) {
+    this.log(LogLevels.ERROR, message);
+  } }, { key: "debug", value: function debug(message) {
+    this.log(LogLevels.DEBUG, message);
+  } }]);
+})();
+_defineProperty(Logger, "currentLevel", LogLevels.ERROR);
+var logger_default = new Logger();
 
 // node_modules/libram/dist/property.js
-var import_kolmafia = require("kolmafia");
+var import_kolmafia2 = require("kolmafia");
 
 // node_modules/libram/dist/propertyTypes.js
 var booleanProperties = ["abortOnChoiceWhenNotInChoice", "addChatCommandLine", "addCreationQueue", "addStatusBarToFrames", "allowCloseableDesktopTabs", "allowNegativeTally", "allowNonMoodBurning", "allowSummonBurning", "autoHighlightOnFocus", "broadcastEvents", "cacheMallSearches", "chatBeep", "chatLinksUseRelay", "compactChessboard", "copyAsHTML", "customizedTabs", "debugBuy", "debugConsequences", "debugFoxtrotRemoval", "debugPathnames", "debugTopMenuStyle", "gapProtection", "gitInstallDependencies", "gitShowCommitMessages", "gitUpdateOnLogin", "greenScreenProtection", "guiUsesOneWindow", "hideServerDebugText", "logAcquiredItems", "logBattleAction", "logBrowserInteractions", "logChatMessages", "logChatRequests", "logCleanedHTML", "logDecoratedResponses", "logFamiliarActions", "logGainMessages", "logReadableHTML", "logPreferenceChange", "logMonsterHealth", "logReverseOrder", "logStatGains", "logStatusEffects", "logStatusOnLogin", "macroDebug", "macroLens", "mementoListActive", "mergeHobopolisChat", "printStackOnAbort", "proxySet", "relayAddSounds", "relayAddsCustomCombat", "relayAddsDiscoHelper", "relayAddsGraphicalCLI", "relayAddsQuickScripts", "relayAddsRestoreLinks", "relayAddsUpArrowLinks", "relayAddsUseLinks", "relayAddsWikiLinks", "relayAllowRemoteAccess", "relayBrowserOnly", "relayCacheUncacheable", "relayFormatsChatText", "relayHidesJunkMallItems", "relayMaintainsEffects", "relayMaintainsHealth", "relayMaintainsMana", "relayOverridesImages", "relayRunsAfterAdventureScript", "relayRunsBeforeBattleScript", "relayRunsBeforePVPScript", "relayScriptButtonFirst", "relayTextualizesEffects", "relayTrimsZapList", "relayUsesInlineLinks", "relayUsesIntegratedChat", "relayWarnOnRecoverFailure", "removeMalignantEffects", "retryFailedNetworkRequests", "saveSettingsOnSet", "separateTitleAndMenuBar", "sharePriceData", "showAllRequests", "showExceptionalRequests", "stealthLogin", "svnAlwaysAdd", "svnAlwaysOverwrite", "svnInstallDependencies", "svnShowCommitMessages", "svnUpdateOnLogin", "switchEquipmentForBuffs", "syncAfterSvnUpdate", "useChatToolbar", "useContactsFrame", "useDevServer", "useDockIconBadge", "useHugglerChannel", "useImageCache", "useLastUserAgent", "useSystemTrayIcon", "useTabbedChatFrame", "useToolbars", "useCachedVolcanoMaps", "useZoneComboBox", "verboseSpeakeasy", "verboseFloundry", "wrapLongLines", "_faxDataChanged", "_gitUpdated", "_svnRepoFileFetched", "_svnUpdated", "allowRestWhenFull", "antagonisticSnowmanKitAvailable", "arcadeGameHints", "armoryUnlocked", "ascensionSeedAutomation", "autoForbidIgnoringStores", "autoCraft", "autoQuest", "autoEntangle", "autoGarish", "autoManaRestore", "autoFillMayoMinder", "autoPinkyRing", "autoPlantHardcore", "autoPlantSoftcore", "autoPotionID", "autoRepairBoxServants", "autoSatisfyWithCloset", "autoSatisfyWithCoinmasters", "autoSatisfyWithMall", "autoSatisfyWithNPCs", "autoSatisfyWithStash", "autoSatisfyWithStorage", "autoSatisfyWithShop", "autoSellingShorts", "autoSetConditions", "autoSteal", "autoTuxedo", "backupCameraReverserEnabled", "badMoonEncounter01", "badMoonEncounter02", "badMoonEncounter03", "badMoonEncounter04", "badMoonEncounter05", "badMoonEncounter06", "badMoonEncounter07", "badMoonEncounter08", "badMoonEncounter09", "badMoonEncounter10", "badMoonEncounter11", "badMoonEncounter12", "badMoonEncounter13", "badMoonEncounter14", "badMoonEncounter15", "badMoonEncounter16", "badMoonEncounter17", "badMoonEncounter18", "badMoonEncounter19", "badMoonEncounter20", "badMoonEncounter21", "badMoonEncounter22", "badMoonEncounter23", "badMoonEncounter24", "badMoonEncounter25", "badMoonEncounter26", "badMoonEncounter27", "badMoonEncounter28", "badMoonEncounter29", "badMoonEncounter30", "badMoonEncounter31", "badMoonEncounter32", "badMoonEncounter33", "badMoonEncounter34", "badMoonEncounter35", "badMoonEncounter36", "badMoonEncounter37", "badMoonEncounter38", "badMoonEncounter39", "badMoonEncounter40", "badMoonEncounter41", "badMoonEncounter42", "badMoonEncounter43", "badMoonEncounter44", "badMoonEncounter45", "badMoonEncounter46", "badMoonEncounter47", "badMoonEncounter48", "barrelShrineUnlocked", "batWingsBatHoleEntrance", "batWingsBatratBurrow", "batWingsBeanbatChamber", "batWingsGuanoJunction", "bigBrotherRescued", "blackBartsBootyAvailable", "bondAdv", "bondBeach", "bondBeat", "bondBooze", "bondBridge", "bondDesert", "bondDR", "bondDrunk1", "bondDrunk2", "bondHoney", "bondHP", "bondInit", "bondItem1", "bondItem2", "bondItem3", "bondJetpack", "bondMartiniDelivery", "bondMartiniPlus", "bondMartiniTurn", "bondMeat", "bondMox1", "bondMox2", "bondMPregen", "bondMus1", "bondMus2", "bondMys1", "bondMys2", "bondSpleen", "bondStat", "bondStat2", "bondStealth", "bondStealth2", "bondSymbols", "bondWar", "bondWeapon2", "bondWpn", "bookOfIronyAvailable", "booPeakLit", "bootsCharged", "breakfastCompleted", "burlyBodyguardReceivedBonus", "burrowgrubHiveUsed", "calzoneOfLegendEaten", "candyCaneSwordApartmentBuilding", "candyCaneSwordBlackForest", "candyCaneSwordBowlingAlley", "candyCaneSwordCopperheadClub", "candyCaneSwordDailyDungeon", "candyCaneSwordDefiledCranny", "candyCaneSwordFunHouse", "candyCaneSwordShore", "candyCaneSwordWarFratRoom", "candyCaneSwordWarFratZetas", "candyCaneSwordWarHippyBait", "candyCaneSwordWarHippyLine", "canteenUnlocked", "chaosButterflyThrown", "chatbotScriptExecuted", "chateauAvailable", "chatLiterate", "chatServesUpdates", "checkJackassHardcore", "checkJackassSoftcore", "clanAttacksEnabled", "coldAirportAlways", "considerShadowNoodles", "controlRoomUnlock", "concertVisited", "controlPanel1", "controlPanel2", "controlPanel3", "controlPanel4", "controlPanel5", "controlPanel6", "controlPanel7", "controlPanel8", "controlPanel9", "corralUnlocked", "crAlways", "crimbo23ArmoryAtWar", "crimbo23BarAtWar", "crimbo23CafeAtWar", "crimbo23CottageAtWar", "crimbo23FoundryAtWar", "cyberDatastickCollected", "dailyDungeonDone", "dampOldBootPurchased", "daycareOpen", "deepDishOfLegendEaten", "demonSummoned", "dinseyAudienceEngagement", "dinseyGarbagePirate", "dinseyRapidPassEnabled", "dinseyRollercoasterNext", "dinseySafetyProtocolsLoose", "doghouseBoarded", "dontStopForCounters", "drippingHallUnlocked", "drippyShieldUnlocked", "edUsedLash", "eldritchFissureAvailable", "eldritchHorrorAvailable", "enqueueForConsumption", "errorOnAmbiguousFold", "essenceOfAnnoyanceAvailable", "essenceOfBearAvailable", "expressCardUsed", "falloutShelterChronoUsed", "falloutShelterCoolingTankUsed", "fireExtinguisherBatHoleUsed", "fireExtinguisherChasmUsed", "fireExtinguisherCyrptUsed", "fireExtinguisherDesertUsed", "fireExtinguisherHaremUsed", "fistTeachingsHaikuDungeon", "fistTeachingsPokerRoom", "fistTeachingsBarroomBrawl", "fistTeachingsConservatory", "fistTeachingsBatHole", "fistTeachingsFunHouse", "fistTeachingsMenagerie", "fistTeachingsSlums", "fistTeachingsFratHouse", "fistTeachingsRoad", "fistTeachingsNinjaSnowmen", "flickeringPixel1", "flickeringPixel2", "flickeringPixel3", "flickeringPixel4", "flickeringPixel5", "flickeringPixel6", "flickeringPixel7", "flickeringPixel8", "floristFriarAvailable", "floristFriarChecked", "frAlways", "frCemetaryUnlocked", "friarsBlessingReceived", "frMountainsUnlocked", "frSwampUnlocked", "frVillageUnlocked", "frWoodUnlocked", "getawayCampsiteUnlocked", "ghostPencil1", "ghostPencil2", "ghostPencil3", "ghostPencil4", "ghostPencil5", "ghostPencil6", "ghostPencil7", "ghostPencil8", "ghostPencil9", "gingerAdvanceClockUnlocked", "gingerBlackmailAccomplished", "gingerbreadCityAvailable", "gingerExtraAdventures", "gingerNegativesDropped", "gingerSewersUnlocked", "gingerSubwayLineUnlocked", "gingerRetailUnlocked", "glitchItemAvailable", "grabCloversHardcore", "grabCloversSoftcore", "grandpaUnlockedBlankPrescriptionSheet", "grandpaUnlockedEelSauce", "grandpaUnlockedFishyWand", "grandpaUnlockedGlowingSyringe", "grandpaUnlockedGroupieSpangles", "grandpaUnlockedHairOfTheFish", "grandpaUnlockedHalibut", "grandpaUnlockedHeavilyInvestedInPunFutures", "grandpaUnlockedJellyfishGel", "grandpaUnlockedMarineAquamarine", "grandpaUnlockedMidgetClownfish", "grandpaUnlockedSeaRadish", "grandpaUnlockedTrophyFish", "grandpaUnlockedWaterPoloCap", "grandpaUnlockedWaterPoloMitt", "guideToSafariAvailable", "guyMadeOfBeesDefeated", "hallowienerDefiledNook", "hallowienerGuanoJunction", "hallowienerKnollGym", "hallowienerMadnessBakery", "hallowienerMiddleChamber", "hallowienerOvergrownLot", "hallowienerSkeletonStore", "hallowienerSmutOrcs", "hallowienerSonofaBeach", "hallowienerVolcoino", "hardcorePVPWarning", "harvestBatteriesHardcore", "harvestBatteriesSoftcore", "hasAutumnaton", "hasBartender", "hasChef", "hasCocktailKit", "hasCosmicBowlingBall", "hasDetectiveSchool", "hasMaydayContract", "hasInterestingCoin", "hasOven", "hasRange", "hasShaker", "hasShrunkenHead", "hasSushiMat", "hasTwinkleVision", "haveBoxingDaydreamHardcore", "haveBoxingDaydreamSoftcore", "heartstoneBanishUnlocked", "heartstoneBuffUnlocked", "heartstoneKillUnlocked", "heartstoneLuckUnlocked", "heartstonePalsUnlocked", "heartstoneStunUnlocked", "hermitHax0red", "holidayHalsBookAvailable", "horseryAvailable", "hotAirportAlways", "includeCodpieceGemsInOutfits", "intenseCurrents", "isMerkinGladiatorChampion", "isMerkinHighPriest", "itemBoughtPerAscension637", "itemBoughtPerAscension8266", "itemBoughtPerAscension10790", "itemBoughtPerAscension10794", "itemBoughtPerAscension10795", "itemBoughtPerAscension12293", "itemBoughtPerAscension12298", "itemBoughtPerAscension12299", "itemBoughtPerAscension12300", "itemBoughtPerAscension12301", "itemBoughtPerAscension12303", "itemBoughtPerCharacter6423", "itemBoughtPerCharacter6428", "itemBoughtPerCharacter6429", "kingLiberated", "lastPirateInsult1", "lastPirateInsult2", "lastPirateInsult3", "lastPirateInsult4", "lastPirateInsult5", "lastPirateInsult6", "lastPirateInsult7", "lastPirateInsult8", "lawOfAveragesAvailable", "leafletCompleted", "ledCandleDropped", "libraryCardUsed", "lockPicked", "loginRecoveryHardcore", "loginRecoverySoftcore", "lovebugsUnlocked", "loveTunnelAvailable", "lowerChamberUnlock", "madnessBakeryAvailable", "makeHandheldRadiosHardcore", "makeHandheldRadiosSoftcore", "makePocketWishesHardcore", "makePocketWishesSoftcore", "manualOfNumberologyAvailable", "mappingMonsters", "mapToAnemoneMinePurchased", "mapToKokomoAvailable", "mapToMadnessReefPurchased", "mapToTheDiveBarPurchased", "mapToTheMarinaraTrenchPurchased", "mapToTheSkateParkPurchased", "maraisBeaverUnlock", "maraisCorpseUnlock", "maraisDarkUnlock", "maraisVillageUnlock", "maraisWildlifeUnlock", "maraisWizardUnlock", "maximizerAlwaysCurrent", "maximizerCreateOnHand", "maximizerCurrentMallPrices", "maximizerFoldables", "maximizerIncludeAll", "maximizerNoAdventures", "maximizerUseScope", "merkinElementaryBathroomUnlock", "merkinElementaryJanitorUnlock", "merkinElementaryTeacherUnlock", "middleChamberUnlock", "milkOfMagnesiumActive", "moonTuned", "neverendingPartyAlways", "noncombatForcerActive", "oasisAvailable", "odeBuffbotCheck", "oilPeakLit", "oscusSodaUsed", "outrageousSombreroUsed", "overgrownLotAvailable", "ownsFloristFriar", "ownsReplicaFloristFriar", "ownsSpeakeasy", "pathedSummonsHardcore", "pathedSummonsSoftcore", "permitScriptNotify", "pirateRealmUnlockedAnemometer", "pirateRealmUnlockedBlunderbuss", "pirateRealmUnlockedBreastplate", "pirateRealmUnlockedClipper", "pirateRealmUnlockedCrabsicle", "pirateRealmUnlockedFlag", "pirateRealmUnlockedFork", "pirateRealmUnlockedGoldRing", "pirateRealmUnlockedManOWar", "pirateRealmUnlockedPlushie", "pirateRealmUnlockedRadioRing", "pirateRealmUnlockedRhum", "pirateRealmUnlockedScurvySkillbook", "pirateRealmUnlockedShavingCream", "pirateRealmUnlockedSpyglass", "pirateRealmUnlockedTattoo", "pirateRealmUnlockedThirdCrewmate", "pirateRealmUnlockedTikiSkillbook", "pizzaOfLegendEaten", "popularTartUnlocked", "potatoAlarmClockUsed", "prAlways", "prayedForGlamour", "prayedForProtection", "prayedForVigor", "primaryLabCheerCoreGrabbed", "pumpkinSpiceWhorlUsed", "pyramidBombUsed", "rageGlandVented", "readManualHardcore", "readManualSoftcore", "relayDecorateJsCommands", "relayShowSpoilers", "relayShowWarnings", "rememberDesktopSize", "replicaChateauAvailable", "replicaNeverendingPartyAlways", "replicaWitchessSetAvailable", "requireBoxServants", "requireSewerTestItems", "restUsingCampAwayTent", "restUsingChateau", "ROMOfOptimalityAvailable", "safePickpocket", "schoolOfHardKnocksDiplomaAvailable", "scriptCascadingMenus", "serverAddsCustomCombat", "serverAddsBothCombat", "SHAWARMAInitiativeUnlocked", "showForbiddenStores", "showGainsPerUnit", "showIgnoringStorePrices", "showNoSummonOnly", "showTurnFreeOnly", "shubJigguwattDefeated", "skeletonStoreAvailable", "sleazeAirportAlways", "snojoAvailable", "sortByEffect", "sortByRoom", "spacegateAlways", "spacegateVaccine1", "spacegateVaccine2", "spacegateVaccine3", "spaceInvaderDefeated", "spelunkyHints", "spiceMelangeUsed", "spookyAirportAlways", "stenchAirportAlways", "stopForFixedWanderer", "stopForUltraRare", "styxPixieVisited", "superconductorDefeated", "suppressCyberRealmDarkMode", "suppressCyberRealmGreenImages", "suppressInappropriateNags", "suppressPowerPixellation", "suppressMallPriceCacheMessages", "telegraphOfficeAvailable", "telescopeLookedHigh", "timeTowerAvailable", "trackLightsOut", "uneffectWithHotTub", "universalSeasoningActive", "universalSeasoningAvailable", "useBookOfEverySkillHardcore", "useBookOfEverySkillSoftcore", "useCrimboToysHardcore", "useCrimboToysSoftcore", "verboseMaximizer", "visitLoungeHardcore", "visitLoungeSoftcore", "visitRumpusHardcore", "visitRumpusSoftcore", "voteAlways", "wildfireBarrelCaulked", "wildfireDusted", "wildfireFracked", "wildfirePumpGreased", "wildfireSprinkled", "yearbookCameraPending", "yogUrtDefeated", "youRobotScavenged", "_2002MrStoreCreditsCollected", "_adjustedJokestersWig", "_affirmationCookieEaten", "_affirmationHateUsed", "_airFryerUsed", "_akgyxothUsed", "_alienAnimalMilkUsed", "_alienPlantPodUsed", "_allYearSucker", "_alliedRadioMaterielIntel", "_alliedRadioWildsunBoon", "_aprilShower", "_aprilShowerGlobsCollected", "_aprilShowerLungingThrustSmack", "_aprilShowerNorthernExplosion", "_aprilShowerSimmer", "_armyToddlerCast", "_aug1Cast", "_aug2Cast", "_aug3Cast", "_aug4Cast", "_aug5Cast", "_aug6Cast", "_aug7Cast", "_aug8Cast", "_aug9Cast", "_aug10Cast", "_aug11Cast", "_aug12Cast", "_aug13Cast", "_aug14Cast", "_aug15Cast", "_aug16Cast", "_aug17Cast", "_aug18Cast", "_aug19Cast", "_aug20Cast", "_aug21Cast", "_aug22Cast", "_aug23Cast", "_aug24Cast", "_aug25Cast", "_aug26Cast", "_aug27Cast", "_aug28Cast", "_aug29Cast", "_aug30Cast", "_aug31Cast", "_augTodayCast", "_authorsInkUsed", "_baconMachineUsed", "_bagOfCandy", "_bagOfCandyUsed", "_bagOTricksUsed", "_ballastTurtleUsed", "_ballInACupUsed", "_ballpit", "_barrelPrayer", "_bastilleLastBattleWon", "_bastilleRewardsCollected", "_blackRoseGardenReset", "_blackRoseGardenToday", "_blessingShieldColdReceived", "_blessingShieldHotReceived", "_blessingShieldPhysicalReceived", "_blessingShieldSleazeReceived", "_blessingShieldSpookyReceived", "_blessingShieldStenchReceived", "_brandishMossMedalCast", "_beachCombing", "_bearlyHeard", "_bendHellUsed", "_blackMonolithUsed", "_blankoutUsed", "_bloodBagDoctorBag", "_bloodBagCloake", "_bloodBankIntimidated", "_bloodBankVisited", "_bonersSummoned", "_bookOfEverySkillUsed", "_borrowedTimeUsed", "_bowleggedSwaggerUsed", "_bowlFullOfJellyUsed", "_boxOfHammersUsed", "_brainPreservationFluidUsed", "_brassDreadFlaskUsed", "_cameraUsed", "_canSeekBirds", "_candyCaneSwordBackAlley", "_candyCaneSwordHauntedBedroom", "_candyCaneSwordHauntedLibrary", "_candyCaneSwordLyle", "_candyCaneSwordMadnessBakery", "_candyCaneSwordOvergrownLot", "_candyCaneSwordOvergrownShrine", "_candyCaneSwordPalindome", "_candyCaneSwordSouthOfTheBorder", "_candyCaneSwordSpookyForest", "_carboLoaded", "_cargoPocketEmptied", "_ceciHatUsed", "_chateauDeskHarvested", "_chateauMonsterFought", "_chibiChanged", "_chronerCrossUsed", "_chronerTriggerUsed", "_chubbyAndPlumpUsed", "_circadianRhythmsRecalled", "_circleDrumUsed", "_clanFortuneBuffUsed", "_clanRumpusSpot1Visited", "_clanRumpusSpot2Visited", "_clanRumpusSpot3Visited", "_clanRumpusSpot4Visited", "_clanRumpusSpot5Visited", "_clanRumpusSpot7Visited", "_clanRumpusSpot9Visited", "_claraBellUsed", "_coalPaperweightUsed", "_cocoaDispenserUsed", "_cocktailShakerUsed", "_coldAirportToday", "_coldOne", "_communismUsed", "_confusingLEDClockUsed", "_controlPanelUsed", "_cookbookbatRecipeDrops", "_coolerYetiAdventures", "_corruptedStardustUsed", "_cosmicSixPackConjured", "_crappyCameraUsed", "_creepyVoodooDollUsed", "_crimboPastDailySpecial", "_crimboPastMedicalGruel", "_crimboPastPrizeTurkey", "_crimboPastSmokingPope", "_crimboTraining", "_crimboTree", "_crToday", "_cursedKegUsed", "_cursedMicrowaveUsed", "_cyberTrashCollected", "_dailyDungeonMalwareUsed", "_darkChocolateHeart", "_daycareFights", "_daycareNap", "_daycareSpa", "_daycareToday", "_defectiveTokenChecked", "_defectiveTokenUsed", "_dinseyGarbageDisposed", "_discoKnife", "_distentionPillUsed", "_dnaHybrid", "_docClocksThymeCocktailDrunk", "_douseFoeSuccess", "_drippingHallDoor1", "_drippingHallDoor2", "_drippingHallDoor3", "_drippingHallDoor4", "_drippyCaviarUsed", "_drippyNuggetUsed", "_drippyPilsnerUsed", "_drippyPlumUsed", "_drippyWineUsed", "_eldritchHorrorEvoked", "_eldritchTentacleFought", "_eleventRestEffectGained", "_elfGuardHangoverCureUsed", "_emberingHulkFought", "_entauntaunedToday", "_envyfishEggUsed", "_epicMcTwistUsed", "_essentialTofuUsed", "_etchedHourglassUsed", "_eternalCarBatteryUsed", "_everfullGlassUsed", "_extraGreasySliderEaten", "_eyeAndATwistUsed", "_fancyChessSetUsed", "_falloutShelterSpaUsed", "_fancyHotDogEaten", "_faradayCageRestEffectGained", "_farmerItemsCollected", "_favoriteBirdVisited", "_firedJokestersGun", "_fireExtinguisherRefilled", "_fireStartingKitUsed", "_fireworksShop", "_fireworksShopHatBought", "_fireworksShopEquipmentBought", "_fireworkUsed", "_fishyPipeUsed", "_flagellateFlagonUsed", "_fleekMascaraUsed", "_floundryItemCreated", "_floundryItemUsed", "_freePillKeeperUsed", "_frToday", "_frostyMugUsed", "_fudgeSporkUsed", "_garbageItemChanged", "_giantGnawingBoneUsed", "_gingerBiggerAlligators", "_gingerbreadCityToday", "_gingerbreadClockAdvanced", "_gingerbreadClockVisited", "_gingerbreadColumnDestroyed", "_gingerbreadHouseRestEffectGained", "_gingerbreadMobHitUsed", "_glennGoldenDiceUsed", "_glitchItemImplemented", "_gnollEyeUsed", "_gnomePart", "_governmentPerDiemUsed", "_grimBuff", "_guildManualUsed", "_guzzlrQuestAbandoned", "_hardKnocksDiplomaUsed", "_heartstoneLuckUsed", "_hippyMeatCollected", "_hobbyHorseUsed", "_hodgmansBlanketDrunk", "_holidayFunUsed", "_holoWristCrystal", "_hotAirportToday", "_hungerSauceUsed", "_hyperinflatedSealLungUsed", "_iceHotelRoomsRaided", "_iceSculptureUsed", "_incredibleSelfEsteemCast", "_infernoDiscoVisited", "_infiniteJellyUsed", "_internetDailyDungeonMalwareBought", "_internetGallonOfMilkBought", "_internetPlusOneBought", "_internetPrintScreenButtonBought", "_internetViralVideoBought", "_interviewIsabella", "_interviewMasquerade", "_interviewVlad", "_inquisitorsUnidentifiableObjectUsed", "_interestingCoinHeads", "_ironicMoustache", "_jackassPlumberGame", "_jarlsCheeseSummoned", "_jarlsCreamSummoned", "_jarlsDoughSummoned", "_jarlsEggsSummoned", "_jarlsFruitSummoned", "_jarlsMeatSummoned", "_jarlsPotatoSummoned", "_jarlsVeggiesSummoned", "_jingleBellUsed", "_jukebox", "_kgbFlywheelCharged", "_kgbLeftDrawerUsed", "_kgbOpened", "_kgbRightDrawerUsed", "_kneecappingOrdered", "_kolConSixPackUsed", "_kolhsCutButNotDried", "_kolhsIsskayLikeAnAshtray", "_kolhsPoeticallyLicenced", "_kolhsSchoolSpirited", "_kudzuSaladEaten", "_lastCombatLost", "_lastCombatWon", "_latteBanishUsed", "_latteCopyUsed", "_latteDrinkUsed", "_leafAntEggCrafted", "_leafDayShortenerCrafted", "_leafTattooCrafted", "_leavesJumped", "_legendaryBeat", "_legendaryNoodlesSpleen", "_legendaryPastaWaveCast", "_legendarySpiceGhostFood", "_licenseToChillUsed", "_lightningRodCast", "_lodestoneUsed", "_lookingGlass", "_loveTunnelToday", "_loveTunnelUsed", "_lunchBreak", "_lupineHormonesUsed", "_lyleFavored", "_madLiquorDrunk", "_madTeaParty", "_mafiaMiddleFingerRingUsed", "_managerialManipulationUsed", "_mansquitoSerumUsed", "_mapToACandyRichBlockUsed", "_maydayDropped", "_mayoDeviceRented", "_mayoTankSoaked", "_meatballMachineUsed", "_meatifyMatterUsed", "_milkOfMagnesiumUsed", "_mimeArmyShotglassUsed", "_miniKiwiIntoxicatingSpiritsBought", "_miniKiwiTipiDrop", "_missGravesVermouthDrunk", "_missileLauncherUsed", "_mobiusRingPrimed", "_molehillMountainUsed", "_momFoodReceived", "_mrBurnsgerEaten", "_muffinOrderedToday", "_mulliganStewEaten", "_mushroomGardenVisited", "_mushroomHouseRestEffectGained", "_neverendingPartyToday", "_newYouQuestCompleted", "_olympicSwimmingPool", "_olympicSwimmingPoolItemFound", "_overflowingGiftBasketUsed", "_partyHard", "_pastaAdditive", "_perfectFreezeUsed", "_perfectlyFairCoinUsed", "_petePartyThrown", "_peteRiotIncited", "_photocopyUsed", "_pickyTweezersUsed", "_pickleJuiceDrunk", "_pingPongGame", "_pirateBellowUsed", "_pirateDinghyUsed", "_pirateForkUsed", "_pirateRealmSoldCompass", "_pirateRealmWindicleUsed", "_pixelOrbUsed", "_plumbersMushroomStewEaten", "_pneumaticityPotionUsed", "_porkElfMedicineCabinetUsed", "_porkElfNetiPotUsed", "_porkElfSinkUsed", "_porkElfToiletriesKitUsed", "_porkElfToiletUsed", "_portableSteamUnitUsed", "_pottedTeaTreeUsed", "_prToday", "_psychoJarFilled", "_psychoJarUsed", "_psychokineticHugUsed", "_pumpkinRestEffectGained", "_punchingMirrorUsed", "_rainCoatCast", "_rainStickUsed", "_redwoodRainStickUsed", "_replicaSnowconeTomeUsed", "_replicaResolutionLibramUsed", "_replicaSmithsTomeUsed", "_requestSandwichSucceeded", "_residenceCubeRestEffectGained", "_rhinestonesAcquired", "_saladForkUsed", "_seadentWaveUsed", "_seaJellyHarvested", "_septEmberBalanceChecked", "_setOfJacksUsed", "_sewingKitUsed", "_sexChanged", "_shadowAffinityToday", "_shadowForestLooted", "_shrubDecorated", "_silverDreadFlaskUsed", "_sitCourseCompleted", "_skateBuff1", "_skateBuff2", "_skateBuff3", "_skateBuff4", "_skateBuff5", "_sleazeAirportToday", "_snowballFactoryUsed", "_snowFortRestEffectGained", "_sobrieTeaUsed", "_softwareGlitchTurnReceived", "_sotParcelReturned", "_spacegateMurderbot", "_spacegateRuins", "_spacegateSpant", "_spacegateToday", "_spacegateVaccine", "_spaghettiBreakfast", "_spaghettiBreakfastEaten", "_spinmasterLatheVisited", "_spinningWheel", "_spookyAirportToday", "_stabonicScrollUsed", "_steelyEyedSquintUsed", "_stenchAirportToday", "_stinkyCheeseBanisherUsed", "_strangeStalagmiteUsed", "_streamsCrossed", "_structuralEmberUsed", "_stuffedPocketwatchUsed", "_styxSprayUsed", "_summonAnnoyanceUsed", "_summonCarrotUsed", "_summonResortPassUsed", "_sweetToothUsed", "_syntheticDogHairPillUsed", "_tacoFlierUsed", "_takerSpaceSuppliesDelivered", "_telegraphOfficeToday", "_templeHiddenPower", "_tempuraAirUsed", "_thesisDelivered", "_thunderDownUnderwearCast", "_tiedUpFlamingLeafletFought", "_tiedUpFlamingMonsteraFought", "_tiedUpLeaviathanFought", "_timeSpinnerReplicatorUsed", "_toastSummoned", "_tonicDjinn", "_treasuryEliteMeatCollected", "_treasuryHaremMeatCollected", "_trivialAvocationsGame", "_tryptophanDartUsed", "_turtlePowerCast", "_twelveNightEnergyUsed", "_ultraMegaSourBallUsed", "_unblemishedPearlAnemoneMine", "_unblemishedPearlDiveBar", "_unblemishedPearlMadnessReef", "_unblemishedPearlMarinaraTrench", "_unblemishedPearlTheBriniestDeepests", "_victorSpoilsUsed", "_villainLairCanLidUsed", "_villainLairColorChoiceUsed", "_villainLairDoorChoiceUsed", "_villainLairFirecrackerUsed", "_villainLairSymbologyChoiceUsed", "_villainLairWebUsed", "_vmaskBanisherUsed", "_voraciTeaUsed", "_volcanoItemRedeemed", "_volcanoSuperduperheatedMetal", "_voodooSnuffUsed", "_voteToday", "_VYKEACafeteriaRaided", "_VYKEALoungeRaided", "_walfordQuestStartedToday", "_warbearBankUsed", "_warbearBreakfastMachineUsed", "_warbearGyrocopterUsed", "_warbearSodaMachineUsed", "_waterBalloonBuffGranted", "_waterBalloonHeldByEnemy", "_wildfireBarrelHarvested", "_witchessBuff", "_workshedItemUsed", "_yamBatteryUsed", "_zombieClover", "_preventScurvy", "lockedItem4637", "lockedItem4638", "lockedItem4639", "lockedItem4646", "lockedItem4647", "unknownRecipe3542", "unknownRecipe3543", "unknownRecipe3544", "unknownRecipe3545", "unknownRecipe3546", "unknownRecipe3547", "unknownRecipe3548", "unknownRecipe3749", "unknownRecipe3751", "unknownRecipe4172", "unknownRecipe4173", "unknownRecipe4174", "unknownRecipe5060", "unknownRecipe5061", "unknownRecipe5062", "unknownRecipe5063", "unknownRecipe5064", "unknownRecipe5066", "unknownRecipe5067", "unknownRecipe5069", "unknownRecipe5070", "unknownRecipe5072", "unknownRecipe5073", "unknownRecipe5670", "unknownRecipe5671", "unknownRecipe6501", "unknownRecipe6564", "unknownRecipe6565", "unknownRecipe6566", "unknownRecipe6567", "unknownRecipe6568", "unknownRecipe6569", "unknownRecipe6570", "unknownRecipe6571", "unknownRecipe6572", "unknownRecipe6573", "unknownRecipe6574", "unknownRecipe6575", "unknownRecipe6576", "unknownRecipe6577", "unknownRecipe6578", "unknownRecipe7752", "unknownRecipe7753", "unknownRecipe7754", "unknownRecipe7755", "unknownRecipe7756", "unknownRecipe7757", "unknownRecipe7758", "unknownRecipe10970", "unknownRecipe10971", "unknownRecipe10972", "unknownRecipe10973", "unknownRecipe10974", "unknownRecipe10975", "unknownRecipe10976", "unknownRecipe10977", "unknownRecipe10978", "unknownRecipe10988", "unknownRecipe10989", "unknownRecipe10990", "unknownRecipe10991", "unknownRecipe10992", "unknownRecipe11000"];
@@ -111,7 +202,7 @@ function _objectSpread(e) {
   for (var r = 1; r < arguments.length; r++) {
     var t = null != arguments[r] ? arguments[r] : {};
     r % 2 ? ownKeys(Object(t), true).forEach(function(r2) {
-      _defineProperty(e, r2, t[r2]);
+      _defineProperty2(e, r2, t[r2]);
     }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function(r2) {
       Object.defineProperty(e, r2, Object.getOwnPropertyDescriptor(t, r2));
     });
@@ -136,28 +227,28 @@ function _iterableToArray(r) {
     return o;
   }
 }
-function _classCallCheck(a, o) {
+function _classCallCheck2(a, o) {
   if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties(e, r) {
+function _defineProperties2(e, r) {
   for (var t = 0; t < r.length; t++) {
     var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey(o.key), o);
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey2(o.key), o);
   }
 }
-function _createClass(e, r, t) {
-  return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+function _createClass2(e, r, t) {
+  return r && _defineProperties2(e.prototype, r), t && _defineProperties2(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
 }
-function _defineProperty(e, r, t) {
-  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+function _defineProperty2(e, r, t) {
+  return (r = _toPropertyKey2(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
-function _toPropertyKey(t) {
-  var i = _toPrimitive(t, "string");
+function _toPropertyKey2(t) {
+  var i = _toPrimitive2(t, "string");
   return "symbol" == typeof i ? i : i + "";
 }
-function _toPrimitive(t, e) {
+function _toPrimitive2(t, e) {
   if ("object" != typeof t && "function" != typeof t || !t) return t;
-  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  for (var i, o, r = _toPrimitive2.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
   throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function _slicedToArray(r, e) {
@@ -201,7 +292,7 @@ function _iterableToArrayLimit(r, l) {
   }
 }
 var createPropertyGetter = (transform) => (property, default_) => {
-  var value = (0, import_kolmafia.getProperty)(property);
+  var value = (0, import_kolmafia2.getProperty)(property);
   if (default_ !== void 0 && value === "") {
     return default_;
   }
@@ -220,21 +311,21 @@ var getString = createPropertyGetter((value) => value);
 var getCommaSeparated = createPropertyGetter((value) => value.split(/, ?/));
 var getBoolean = createPropertyGetter((value) => value === "true");
 var getNumber = createPropertyGetter((value) => Number(value));
-var getBounty = createMafiaClassPropertyGetter(import_kolmafia.Bounty, import_kolmafia.toBounty);
-var getClass = createMafiaClassPropertyGetter(import_kolmafia.Class, import_kolmafia.toClass);
-var getCoinmaster = createMafiaClassPropertyGetter(import_kolmafia.Coinmaster, import_kolmafia.toCoinmaster);
-var getEffect = createMafiaClassPropertyGetter(import_kolmafia.Effect, import_kolmafia.toEffect);
-var getElement = createMafiaClassPropertyGetter(import_kolmafia.Element, import_kolmafia.toElement);
-var getFamiliar = createMafiaClassPropertyGetter(import_kolmafia.Familiar, import_kolmafia.toFamiliar, familiarNumericProperties);
-var getItem = createMafiaClassPropertyGetter(import_kolmafia.Item, import_kolmafia.toItem, itemNumericProperties);
-var getLocation = createMafiaClassPropertyGetter(import_kolmafia.Location, import_kolmafia.toLocation);
-var getMonster = createMafiaClassPropertyGetter(import_kolmafia.Monster, import_kolmafia.toMonster, monsterNumericProperties);
-var getPhylum = createMafiaClassPropertyGetter(import_kolmafia.Phylum, import_kolmafia.toPhylum);
-var getServant = createMafiaClassPropertyGetter(import_kolmafia.Servant, import_kolmafia.toServant);
-var getSkill = createMafiaClassPropertyGetter(import_kolmafia.Skill, import_kolmafia.toSkill);
-var getSlot = createMafiaClassPropertyGetter(import_kolmafia.Slot, import_kolmafia.toSlot);
-var getStat = createMafiaClassPropertyGetter(import_kolmafia.Stat, import_kolmafia.toStat);
-var getThrall = createMafiaClassPropertyGetter(import_kolmafia.Thrall, import_kolmafia.toThrall);
+var getBounty = createMafiaClassPropertyGetter(import_kolmafia2.Bounty, import_kolmafia2.toBounty);
+var getClass = createMafiaClassPropertyGetter(import_kolmafia2.Class, import_kolmafia2.toClass);
+var getCoinmaster = createMafiaClassPropertyGetter(import_kolmafia2.Coinmaster, import_kolmafia2.toCoinmaster);
+var getEffect = createMafiaClassPropertyGetter(import_kolmafia2.Effect, import_kolmafia2.toEffect);
+var getElement = createMafiaClassPropertyGetter(import_kolmafia2.Element, import_kolmafia2.toElement);
+var getFamiliar = createMafiaClassPropertyGetter(import_kolmafia2.Familiar, import_kolmafia2.toFamiliar, familiarNumericProperties);
+var getItem = createMafiaClassPropertyGetter(import_kolmafia2.Item, import_kolmafia2.toItem, itemNumericProperties);
+var getLocation = createMafiaClassPropertyGetter(import_kolmafia2.Location, import_kolmafia2.toLocation);
+var getMonster = createMafiaClassPropertyGetter(import_kolmafia2.Monster, import_kolmafia2.toMonster, monsterNumericProperties);
+var getPhylum = createMafiaClassPropertyGetter(import_kolmafia2.Phylum, import_kolmafia2.toPhylum);
+var getServant = createMafiaClassPropertyGetter(import_kolmafia2.Servant, import_kolmafia2.toServant);
+var getSkill = createMafiaClassPropertyGetter(import_kolmafia2.Skill, import_kolmafia2.toSkill);
+var getSlot = createMafiaClassPropertyGetter(import_kolmafia2.Slot, import_kolmafia2.toSlot);
+var getStat = createMafiaClassPropertyGetter(import_kolmafia2.Stat, import_kolmafia2.toStat);
+var getThrall = createMafiaClassPropertyGetter(import_kolmafia2.Thrall, import_kolmafia2.toThrall);
 function get(property, _default) {
   var value = getString(property);
   if (isBooleanProperty(property)) {
@@ -258,17 +349,17 @@ function get(property, _default) {
   } else if (isQuestProperty(property) || isStringProperty(property)) {
     return value === "" && _default !== void 0 ? _default : value;
   }
-  if (_default instanceof import_kolmafia.Location) {
+  if (_default instanceof import_kolmafia2.Location) {
     return getLocation(property, _default);
-  } else if (_default instanceof import_kolmafia.Monster) {
+  } else if (_default instanceof import_kolmafia2.Monster) {
     return getMonster(property, _default);
-  } else if (_default instanceof import_kolmafia.Familiar) {
+  } else if (_default instanceof import_kolmafia2.Familiar) {
     return getFamiliar(property, _default);
-  } else if (_default instanceof import_kolmafia.Stat) {
+  } else if (_default instanceof import_kolmafia2.Stat) {
     return getStat(property, _default);
-  } else if (_default instanceof import_kolmafia.Phylum) {
+  } else if (_default instanceof import_kolmafia2.Phylum) {
     return getPhylum(property, _default);
-  } else if (_default instanceof import_kolmafia.Item) {
+  } else if (_default instanceof import_kolmafia2.Item) {
     return getItem(property, _default);
   } else if (typeof _default === "boolean") {
     return value === "true" ? true : value === "false" ? false : _default;
@@ -282,19 +373,19 @@ function get(property, _default) {
 }
 function _set(property, value) {
   var stringValue = value === null ? "" : value.toString();
-  (0, import_kolmafia.setProperty)(property, stringValue);
+  (0, import_kolmafia2.setProperty)(property, stringValue);
   return value;
 }
 var PropertiesManager = /* @__PURE__ */ (function() {
   function PropertiesManager2() {
-    _classCallCheck(this, PropertiesManager2);
-    _defineProperty(
+    _classCallCheck2(this, PropertiesManager2);
+    _defineProperty2(
       this,
       "properties",
       {}
     );
   }
-  return _createClass(PropertiesManager2, [{
+  return _createClass2(PropertiesManager2, [{
     key: "storedValues",
     get: function get2() {
       return this.properties;
@@ -310,7 +401,7 @@ var PropertiesManager = /* @__PURE__ */ (function() {
       for (var _i2 = 0, _Object$entries2 = Object.entries(propertiesToSet); _i2 < _Object$entries2.length; _i2++) {
         var _Object$entries2$_i = _slicedToArray(_Object$entries2[_i2], 2), propertyName = _Object$entries2$_i[0], propertyValue = _Object$entries2$_i[1];
         if (!(propertyName in this.properties)) {
-          this.properties[propertyName] = (0, import_kolmafia.propertyExists)(propertyName) ? getString(propertyName) : PropertiesManager2.EMPTY_PREFERENCE;
+          this.properties[propertyName] = (0, import_kolmafia2.propertyExists)(propertyName) ? getString(propertyName) : PropertiesManager2.EMPTY_PREFERENCE;
         }
         _set(propertyName, propertyValue);
       }
@@ -361,7 +452,7 @@ var PropertiesManager = /* @__PURE__ */ (function() {
           continue;
         var value = this.properties[property];
         if (value === PropertiesManager2.EMPTY_PREFERENCE) {
-          (0, import_kolmafia.removeProperty)(property);
+          (0, import_kolmafia2.removeProperty)(property);
         } else {
           _set(property, value);
         }
@@ -511,10 +602,10 @@ var PropertiesManager = /* @__PURE__ */ (function() {
     return mergees.reduce((a, b) => a.merge(b));
   } }]);
 })();
-_defineProperty(PropertiesManager, "EMPTY_PREFERENCE", /* @__PURE__ */ Symbol("empty preference"));
+_defineProperty2(PropertiesManager, "EMPTY_PREFERENCE", /* @__PURE__ */ Symbol("empty preference"));
 
 // node_modules/libram/dist/template-string.js
-var import_kolmafia2 = require("kolmafia");
+var import_kolmafia3 = require("kolmafia");
 
 // node_modules/libram/dist/utils.js
 function _createForOfIteratorHelper(r, t) {
@@ -551,6 +642,13 @@ function _createForOfIteratorHelper(r, t) {
     }
   } };
 }
+function _toConsumableArray2(r) {
+  var a = _iterableToArray2(r);
+  return a === r ? _arrayLikeToArray2(r) : a || _unsupportedIterableToArray2(r) || _nonIterableSpread2();
+}
+function _nonIterableSpread2() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
 function _unsupportedIterableToArray2(r, a) {
   if (r) {
     if ("string" == typeof r) return _arrayLikeToArray2(r, a);
@@ -558,10 +656,23 @@ function _unsupportedIterableToArray2(r, a) {
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray2(r, a) : void 0;
   }
 }
+function _iterableToArray2(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
 function _arrayLikeToArray2(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
+}
+function setEqual(a, b) {
+  var sortedA = _toConsumableArray2(a).sort();
+  var sortedB = _toConsumableArray2(b).sort();
+  return a.length === b.length && sortedA.every((item, index) => item === sortedB[index]);
 }
 function splitByCommasWithEscapes(str) {
   var returnValue = [];
@@ -619,9 +730,9 @@ var handleTypeGetError = (Type, error) => {
   var message = `${error}`;
   var match = message.match(RegExp(`Bad ${Type.name.toLowerCase()} value: .*`));
   if (match) {
-    (0, import_kolmafia2.print)(`${match[0]}; if you're certain that this ${Type.name} exists and is spelled correctly, please update KoLMafia`, "red");
+    (0, import_kolmafia3.print)(`${match[0]}; if you're certain that this ${Type.name} exists and is spelled correctly, please update KoLMafia`, "red");
   } else {
-    (0, import_kolmafia2.print)(message);
+    (0, import_kolmafia3.print)(message);
   }
 };
 var createSingleConstant = (Type, converter) => {
@@ -635,7 +746,7 @@ var createSingleConstant = (Type, converter) => {
     } catch (error) {
       handleTypeGetError(Type, error);
     }
-    (0, import_kolmafia2.abort)();
+    (0, import_kolmafia3.abort)();
   };
   tagFunction.cls = Type;
   tagFunction.none = Type.none;
@@ -659,45 +770,45 @@ var createPluralConstant = (Type) => {
     } catch (error) {
       handleTypeGetError(Type, error);
     }
-    (0, import_kolmafia2.abort)();
+    (0, import_kolmafia3.abort)();
   };
   tagFunction.all = () => Type.all();
   return tagFunction;
 };
-var $bounty = createSingleConstant(import_kolmafia2.Bounty, import_kolmafia2.toBounty);
-var $bounties = createPluralConstant(import_kolmafia2.Bounty);
-var $class = createSingleConstant(import_kolmafia2.Class, import_kolmafia2.toClass);
-var $classes = createPluralConstant(import_kolmafia2.Class);
-var $coinmaster = createSingleConstant(import_kolmafia2.Coinmaster, import_kolmafia2.toCoinmaster);
-var $coinmasters = createPluralConstant(import_kolmafia2.Coinmaster);
-var $effect = createSingleConstant(import_kolmafia2.Effect, import_kolmafia2.toEffect);
-var $effects = createPluralConstant(import_kolmafia2.Effect);
-var $element = createSingleConstant(import_kolmafia2.Element, import_kolmafia2.toElement);
-var $elements = createPluralConstant(import_kolmafia2.Element);
-var $familiar = createSingleConstant(import_kolmafia2.Familiar, import_kolmafia2.toFamiliar);
-var $familiars = createPluralConstant(import_kolmafia2.Familiar);
-var $item = createSingleConstant(import_kolmafia2.Item, import_kolmafia2.toItem);
-var $items = createPluralConstant(import_kolmafia2.Item);
-var $location = createSingleConstant(import_kolmafia2.Location, import_kolmafia2.toLocation);
-var $locations = createPluralConstant(import_kolmafia2.Location);
-var $modifier = createSingleConstant(import_kolmafia2.Modifier, import_kolmafia2.toModifier);
-var $modifiers = createPluralConstant(import_kolmafia2.Modifier);
-var $monster = createSingleConstant(import_kolmafia2.Monster, import_kolmafia2.toMonster);
-var $monsters = createPluralConstant(import_kolmafia2.Monster);
-var $path = createSingleConstant(import_kolmafia2.Path, import_kolmafia2.toPath);
-var $paths = createPluralConstant(import_kolmafia2.Path);
-var $phylum = createSingleConstant(import_kolmafia2.Phylum, import_kolmafia2.toPhylum);
-var $phyla = createPluralConstant(import_kolmafia2.Phylum);
-var $servant = createSingleConstant(import_kolmafia2.Servant, import_kolmafia2.toServant);
-var $servants = createPluralConstant(import_kolmafia2.Servant);
-var $skill = createSingleConstant(import_kolmafia2.Skill, import_kolmafia2.toSkill);
-var $skills = createPluralConstant(import_kolmafia2.Skill);
-var $slot = createSingleConstant(import_kolmafia2.Slot, import_kolmafia2.toSlot);
-var $slots = createPluralConstant(import_kolmafia2.Slot);
-var $stat = createSingleConstant(import_kolmafia2.Stat, import_kolmafia2.toStat);
-var $stats = createPluralConstant(import_kolmafia2.Stat);
-var $thrall = createSingleConstant(import_kolmafia2.Thrall, import_kolmafia2.toThrall);
-var $thralls = createPluralConstant(import_kolmafia2.Thrall);
+var $bounty = createSingleConstant(import_kolmafia3.Bounty, import_kolmafia3.toBounty);
+var $bounties = createPluralConstant(import_kolmafia3.Bounty);
+var $class = createSingleConstant(import_kolmafia3.Class, import_kolmafia3.toClass);
+var $classes = createPluralConstant(import_kolmafia3.Class);
+var $coinmaster = createSingleConstant(import_kolmafia3.Coinmaster, import_kolmafia3.toCoinmaster);
+var $coinmasters = createPluralConstant(import_kolmafia3.Coinmaster);
+var $effect = createSingleConstant(import_kolmafia3.Effect, import_kolmafia3.toEffect);
+var $effects = createPluralConstant(import_kolmafia3.Effect);
+var $element = createSingleConstant(import_kolmafia3.Element, import_kolmafia3.toElement);
+var $elements = createPluralConstant(import_kolmafia3.Element);
+var $familiar = createSingleConstant(import_kolmafia3.Familiar, import_kolmafia3.toFamiliar);
+var $familiars = createPluralConstant(import_kolmafia3.Familiar);
+var $item = createSingleConstant(import_kolmafia3.Item, import_kolmafia3.toItem);
+var $items = createPluralConstant(import_kolmafia3.Item);
+var $location = createSingleConstant(import_kolmafia3.Location, import_kolmafia3.toLocation);
+var $locations = createPluralConstant(import_kolmafia3.Location);
+var $modifier = createSingleConstant(import_kolmafia3.Modifier, import_kolmafia3.toModifier);
+var $modifiers = createPluralConstant(import_kolmafia3.Modifier);
+var $monster = createSingleConstant(import_kolmafia3.Monster, import_kolmafia3.toMonster);
+var $monsters = createPluralConstant(import_kolmafia3.Monster);
+var $path = createSingleConstant(import_kolmafia3.Path, import_kolmafia3.toPath);
+var $paths = createPluralConstant(import_kolmafia3.Path);
+var $phylum = createSingleConstant(import_kolmafia3.Phylum, import_kolmafia3.toPhylum);
+var $phyla = createPluralConstant(import_kolmafia3.Phylum);
+var $servant = createSingleConstant(import_kolmafia3.Servant, import_kolmafia3.toServant);
+var $servants = createPluralConstant(import_kolmafia3.Servant);
+var $skill = createSingleConstant(import_kolmafia3.Skill, import_kolmafia3.toSkill);
+var $skills = createPluralConstant(import_kolmafia3.Skill);
+var $slot = createSingleConstant(import_kolmafia3.Slot, import_kolmafia3.toSlot);
+var $slots = createPluralConstant(import_kolmafia3.Slot);
+var $stat = createSingleConstant(import_kolmafia3.Stat, import_kolmafia3.toStat);
+var $stats = createPluralConstant(import_kolmafia3.Stat);
+var $thrall = createSingleConstant(import_kolmafia3.Thrall, import_kolmafia3.toThrall);
+var $thralls = createPluralConstant(import_kolmafia3.Thrall);
 
 // node_modules/libram/dist/lib.js
 function _createForOfIteratorHelper2(r, t) {
@@ -774,6 +885,29 @@ function _iterableToArrayLimit2(r, l) {
     return o;
   }
 }
+function have(thing) {
+  var quantity = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 1;
+  if (thing instanceof import_kolmafia4.Effect) {
+    return (0, import_kolmafia4.haveEffect)(thing) >= quantity;
+  }
+  if (thing instanceof import_kolmafia4.Familiar) {
+    return (0, import_kolmafia4.haveFamiliar)(thing);
+  }
+  if (thing instanceof import_kolmafia4.Item) {
+    return (0, import_kolmafia4.availableAmount)(thing) >= quantity;
+  }
+  if (thing instanceof import_kolmafia4.Servant) {
+    return (0, import_kolmafia4.haveServant)(thing);
+  }
+  if (thing instanceof import_kolmafia4.Skill) {
+    return (0, import_kolmafia4.haveSkill)(thing);
+  }
+  if (thing instanceof import_kolmafia4.Thrall) {
+    var thrall = (0, import_kolmafia4.myThrall)();
+    return thrall.id === thing.id && thrall.level >= quantity;
+  }
+  return false;
+}
 var Wanderer;
 (function(Wanderer2) {
   Wanderer2["Digitize"] = "Digitize Monster";
@@ -823,7 +957,7 @@ var holidayWanderers = /* @__PURE__ */ new Map(
   ]
 );
 function getTodaysHolidayWanderers() {
-  return (0, import_kolmafia3.holiday)().split(" / ").flatMap((holiday2) => holidayWanderers.get(holiday2) ?? []);
+  return (0, import_kolmafia4.holiday)().split(" / ").flatMap((holiday2) => holidayWanderers.get(holiday2) ?? []);
 }
 var telescopeStats = /* @__PURE__ */ new Map(
   [
@@ -886,17 +1020,17 @@ var hedgeTrap3 = /* @__PURE__ */ new Map(
     ["occasionally disgorging a bunch of ice cubes", $element`cold`]
   ]
 );
-var byStat = makeByXFunction(() => (0, import_kolmafia3.myPrimestat)().toString());
-var byClass = makeByXFunction(() => (0, import_kolmafia3.myClass)().toString());
+var byStat = makeByXFunction(() => (0, import_kolmafia4.myPrimestat)().toString());
+var byClass = makeByXFunction(() => (0, import_kolmafia4.myClass)().toString());
 function makeScalerCalcFunction(cache, pattern) {
   return function(monster) {
     var _pattern$exec;
     var current = cache.get(monster);
     if (current !== void 0)
-      return (0, import_kolmafia3.monsterEval)(current);
+      return (0, import_kolmafia4.monsterEval)(current);
     var result = (((_pattern$exec = pattern.exec(monster.attributes)) === null || _pattern$exec === void 0 ? void 0 : _pattern$exec.slice(1)) ?? []).find((m) => m !== void 0) ?? "0";
     cache.set(monster, result);
-    return (0, import_kolmafia3.monsterEval)(result);
+    return (0, import_kolmafia4.monsterEval)(result);
   };
 }
 var scalerRates = /* @__PURE__ */ new Map();
@@ -906,7 +1040,7 @@ var SCALE_CAP_PATTERN = /Cap: (?:\[([^\]]*)\]|(\d*))/;
 var getScalingRate = makeScalerCalcFunction(scalerRates, SCALE_RATE_PATTERN);
 var getScalingCap = makeScalerCalcFunction(scalerCaps, SCALE_CAP_PATTERN);
 var makeBulkFunction = (action) => (items) => {
-  (0, import_kolmafia3.batchOpen)();
+  (0, import_kolmafia4.batchOpen)();
   var _iterator2 = _createForOfIteratorHelper2(
     items.entries()
   ), _step2;
@@ -920,17 +1054,17 @@ var makeBulkFunction = (action) => (items) => {
   } finally {
     _iterator2.f();
   }
-  return (0, import_kolmafia3.batchClose)();
+  return (0, import_kolmafia4.batchClose)();
 };
-var bulkAutosell = makeBulkFunction(import_kolmafia3.autosell);
-var bulkPutCloset = makeBulkFunction(import_kolmafia3.putCloset);
-var bulkPutDisplay = makeBulkFunction(import_kolmafia3.putDisplay);
-var bulkPutStash = makeBulkFunction(import_kolmafia3.putStash);
-var bulkTakeCloset = makeBulkFunction(import_kolmafia3.takeCloset);
-var bulkTakeDisplay = makeBulkFunction(import_kolmafia3.takeDisplay);
-var bulkTakeShop = makeBulkFunction(import_kolmafia3.takeShop);
-var bulkTakeStash = makeBulkFunction(import_kolmafia3.takeStash);
-var bulkTakeStorage = makeBulkFunction(import_kolmafia3.takeStorage);
+var bulkAutosell = makeBulkFunction(import_kolmafia4.autosell);
+var bulkPutCloset = makeBulkFunction(import_kolmafia4.putCloset);
+var bulkPutDisplay = makeBulkFunction(import_kolmafia4.putDisplay);
+var bulkPutStash = makeBulkFunction(import_kolmafia4.putStash);
+var bulkTakeCloset = makeBulkFunction(import_kolmafia4.takeCloset);
+var bulkTakeDisplay = makeBulkFunction(import_kolmafia4.takeDisplay);
+var bulkTakeShop = makeBulkFunction(import_kolmafia4.takeShop);
+var bulkTakeStash = makeBulkFunction(import_kolmafia4.takeStash);
+var bulkTakeStorage = makeBulkFunction(import_kolmafia4.takeStorage);
 var regularFamiliarTags = Object.freeze(
   [
     "animal",
@@ -1094,11 +1228,11 @@ function _createForOfIteratorHelper3(r, t) {
 function _callSpread2(a, e, l) {
   return a.apply(e, l);
 }
-function _toConsumableArray2(r) {
-  var a = _iterableToArray2(r);
-  return a === r ? _arrayLikeToArray4(r) : a || _unsupportedIterableToArray4(r) || _nonIterableSpread2();
+function _toConsumableArray3(r) {
+  var a = _iterableToArray3(r);
+  return a === r ? _arrayLikeToArray4(r) : a || _unsupportedIterableToArray4(r) || _nonIterableSpread3();
 }
-function _nonIterableSpread2() {
+function _nonIterableSpread3() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _unsupportedIterableToArray4(r, a) {
@@ -1108,7 +1242,7 @@ function _unsupportedIterableToArray4(r, a) {
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray4(r, a) : void 0;
   }
 }
-function _iterableToArray2(r) {
+function _iterableToArray3(r) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
   if (null != e) {
@@ -1121,28 +1255,28 @@ function _arrayLikeToArray4(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _defineProperty2(e, r, t) {
-  return (r = _toPropertyKey2(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+function _defineProperty3(e, r, t) {
+  return (r = _toPropertyKey3(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
-function _defineProperties2(e, r) {
+function _defineProperties3(e, r) {
   for (var t = 0; t < r.length; t++) {
     var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey2(o.key), o);
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey3(o.key), o);
   }
 }
-function _createClass2(e, r, t) {
-  return r && _defineProperties2(e.prototype, r), t && _defineProperties2(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+function _createClass3(e, r, t) {
+  return r && _defineProperties3(e.prototype, r), t && _defineProperties3(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
 }
-function _toPropertyKey2(t) {
-  var i = _toPrimitive2(t, "string");
+function _toPropertyKey3(t) {
+  var i = _toPrimitive3(t, "string");
   return "symbol" == typeof i ? i : i + "";
 }
-function _toPrimitive2(t, e) {
+function _toPrimitive3(t, e) {
   if ("object" != typeof t && "function" != typeof t || !t) return t;
-  for (var i, o, r = _toPrimitive2.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  for (var i, o, r = _toPrimitive3.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
   throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function _classCallCheck2(a, o) {
+function _classCallCheck3(a, o) {
   if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
 }
 function _callSuper(t, o, e) {
@@ -1214,15 +1348,15 @@ var MACRO_NAME = "Script Autoattack Macro";
 function getMacroId() {
   var name = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : MACRO_NAME;
   var query = `//select[@name="macroid"]/option[text()="${name}"]/@value`;
-  var macroText = (0, import_kolmafia4.visitUrl)("account_combatmacros.php");
-  var macroMatches = (0, import_kolmafia4.xpath)(macroText, query);
+  var macroText = (0, import_kolmafia5.visitUrl)("account_combatmacros.php");
+  var macroMatches = (0, import_kolmafia5.xpath)(macroText, query);
   if (macroMatches.length === 0) {
-    (0, import_kolmafia4.visitUrl)("account_combatmacros.php?action=new");
-    var newMacroText = (0, import_kolmafia4.visitUrl)(`account_combatmacros.php?macroid=0&name=${name}&macrotext=abort&action=save`);
-    macroMatches = (0, import_kolmafia4.xpath)(newMacroText, query);
+    (0, import_kolmafia5.visitUrl)("account_combatmacros.php?action=new");
+    var newMacroText = (0, import_kolmafia5.visitUrl)(`account_combatmacros.php?macroid=0&name=${name}&macrotext=abort&action=save`);
+    macroMatches = (0, import_kolmafia5.xpath)(newMacroText, query);
   }
   if (macroMatches.length === 0) {
-    if ((0, import_kolmafia4.xpath)(macroText, '//select[@name="macroid"]/option').length >= 100) {
+    if ((0, import_kolmafia5.xpath)(macroText, '//select[@name="macroid"]/option').length >= 100) {
       throw new InvalidMacroError(`Please delete at least one existing macro to make some space for Libram`);
     }
     throw new InvalidMacroError(`Could not find or create macro ${name}`);
@@ -1230,7 +1364,7 @@ function getMacroId() {
   return parseInt(macroMatches[0], 10);
 }
 function itemOrNameToItem(itemOrName) {
-  return typeof itemOrName === "string" ? import_kolmafia4.Item.get(itemOrName) : itemOrName;
+  return typeof itemOrName === "string" ? import_kolmafia5.Item.get(itemOrName) : itemOrName;
 }
 function itemOrItemsBallsMacroName(itemOrItems) {
   if (Array.isArray(itemOrItems)) {
@@ -1251,7 +1385,7 @@ function itemOrItemsBallsMacroPredicate(itemOrItems) {
 }
 function skillOrNameToSkill(skillOrName) {
   if (typeof skillOrName === "string") {
-    return import_kolmafia4.Skill.get(skillOrName);
+    return import_kolmafia5.Skill.get(skillOrName);
   } else {
     return skillOrName;
   }
@@ -1268,27 +1402,27 @@ function funkslingReduce() {
 }
 var InvalidMacroError = /* @__PURE__ */ (function(_Error) {
   function InvalidMacroError2() {
-    _classCallCheck2(this, InvalidMacroError2);
+    _classCallCheck3(this, InvalidMacroError2);
     return _callSuper(this, InvalidMacroError2, arguments);
   }
   _inherits(InvalidMacroError2, _Error);
-  return _createClass2(InvalidMacroError2);
+  return _createClass3(InvalidMacroError2);
 })(/* @__PURE__ */ _wrapNativeSuper(Error));
 var Macro = /* @__PURE__ */ (function() {
   function Macro2() {
-    _classCallCheck2(this, Macro2);
-    _defineProperty2(
+    _classCallCheck3(this, Macro2);
+    _defineProperty3(
       this,
       "components",
       []
     );
-    _defineProperty2(
+    _defineProperty3(
       this,
       "name",
       MACRO_NAME
     );
   }
-  return _createClass2(Macro2, [{
+  return _createClass3(Macro2, [{
     key: "toString",
     value: (
       /**
@@ -1347,8 +1481,8 @@ var Macro = /* @__PURE__ */ (function() {
         for (var _len2 = arguments.length, nextSteps = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
           nextSteps[_key2] = arguments[_key2];
         }
-        var nextStepsStrings = _callSpread2((_ref = []).concat, _ref, _toConsumableArray2(nextSteps.map((x) => x instanceof Macro2 ? x.components : [x])));
-        _callSpread2((_this$components = this.components).push, _this$components, _toConsumableArray2(nextStepsStrings.filter(Boolean)));
+        var nextStepsStrings = _callSpread2((_ref = []).concat, _ref, _toConsumableArray3(nextSteps.map((x) => x instanceof Macro2 ? x.components : [x])));
+        _callSpread2((_this$components = this.components).push, _this$components, _toConsumableArray3(nextStepsStrings.filter(Boolean)));
         return this;
       }
     )
@@ -1368,7 +1502,7 @@ var Macro = /* @__PURE__ */ (function() {
        */
       function submit() {
         var final = this.toString();
-        return (0, import_kolmafia4.visitUrl)(`fight.php?action=macro&macrotext=${(0, import_kolmafia4.urlEncode)(final)}`, true, true);
+        return (0, import_kolmafia5.visitUrl)(`fight.php?action=macro&macrotext=${(0, import_kolmafia5.urlEncode)(final)}`, true, true);
       }
     )
     /**
@@ -1382,11 +1516,11 @@ var Macro = /* @__PURE__ */ (function() {
         id = getMacroId(this.name);
         Macro2.cachedMacroIds.set(this.name, id);
       }
-      if ((0, import_kolmafia4.getAutoAttack)() === 99e6 + id && this.toString() === Macro2.cachedAutoAttacks.get(this.name)) {
+      if ((0, import_kolmafia5.getAutoAttack)() === 99e6 + id && this.toString() === Macro2.cachedAutoAttacks.get(this.name)) {
         return;
       }
-      (0, import_kolmafia4.visitUrl)(`account_combatmacros.php?macroid=${id}&name=${(0, import_kolmafia4.urlEncode)(this.name)}&macrotext=${(0, import_kolmafia4.urlEncode)(this.toString())}&action=save`, true, true);
-      (0, import_kolmafia4.visitUrl)(`account.php?am=1&action=autoattack&value=${99e6 + id}&ajax=1`);
+      (0, import_kolmafia5.visitUrl)(`account_combatmacros.php?macroid=${id}&name=${(0, import_kolmafia5.urlEncode)(this.name)}&macrotext=${(0, import_kolmafia5.urlEncode)(this.toString())}&action=save`, true, true);
+      (0, import_kolmafia5.visitUrl)(`account.php?am=1&action=autoattack&value=${99e6 + id}&ajax=1`);
       Macro2.cachedAutoAttacks.set(this.name, this.toString());
     }
     /**
@@ -1650,7 +1784,7 @@ var Macro = /* @__PURE__ */ (function() {
       for (var _len3 = arguments.length, skills = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
         skills[_key3] = arguments[_key3];
       }
-      return _callSpread2(this.step, this, _toConsumableArray2(skills.map((skill2) => {
+      return _callSpread2(this.step, this, _toConsumableArray3(skills.map((skill2) => {
         return `skill ${skillBallsMacroName(skill2)}`;
       })));
     }
@@ -1673,7 +1807,7 @@ var Macro = /* @__PURE__ */ (function() {
         for (var _len4 = arguments.length, skills = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
           skills[_key4] = arguments[_key4];
         }
-        return _callSpread2(this.step, this, _toConsumableArray2(skills.map((skillOrName) => skillOrNameToSkill(skillOrName)).map((skill) => {
+        return _callSpread2(this.step, this, _toConsumableArray3(skills.map((skillOrName) => skillOrNameToSkill(skillOrName)).map((skill) => {
           return Macro2.if_(Macro2.makeBALLSPredicate(skill), Macro2.skill(skill));
         })));
       }
@@ -1697,7 +1831,7 @@ var Macro = /* @__PURE__ */ (function() {
         for (var _len5 = arguments.length, skills = new Array(_len5), _key5 = 0; _key5 < _len5; _key5++) {
           skills[_key5] = arguments[_key5];
         }
-        return _callSpread2(this.step, this, _toConsumableArray2(skills.map((skillOrName) => skillOrNameToSkill(skillOrName)).map((skill) => {
+        return _callSpread2(this.step, this, _toConsumableArray3(skills.map((skillOrName) => skillOrNameToSkill(skillOrName)).map((skill) => {
           return Macro2.if_(Macro2.makeBALLSPredicate(skill), Macro2.skill(skill).repeat(skill));
         })));
       }
@@ -1721,7 +1855,7 @@ var Macro = /* @__PURE__ */ (function() {
         for (var _len6 = arguments.length, items = new Array(_len6), _key6 = 0; _key6 < _len6; _key6++) {
           items[_key6] = arguments[_key6];
         }
-        return _callSpread2(this.step, this, _toConsumableArray2(items.map((itemOrItems) => {
+        return _callSpread2(this.step, this, _toConsumableArray3(items.map((itemOrItems) => {
           return `use ${itemOrItemsBallsMacroName(itemOrItems)}`;
         })));
       }
@@ -1773,7 +1907,7 @@ var Macro = /* @__PURE__ */ (function() {
         for (var _len7 = arguments.length, items = new Array(_len7), _key7 = 0; _key7 < _len7; _key7++) {
           items[_key7] = arguments[_key7];
         }
-        return _callSpread2(this.step, this, _toConsumableArray2(items.map((item) => {
+        return _callSpread2(this.step, this, _toConsumableArray3(items.map((item) => {
           return Macro2.if_(itemOrItemsBallsMacroPredicate(item), Macro2.item(item));
         })));
       }
@@ -1795,7 +1929,7 @@ var Macro = /* @__PURE__ */ (function() {
        * @returns {Macro} This object itself.
        */
       function funkslingItem() {
-        return _callSpread2(this.item, this, _toConsumableArray2(funkslingReduce.apply(void 0, arguments)));
+        return _callSpread2(this.item, this, _toConsumableArray3(funkslingReduce.apply(void 0, arguments)));
       }
     )
     /**
@@ -1817,7 +1951,7 @@ var Macro = /* @__PURE__ */ (function() {
        * @returns {Macro} This object itself.
        */
       function tryFunkslingItem() {
-        return _callSpread2(this.tryItem, this, _toConsumableArray2(funkslingReduce.apply(void 0, arguments)));
+        return _callSpread2(this.tryItem, this, _toConsumableArray3(funkslingReduce.apply(void 0, arguments)));
       }
     )
     /**
@@ -1931,13 +2065,13 @@ var Macro = /* @__PURE__ */ (function() {
     key: "load",
     value: function load() {
       var _this;
-      return _callSpread2((_this = new this()).step, _this, _toConsumableArray2(get(Macro2.SAVED_MACRO_PROPERTY).split(";")));
+      return _callSpread2((_this = new this()).step, _this, _toConsumableArray3(get(Macro2.SAVED_MACRO_PROPERTY).split(";")));
     }
     /**
     * Clear the saved macro in the Mafia property.
     */
   }, { key: "clearSaved", value: function clearSaved() {
-    (0, import_kolmafia4.removeProperty)(Macro2.SAVED_MACRO_PROPERTY);
+    (0, import_kolmafia5.removeProperty)(Macro2.SAVED_MACRO_PROPERTY);
   } }, { key: "step", value: function step() {
     var _this2;
     return (_this2 = new this()).step.apply(_this2, arguments);
@@ -1947,7 +2081,7 @@ var Macro = /* @__PURE__ */ (function() {
       for (_iterator.s(); !(_step = _iterator.n()).done; ) {
         var name = _step.value;
         var id = Macro2.cachedMacroIds.get(name) ?? getMacroId(name);
-        (0, import_kolmafia4.visitUrl)(`account_combatmacros.php?macroid=${id}&action=edit&what=Delete&confirm=1`);
+        (0, import_kolmafia5.visitUrl)(`account_combatmacros.php?macroid=${id}&action=edit&what=Delete&confirm=1`);
         Macro2.cachedAutoAttacks.delete(name);
         Macro2.cachedMacroIds.delete(name);
       }
@@ -1979,36 +2113,36 @@ var Macro = /* @__PURE__ */ (function() {
     * @returns {string} The BALLS condition string
     */
   }, { key: "makeBALLSPredicate", value: function makeBALLSPredicate(condition) {
-    if (condition instanceof import_kolmafia4.Monster) {
+    if (condition instanceof import_kolmafia5.Monster) {
       return `monsterid ${condition.id}`;
     } else if (condition instanceof Array) {
-      if (condition[0] instanceof import_kolmafia4.Item) return itemOrItemsBallsMacroPredicate(condition);
+      if (condition[0] instanceof import_kolmafia5.Item) return itemOrItemsBallsMacroPredicate(condition);
       return `(${condition.map((entry) => Macro2.makeBALLSPredicate(entry)).join(" || ")})`;
-    } else if (condition instanceof import_kolmafia4.Effect) {
+    } else if (condition instanceof import_kolmafia5.Effect) {
       return `haseffect ${condition.id}`;
-    } else if (condition instanceof import_kolmafia4.Skill) {
+    } else if (condition instanceof import_kolmafia5.Skill) {
       return condition.combat ? `hasskill ${skillBallsMacroName(condition)}` : `knowsskill ${condition.id}`;
-    } else if (condition instanceof import_kolmafia4.Item) {
+    } else if (condition instanceof import_kolmafia5.Item) {
       if (!condition.combat) {
         throw new InvalidMacroError(`Item ${condition} cannot be made a valid BALLS predicate (it is not combat-usable)`);
       }
       return `hascombatitem ${itemOrItemsBallsMacroName(condition)}`;
-    } else if (condition instanceof import_kolmafia4.Location) {
+    } else if (condition instanceof import_kolmafia5.Location) {
       var snarfblat = condition.id;
       if (snarfblat < 1) {
         throw new InvalidMacroError(`Location ${condition} cannot be made a valid BALLS predicate (it has no location id)`);
       }
       return `snarfblat ${snarfblat}`;
-    } else if (condition instanceof import_kolmafia4.Class) {
+    } else if (condition instanceof import_kolmafia5.Class) {
       if (condition.id > 6) {
         throw new InvalidMacroError(`Class ${condition} cannot be made a valid BALLS predicate (it is not a standard class)`);
       }
       return condition.toString().replaceAll(" ", "").toLowerCase();
-    } else if (condition instanceof import_kolmafia4.Stat) {
+    } else if (condition instanceof import_kolmafia5.Stat) {
       return `${condition.toString().toLowerCase()}class`;
-    } else if (condition instanceof import_kolmafia4.Phylum) {
+    } else if (condition instanceof import_kolmafia5.Phylum) {
       return `monsterphylum ${condition}`;
-    } else if (condition instanceof import_kolmafia4.Element) {
+    } else if (condition instanceof import_kolmafia5.Element) {
       return `monsterelement ${condition}`;
     } else if (["indoor", "outdoor", "underground", "underwater", "none"].includes(condition)) {
       return `environment ${condition}`;
@@ -2058,28 +2192,28 @@ var Macro = /* @__PURE__ */ (function() {
     return new this().beginif(condition, ifTrue);
   } }]);
 })();
-_defineProperty2(Macro, "SAVED_MACRO_PROPERTY", "libram_savedMacro");
-_defineProperty2(Macro, "cachedMacroIds", /* @__PURE__ */ new Map());
-_defineProperty2(Macro, "cachedAutoAttacks", /* @__PURE__ */ new Map());
+_defineProperty3(Macro, "SAVED_MACRO_PROPERTY", "libram_savedMacro");
+_defineProperty3(Macro, "cachedMacroIds", /* @__PURE__ */ new Map());
+_defineProperty3(Macro, "cachedAutoAttacks", /* @__PURE__ */ new Map());
 var MacroIfBlock = /* @__PURE__ */ (function() {
   function MacroIfBlock2(macro, condition, ifTrue) {
-    _classCallCheck2(this, MacroIfBlock2);
-    _defineProperty2(this, "root", void 0);
-    _defineProperty2(this, "components", []);
-    _defineProperty2(this, "baseClass", void 0);
+    _classCallCheck3(this, MacroIfBlock2);
+    _defineProperty3(this, "root", void 0);
+    _defineProperty3(this, "components", []);
+    _defineProperty3(this, "baseClass", void 0);
     this.root = macro;
     this.baseClass = this.root.constructor;
     this.append(this.baseClass.if_(condition, ifTrue));
     this.components.pop();
   }
-  return _createClass2(MacroIfBlock2, [{
+  return _createClass3(MacroIfBlock2, [{
     key: "append",
     value: function append() {
       var _this$components2;
       for (var _len13 = arguments.length, components = new Array(_len13), _key13 = 0; _key13 < _len13; _key13++) {
         components[_key13] = arguments[_key13];
       }
-      _callSpread2((_this$components2 = this.components).push, _this$components2, _toConsumableArray2(components.flatMap((component) => component instanceof Macro ? component.components : component)));
+      _callSpread2((_this$components2 = this.components).push, _this$components2, _toConsumableArray3(components.flatMap((component) => component instanceof Macro ? component.components : component)));
       return this;
     }
     /**
@@ -2101,7 +2235,7 @@ var MacroIfBlock = /* @__PURE__ */ (function() {
     key: "endif",
     value: function endif() {
       var _this$root;
-      return _callSpread2((_this$root = this.root).step, _this$root, _toConsumableArray2(this.components)).step("endif");
+      return _callSpread2((_this$root = this.root).step, _this$root, _toConsumableArray3(this.components)).step("endif");
     }
     /**
      * End your elif block with a final `else`, and return to your initial macro.
@@ -2112,6 +2246,595 @@ var MacroIfBlock = /* @__PURE__ */ (function() {
     return this.append("else", macro).endif();
   } }]);
 })();
+
+// node_modules/libram/dist/maximize.js
+var import_kolmafia6 = require("kolmafia");
+function _slicedToArray3(r, e) {
+  return _iterableToArrayLimit3(r, e) || _unsupportedIterableToArray5(r, e) || _nonIterableRest3();
+}
+function _nonIterableRest3() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArrayLimit3(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e, n, i, a, o = [], u = true, f = false;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = false;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
+    } catch (r2) {
+      f = true, n = r2;
+    } finally {
+      try {
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _classPrivateFieldInitSpec(e, t, a) {
+  _checkPrivateRedeclaration(e, t), t.set(e, a);
+}
+function _checkPrivateRedeclaration(e, t) {
+  if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object");
+}
+function _classPrivateFieldGet(s, a) {
+  return s.get(_assertClassBrand(s, a));
+}
+function _classPrivateFieldSet(s, a, r) {
+  return s.set(_assertClassBrand(s, a), r), r;
+}
+function _assertClassBrand(e, t, n) {
+  if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
+  throw new TypeError("Private element is not present on this object");
+}
+function _defineProperties4(e, r) {
+  for (var t = 0; t < r.length; t++) {
+    var o = r[t];
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey4(o.key), o);
+  }
+}
+function _createClass4(e, r, t) {
+  return r && _defineProperties4(e.prototype, r), t && _defineProperties4(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+}
+function _classCallCheck4(a, o) {
+  if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
+}
+function _createForOfIteratorHelper4(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray5(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function ownKeys2(e, r) {
+  var t = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    r && (o = o.filter(function(r2) {
+      return Object.getOwnPropertyDescriptor(e, r2).enumerable;
+    })), t.push.apply(t, o);
+  }
+  return t;
+}
+function _objectSpread2(e) {
+  for (var r = 1; r < arguments.length; r++) {
+    var t = null != arguments[r] ? arguments[r] : {};
+    r % 2 ? ownKeys2(Object(t), true).forEach(function(r2) {
+      _defineProperty4(e, r2, t[r2]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys2(Object(t)).forEach(function(r2) {
+      Object.defineProperty(e, r2, Object.getOwnPropertyDescriptor(t, r2));
+    });
+  }
+  return e;
+}
+function _defineProperty4(e, r, t) {
+  return (r = _toPropertyKey4(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey4(t) {
+  var i = _toPrimitive4(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive4(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive4.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
+}
+function _toConsumableArray4(r) {
+  var a = _iterableToArray4(r);
+  return a === r ? _arrayLikeToArray5(r) : a || _unsupportedIterableToArray5(r) || _nonIterableSpread4();
+}
+function _nonIterableSpread4() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray5(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray5(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray5(r, a) : void 0;
+  }
+}
+function _iterableToArray4(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray5(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function toMaximizerName(_ref) {
+  var name = _ref.name, id = _ref.id;
+  return name.includes(";") ? `\xB6${id}` : name;
+}
+function mergeMaximizeOptions(defaultOptions, addendums) {
+  return {
+    updateOnFamiliarChange: addendums.updateOnFamiliarChange ?? defaultOptions.updateOnFamiliarChange,
+    updateOnCanEquipChanged: addendums.updateOnCanEquipChanged ?? defaultOptions.updateOnCanEquipChanged,
+    updateOnLocationChange: addendums.updateOnLocationChange ?? defaultOptions.updateOnLocationChange,
+    useOutfitCaching: addendums.useOutfitCaching ?? defaultOptions.useOutfitCaching,
+    forceEquip: [].concat(_toConsumableArray4(defaultOptions.forceEquip), _toConsumableArray4(addendums.forceEquip ?? [])),
+    preventEquip: [].concat(_toConsumableArray4(
+      defaultOptions.preventEquip
+    ), _toConsumableArray4(
+      addendums.preventEquip ?? []
+    )).filter((item) => {
+      var _addendums$forceEquip;
+      return !defaultOptions.forceEquip.includes(item) && !((_addendums$forceEquip = addendums.forceEquip) !== null && _addendums$forceEquip !== void 0 && _addendums$forceEquip.includes(item));
+    }),
+    bonusEquip: new Map(
+      [].concat(_toConsumableArray4(
+        defaultOptions.bonusEquip
+      ), _toConsumableArray4(
+        addendums.bonusEquip ?? []
+      ))
+    ),
+    onlySlot: addendums.onlySlot ?? defaultOptions.onlySlot,
+    preventSlot: [].concat(_toConsumableArray4(
+      defaultOptions.preventSlot
+    ), _toConsumableArray4(
+      addendums.preventSlot ?? []
+    )),
+    forceUpdate: addendums.forceUpdate ?? defaultOptions.forceUpdate,
+    modes: _objectSpread2(_objectSpread2({}, defaultOptions.modes), addendums.modes ?? {})
+  };
+}
+var defaultMaximizeOptions = {
+  updateOnFamiliarChange: true,
+  updateOnCanEquipChanged: true,
+  updateOnLocationChange: false,
+  useOutfitCaching: true,
+  forceEquip: [],
+  preventEquip: [],
+  bonusEquip: /* @__PURE__ */ new Map(),
+  onlySlot: [],
+  preventSlot: [],
+  forceUpdate: false,
+  modes: {}
+};
+var modeableCommands = [
+  "backupcamera",
+  "umbrella",
+  "snowsuit",
+  "edpiece",
+  "retrocape",
+  "parka",
+  "jillcandle"
+];
+var modeableItems = {
+  backupcamera: $item`backup camera`,
+  umbrella: $item`unbreakable umbrella`,
+  snowsuit: $item`Snow Suit`,
+  edpiece: $item`The Crown of Ed the Undying`,
+  retrocape: $item`unwrapped knock-off retro superhero cape`,
+  parka: $item`Jurassic Parka`,
+  jillcandle: $item`LED candle`
+};
+var modeableState = {
+  backupcamera: () => (0, import_kolmafia6.getProperty)("backupCameraMode"),
+  umbrella: () => (0, import_kolmafia6.getProperty)("umbrellaState"),
+  snowsuit: () => (0, import_kolmafia6.getProperty)("snowsuit"),
+  edpiece: () => (0, import_kolmafia6.getProperty)("edPiece"),
+  retrocape: () => (0, import_kolmafia6.getProperty)("retroCapeSuperhero") + " " + (0, import_kolmafia6.getProperty)("retroCapeWashingInstructions"),
+  parka: () => (0, import_kolmafia6.getProperty)("parkaMode"),
+  jillcandle: () => (0, import_kolmafia6.getProperty)("ledCandleMode")
+};
+function getCurrentModes() {
+  var modes = {};
+  var _iterator = _createForOfIteratorHelper4(
+    modeableCommands
+  ), _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+      var key = _step.value;
+      if ((0, import_kolmafia6.haveEquipped)(modeableItems[key])) {
+        modes[key] = modeableState[key]();
+      }
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  return modes;
+}
+function applyModes(modes) {
+  var _iterator2 = _createForOfIteratorHelper4(
+    modeableCommands
+  ), _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+      var command = _step2.value;
+      if ((0, import_kolmafia6.haveEquipped)(modeableItems[command]) && modes[command] !== void 0) {
+        if (modeableState[command]() !== modes[command]) {
+          (0, import_kolmafia6.cliExecute)(command + " " + modes[command]);
+        }
+      }
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+}
+var cachedSlots = $slots`hat, weapon, off-hand, back, shirt, pants, acc1, acc2, acc3, familiar`;
+var CacheEntry = /* @__PURE__ */ _createClass4(
+  function CacheEntry2(equipment, rider, familiar, canEquipItemCount2, modes) {
+    _classCallCheck4(this, CacheEntry2);
+    _defineProperty4(this, "equipment", void 0);
+    _defineProperty4(this, "rider", void 0);
+    _defineProperty4(this, "familiar", void 0);
+    _defineProperty4(this, "canEquipItemCount", void 0);
+    _defineProperty4(this, "modes", void 0);
+    this.equipment = equipment;
+    this.rider = rider;
+    this.familiar = familiar;
+    this.canEquipItemCount = canEquipItemCount2;
+    this.modes = modes;
+  }
+);
+var _outfitSlots = /* @__PURE__ */ new WeakMap();
+var _useHistory = /* @__PURE__ */ new WeakMap();
+var _maxSize = /* @__PURE__ */ new WeakMap();
+var OutfitLRUCache = /* @__PURE__ */ (function() {
+  function OutfitLRUCache2(maxSize) {
+    _classCallCheck4(this, OutfitLRUCache2);
+    _classPrivateFieldInitSpec(this, _outfitSlots, []);
+    _classPrivateFieldInitSpec(this, _useHistory, []);
+    _classPrivateFieldInitSpec(this, _maxSize, void 0);
+    _classPrivateFieldSet(_maxSize, this, maxSize);
+  }
+  return _createClass4(OutfitLRUCache2, [{ key: "checkConsistent", value: function checkConsistent() {
+    if (_classPrivateFieldGet(_useHistory, this).length !== _classPrivateFieldGet(_outfitSlots, this).length || !_toConsumableArray4(_classPrivateFieldGet(_useHistory, this)).sort().every((value, index) => value === index)) {
+      throw new Error("Outfit cache consistency failed.");
+    }
+  } }, { key: "promote", value: function promote(index) {
+    _classPrivateFieldSet(_useHistory, this, [index].concat(_toConsumableArray4(_classPrivateFieldGet(_useHistory, this).filter((i) => i !== index))));
+    this.checkConsistent();
+  } }, { key: "get", value: function get2(key) {
+    var index = _classPrivateFieldGet(_outfitSlots, this).indexOf(key);
+    if (index < 0)
+      return void 0;
+    this.promote(index);
+    return `${OutfitLRUCache2.OUTFIT_PREFIX} ${index}`;
+  } }, { key: "insert", value: function insert(key) {
+    var lastUseIndex = void 0;
+    if (_classPrivateFieldGet(_outfitSlots, this).length >= _classPrivateFieldGet(_maxSize, this)) {
+      lastUseIndex = _classPrivateFieldGet(_useHistory, this).pop();
+      if (lastUseIndex === void 0) {
+        throw new Error("Outfit cache consistency failed.");
+      }
+      _classPrivateFieldGet(_useHistory, this).splice(0, 0, lastUseIndex);
+      _classPrivateFieldGet(_outfitSlots, this)[lastUseIndex] = key;
+      this.checkConsistent();
+      return `${OutfitLRUCache2.OUTFIT_PREFIX} ${lastUseIndex}`;
+    } else {
+      var index = _classPrivateFieldGet(_outfitSlots, this).push(key) - 1;
+      _classPrivateFieldGet(_useHistory, this).splice(0, 0, index);
+      this.checkConsistent();
+      return `${OutfitLRUCache2.OUTFIT_PREFIX} ${index}`;
+    }
+  } }, { key: "clear", value: function clear() {
+    _classPrivateFieldSet(_outfitSlots, this, []);
+    _classPrivateFieldSet(_useHistory, this, []);
+  } }]);
+})();
+_defineProperty4(OutfitLRUCache, "OUTFIT_PREFIX", "Script Outfit");
+function saveOutfit(name) {
+  (0, import_kolmafia6.cliExecute)(`outfit save ${name}`);
+}
+var cachedObjectives = {};
+var outfitCache = new OutfitLRUCache(6);
+var cachedStats = [0, 0, 0];
+var cachedCanEquipItemCount = 0;
+function canEquipItemCount() {
+  var stats = $stats`Muscle, Mysticality, Moxie`.map((stat) => Math.min((0, import_kolmafia6.myBasestat)(stat), 300));
+  if (stats.every((value, index) => value === cachedStats[index])) {
+    return cachedCanEquipItemCount;
+  }
+  cachedStats = stats;
+  cachedCanEquipItemCount = import_kolmafia6.Item.all().filter((item) => (0, import_kolmafia6.canEquip)(item)).length;
+  return cachedCanEquipItemCount;
+}
+function checkCache(cacheKey, options) {
+  var entry = cachedObjectives[cacheKey];
+  if (!entry) {
+    return null;
+  }
+  if (options.updateOnFamiliarChange && (0, import_kolmafia6.myFamiliar)() !== entry.familiar) {
+    logger_default.warning("Equipment found in maximize cache but familiar is different.");
+    return null;
+  }
+  if (options.updateOnCanEquipChanged && entry.canEquipItemCount !== canEquipItemCount()) {
+    logger_default.warning("Equipment found in maximize cache but equippable item list is out of date.");
+    return null;
+  }
+  return entry;
+}
+function applyCached(entry, options) {
+  var outfitName = options.useOutfitCaching ? outfitCache.get(entry) : void 0;
+  if (outfitName) {
+    if (!(0, import_kolmafia6.isWearingOutfit)(outfitName)) {
+      (0, import_kolmafia6.outfit)(outfitName);
+    }
+    var familiarEquip = entry.equipment.get($slot`familiar`);
+    if (familiarEquip)
+      (0, import_kolmafia6.equip)($slot`familiar`, familiarEquip);
+  } else {
+    var _iterator3 = _createForOfIteratorHelper4(
+      entry.equipment
+    ), _step3;
+    try {
+      for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
+        var _step3$value = _slicedToArray3(_step3.value, 2), slot = _step3$value[0], item = _step3$value[1];
+        if ((0, import_kolmafia6.equippedItem)(slot) !== item && (0, import_kolmafia6.availableAmount)(item) > 0) {
+          (0, import_kolmafia6.equip)(slot, item);
+        }
+      }
+    } catch (err) {
+      _iterator3.e(err);
+    } finally {
+      _iterator3.f();
+    }
+    if (verifyCached(entry) && options.useOutfitCaching) {
+      var _outfitName = outfitCache.insert(entry);
+      logger_default.info(`Saving equipment to outfit ${_outfitName}.`);
+      saveOutfit(_outfitName);
+    }
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Crown of Thrones`) > 0 && entry.rider.get($item`Crown of Thrones`)) {
+    (0, import_kolmafia6.enthroneFamiliar)(entry.rider.get($item`Crown of Thrones`) || $familiar.none);
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Buddy Bjorn`) > 0 && entry.rider.get($item`Buddy Bjorn`)) {
+    (0, import_kolmafia6.bjornifyFamiliar)(entry.rider.get($item`Buddy Bjorn`) || $familiar.none);
+  }
+  applyModes(_objectSpread2(_objectSpread2({}, entry.modes), options.modes));
+}
+var slotStructure = [
+  $slots`hat`,
+  $slots`back`,
+  $slots`shirt`,
+  $slots`weapon, off-hand`,
+  $slots`pants`,
+  $slots`acc1, acc2, acc3`,
+  $slots`familiar`
+];
+function verifyCached(entry) {
+  var warn = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : true;
+  var success = true;
+  var _iterator4 = _createForOfIteratorHelper4(
+    slotStructure
+  ), _step4;
+  try {
+    for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
+      var slotGroup = _step4.value;
+      var desiredSlots = slotGroup.map((slot) => [slot, entry.equipment.get(slot) ?? null]).filter((_ref2) => {
+        var _ref3 = _slicedToArray3(_ref2, 2), item = _ref3[1];
+        return item !== null;
+      });
+      var desiredSet = desiredSlots.map((_ref4) => {
+        var _ref5 = _slicedToArray3(_ref4, 2), item = _ref5[1];
+        return item;
+      });
+      var equippedSet = desiredSlots.map((_ref6) => {
+        var _ref7 = _slicedToArray3(_ref6, 1), slot = _ref7[0];
+        return (0, import_kolmafia6.equippedItem)(slot);
+      });
+      if (!setEqual(desiredSet, equippedSet)) {
+        if (warn) {
+          logger_default.warning(`Failed to apply cached ${desiredSet.join(", ")} in ${slotGroup.join(", ")}.`);
+        }
+        success = false;
+      }
+    }
+  } catch (err) {
+    _iterator4.e(err);
+  } finally {
+    _iterator4.f();
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Crown of Thrones`) > 0 && entry.rider.get($item`Crown of Thrones`)) {
+    if (entry.rider.get($item`Crown of Thrones`) !== (0, import_kolmafia6.myEnthronedFamiliar)()) {
+      if (warn) {
+        logger_default.warning(`Failed to apply ${entry.rider.get($item`Crown of Thrones`)} in ${$item`Crown of Thrones`}.`);
+      }
+      success = false;
+    }
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Buddy Bjorn`) > 0 && entry.rider.get($item`Buddy Bjorn`)) {
+    if (entry.rider.get($item`Buddy Bjorn`) !== (0, import_kolmafia6.myBjornedFamiliar)()) {
+      if (warn) {
+        logger_default.warning(`Failed to apply${entry.rider.get($item`Buddy Bjorn`)} in ${$item`Buddy Bjorn`}.`);
+      }
+      success = false;
+    }
+  }
+  return success;
+}
+function saveCached(cacheKey, options) {
+  var equipment = /* @__PURE__ */ new Map();
+  var rider = /* @__PURE__ */ new Map();
+  var _iterator5 = _createForOfIteratorHelper4(
+    cachedSlots
+  ), _step5;
+  try {
+    for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
+      var _slot2 = _step5.value;
+      equipment.set(_slot2, (0, import_kolmafia6.equippedItem)(_slot2));
+    }
+  } catch (err) {
+    _iterator5.e(err);
+  } finally {
+    _iterator5.f();
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`card sleeve`) > 0) {
+    equipment.set($slot`card-sleeve`, (0, import_kolmafia6.equippedItem)($slot`card-sleeve`));
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Crown of Thrones`) > 0) {
+    rider.set($item`Crown of Thrones`, (0, import_kolmafia6.myEnthronedFamiliar)());
+  }
+  if ((0, import_kolmafia6.equippedAmount)($item`Buddy Bjorn`) > 0) {
+    rider.set($item`Buddy Bjorn`, (0, import_kolmafia6.myBjornedFamiliar)());
+  }
+  if (options.preventSlot && options.preventSlot.length > 0) {
+    var _iterator6 = _createForOfIteratorHelper4(
+      options.preventSlot
+    ), _step6;
+    try {
+      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
+        var slot = _step6.value;
+        equipment.delete(slot);
+      }
+    } catch (err) {
+      _iterator6.e(err);
+    } finally {
+      _iterator6.f();
+    }
+    if (options.preventSlot.includes($slot`buddy-bjorn`)) {
+      rider.delete($item`Buddy Bjorn`);
+    }
+    if (options.preventSlot.includes($slot`crown-of-thrones`)) {
+      rider.delete($item`Crown of Thrones`);
+    }
+  }
+  if (options.onlySlot && options.onlySlot.length > 0) {
+    var _iterator7 = _createForOfIteratorHelper4(
+      import_kolmafia6.Slot.all()
+    ), _step7;
+    try {
+      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
+        var _slot = _step7.value;
+        if (!options.onlySlot.includes(_slot)) {
+          equipment.delete(_slot);
+        }
+      }
+    } catch (err) {
+      _iterator7.e(err);
+    } finally {
+      _iterator7.f();
+    }
+    if (!options.onlySlot.includes($slot`buddy-bjorn`)) {
+      rider.delete($item`Buddy Bjorn`);
+    }
+    if (!options.onlySlot.includes($slot`crown-of-thrones`)) {
+      rider.delete($item`Crown of Thrones`);
+    }
+  }
+  var entry = new CacheEntry(equipment, rider, (0, import_kolmafia6.myFamiliar)(), canEquipItemCount(), _objectSpread2(_objectSpread2({}, getCurrentModes()), options.modes));
+  cachedObjectives[cacheKey] = entry;
+  if (options.useOutfitCaching) {
+    var outfitName = outfitCache.insert(entry);
+    logger_default.info(`Saving equipment to outfit ${outfitName}.`);
+    saveOutfit(outfitName);
+  }
+}
+function maximizeCached(objectives) {
+  var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+  var fullOptions = mergeMaximizeOptions(defaultMaximizeOptions, options);
+  var forceEquip = fullOptions.forceEquip, preventEquip = fullOptions.preventEquip, bonusEquip = fullOptions.bonusEquip, onlySlot = fullOptions.onlySlot, preventSlot = fullOptions.preventSlot, forceUpdate = fullOptions.forceUpdate;
+  var objective = _toConsumableArray4(
+    new Set(
+      [].concat(_toConsumableArray4(
+        objectives.sort()
+      ), _toConsumableArray4(
+        forceEquip.map((item) => `"equip ${toMaximizerName(item)}"`).sort()
+      ), _toConsumableArray4(
+        preventEquip.map((item) => `-"equip ${toMaximizerName(item)}"`).sort()
+      ), _toConsumableArray4(
+        onlySlot.map((slot) => `${slot}`).sort()
+      ), _toConsumableArray4(
+        preventSlot.map((slot) => `-${slot}`).sort()
+      ), _toConsumableArray4(
+        Array.from(bonusEquip.entries()).filter((_ref8) => {
+          var _ref9 = _slicedToArray3(_ref8, 2), bonus = _ref9[1];
+          return bonus !== 0;
+        }).map((_ref0) => {
+          var _ref1 = _slicedToArray3(_ref0, 2), item = _ref1[0], bonus = _ref1[1];
+          return `${Math.round(bonus * 100) / 100} "bonus ${toMaximizerName(item)}"`;
+        }).sort()
+      ))
+    )
+  ).join(", ");
+  var untouchedSlots = cachedSlots.filter((slot) => preventSlot.includes(slot) || onlySlot.length > 0 && !onlySlot.includes(slot));
+  var cacheKey = [
+    objective
+  ].concat(_toConsumableArray4(
+    untouchedSlots.map((slot) => `${slot}:${(0, import_kolmafia6.equippedItem)(slot)}`).sort()
+  ), [
+    have($effect`Offhand Remarkable`),
+    options.updateOnLocationChange && (0, import_kolmafia6.myLocation)()
+  ]).join("; ");
+  var cacheEntry = checkCache(cacheKey, fullOptions);
+  if (cacheEntry && !forceUpdate) {
+    if (verifyCached(cacheEntry, false))
+      return true;
+    logger_default.info("Equipment found in maximize cache, equipping...");
+    applyCached(cacheEntry, fullOptions);
+    if (verifyCached(cacheEntry)) {
+      logger_default.info(`Equipped cached ${cacheKey}`);
+      return true;
+    }
+    logger_default.warning("Maximize cache application failed, maximizing...");
+  }
+  var result = (0, import_kolmafia6.maximize)(objective, false);
+  saveCached(cacheKey, fullOptions);
+  return result;
+}
 
 // src/data.ts
 var ELEMENTS = [
@@ -2499,15 +3222,15 @@ var WORDS = {
 };
 
 // src/GrimArgs.ts
-var import_kolmafia5 = require("kolmafia");
-function _toConsumableArray3(r) {
-  var a = _iterableToArray3(r);
-  return a === r ? _arrayLikeToArray5(r) : a || _unsupportedIterableToArray5(r) || _nonIterableSpread3();
+var import_kolmafia7 = require("kolmafia");
+function _toConsumableArray5(r) {
+  var a = _iterableToArray5(r);
+  return a === r ? _arrayLikeToArray6(r) : a || _unsupportedIterableToArray6(r) || _nonIterableSpread5();
 }
-function _nonIterableSpread3() {
+function _nonIterableSpread5() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray3(r) {
+function _iterableToArray5(r) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
   if (null != e) {
@@ -2515,10 +3238,10 @@ function _iterableToArray3(r) {
     return o;
   }
 }
-function _createForOfIteratorHelper4(r, t) {
+function _createForOfIteratorHelper5(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray5(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray6(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -2549,19 +3272,19 @@ function _createForOfIteratorHelper4(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray5(r, a) {
+function _unsupportedIterableToArray6(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray5(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray6(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray5(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray6(r, a) : void 0;
   }
 }
-function _arrayLikeToArray5(r, a) {
+function _arrayLikeToArray6(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function ownKeys2(e, r) {
+function ownKeys3(e, r) {
   var t = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
@@ -2571,56 +3294,56 @@ function ownKeys2(e, r) {
   }
   return t;
 }
-function _objectSpread2(e) {
+function _objectSpread3(e) {
   for (var r = 1; r < arguments.length; r++) {
     var t = null != arguments[r] ? arguments[r] : {};
-    r % 2 ? ownKeys2(Object(t), true).forEach(function(r2) {
-      _defineProperty3(e, r2, t[r2]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys2(Object(t)).forEach(function(r2) {
+    r % 2 ? ownKeys3(Object(t), true).forEach(function(r2) {
+      _defineProperty5(e, r2, t[r2]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys3(Object(t)).forEach(function(r2) {
       Object.defineProperty(e, r2, Object.getOwnPropertyDescriptor(t, r2));
     });
   }
   return e;
 }
-function _defineProperty3(e, r, t) {
-  return (r = _toPropertyKey3(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+function _defineProperty5(e, r, t) {
+  return (r = _toPropertyKey5(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
-function _classCallCheck3(a, o) {
+function _classCallCheck5(a, o) {
   if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties3(e, r) {
+function _defineProperties5(e, r) {
   for (var t = 0; t < r.length; t++) {
     var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey3(o.key), o);
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey5(o.key), o);
   }
 }
-function _createClass3(e, r, t) {
-  return r && _defineProperties3(e.prototype, r), t && _defineProperties3(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+function _createClass5(e, r, t) {
+  return r && _defineProperties5(e.prototype, r), t && _defineProperties5(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
 }
-function _toPropertyKey3(t) {
-  var i = _toPrimitive3(t, "string");
+function _toPropertyKey5(t) {
+  var i = _toPrimitive5(t, "string");
   return "symbol" == typeof i ? i : i + "";
 }
-function _toPrimitive3(t, e) {
+function _toPrimitive5(t, e) {
   if ("object" != typeof t && "function" != typeof t || !t) return t;
-  for (var i, o, r = _toPrimitive3.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  for (var i, o, r = _toPrimitive5.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
   throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 var Args = /* @__PURE__ */ (function() {
   function Args2() {
-    _classCallCheck3(this, Args2);
+    _classCallCheck5(this, Args2);
   }
-  return _createClass3(Args2, null, [{
+  return _createClass5(Args2, null, [{
     key: "custom",
     value: function custom(spec, parser, valueHelpName) {
       var _spec$options, _spec$options2;
       var raw_options = (_spec$options = spec.options) === null || _spec$options === void 0 ? void 0 : _spec$options.map((option) => option[0]);
       if ("default" in spec && raw_options) {
         if (!raw_options.includes(spec.default)) {
-          (0, import_kolmafia5.abort)(`Invalid default value ${spec.default}`);
+          (0, import_kolmafia7.abort)(`Invalid default value ${spec.default}`);
         }
       }
-      return _objectSpread2(_objectSpread2(
+      return _objectSpread3(_objectSpread3(
         {},
         spec
       ), {}, {
@@ -2660,21 +3383,21 @@ var Args = /* @__PURE__ */ (function() {
     key: "arrayFromArg",
     value: function arrayFromArg(spec, argFromSpec) {
       var _spec$options3, _spec$options4;
-      var spec_without_default = _objectSpread2({}, spec);
+      var spec_without_default = _objectSpread3({}, spec);
       if ("default" in spec_without_default) {
         delete spec_without_default["default"];
       }
       var arg = argFromSpec.call(this, spec_without_default);
       var raw_options = (_spec$options3 = spec.options) === null || _spec$options3 === void 0 ? void 0 : _spec$options3.map((option) => option[0]);
       if ("default" in spec && raw_options) {
-        var _iterator = _createForOfIteratorHelper4(
+        var _iterator = _createForOfIteratorHelper5(
           spec.default
         ), _step;
         try {
           for (_iterator.s(); !(_step = _iterator.n()).done; ) {
             var default_entry = _step.value;
             if (!raw_options.includes(default_entry)) {
-              (0, import_kolmafia5.abort)(`Invalid default value ${spec.default}`);
+              (0, import_kolmafia7.abort)(`Invalid default value ${spec.default}`);
             }
           }
         } catch (err) {
@@ -2702,7 +3425,7 @@ var Args = /* @__PURE__ */ (function() {
         }
         return result;
       };
-      return _objectSpread2(_objectSpread2(
+      return _objectSpread3(_objectSpread3(
         {},
         spec
       ), {}, {
@@ -2837,16 +3560,16 @@ var Args = /* @__PURE__ */ (function() {
     value: function create(scriptName, scriptHelp, args2, options) {
       _traverse(args2, (keySpec, key) => {
         if (key === "help" || keySpec.key === "help") {
-          (0, import_kolmafia5.abort)(`help is a reserved argument name`);
+          (0, import_kolmafia7.abort)(`help is a reserved argument name`);
         }
       });
-      var argsWithHelp = _objectSpread2(_objectSpread2(
+      var argsWithHelp = _objectSpread3(_objectSpread3(
         {},
         args2
       ), {}, {
         help: this.flag({ help: "Show this message and exit.", setting: "" })
       });
-      var res = _objectSpread2(_objectSpread2(
+      var res = _objectSpread3(_objectSpread3(
         {},
         _loadDefaultValues(argsWithHelp)
       ), {}, {
@@ -2861,14 +3584,14 @@ var Args = /* @__PURE__ */ (function() {
         metadata.traverse((keySpec, key) => {
           keys.push(keySpec.key ?? key);
         });
-        var _iterator2 = _createForOfIteratorHelper4(
+        var _iterator2 = _createForOfIteratorHelper5(
           options.positionalArgs
         ), _step2;
         try {
           for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
             var arg = _step2.value;
             if (!keys.includes(arg)) {
-              (0, import_kolmafia5.abort)(`Unknown key for positional arg: ${arg}`);
+              (0, import_kolmafia7.abort)(`Unknown key for positional arg: ${arg}`);
             }
           }
         } catch (err) {
@@ -2895,8 +3618,8 @@ var Args = /* @__PURE__ */ (function() {
       var aliased = /* @__PURE__ */ new Map();
       metadata.traverse((keySpec, key) => {
         var name = keySpec.key ?? key;
-        var namesToMap = [name].concat(_toConsumableArray3(keySpec.aliases ?? []));
-        var _iterator3 = _createForOfIteratorHelper4(
+        var namesToMap = [name].concat(_toConsumableArray5(keySpec.aliases ?? []));
+        var _iterator3 = _createForOfIteratorHelper5(
           namesToMap
         ), _step3;
         try {
@@ -2905,7 +3628,7 @@ var Args = /* @__PURE__ */ (function() {
             var n = _step3.value;
             var lower = (_metadata$options = metadata.options) !== null && _metadata$options !== void 0 && _metadata$options.caseSensitive ? n : n.toLowerCase();
             if (flags.has(lower) || keys.has(lower)) {
-              (0, import_kolmafia5.abort)(
+              (0, import_kolmafia7.abort)(
                 `Duplicate arg key '${n}' ${n !== name ? `(alias for '${name}') ` : ""}is ${aliased.has(lower) ? `already aliased to '${aliased.get(lower)}'` : "not allowed"}`
               );
             }
@@ -2930,7 +3653,7 @@ var Args = /* @__PURE__ */ (function() {
           if (setting === "") {
             return void 0;
           }
-          var value_str = (0, import_kolmafia5.getProperty)(setting);
+          var value_str = (0, import_kolmafia7.getProperty)(setting);
           if (value_str === "") {
             return void 0;
           }
@@ -2983,9 +3706,9 @@ var Args = /* @__PURE__ */ (function() {
      */
   }, { key: "showHelp", value: function showHelp(args2, maxOptionsToDisplay) {
     var metadata = Args2.getMetadata(args2);
-    (0, import_kolmafia5.printHtml)(`${metadata.scriptHelp}`);
-    (0, import_kolmafia5.printHtml)("");
-    (0, import_kolmafia5.printHtml)(`<b>${metadata.options.defaultGroupName ?? "Options"}:</b>`);
+    (0, import_kolmafia7.printHtml)(`${metadata.scriptHelp}`);
+    (0, import_kolmafia7.printHtml)("");
+    (0, import_kolmafia7.printHtml)(`<b>${metadata.options.defaultGroupName ?? "Options"}:</b>`);
     metadata.traverse(
       (arg, key) => {
         if (arg.hidden) {
@@ -3001,34 +3724,34 @@ var Args = /* @__PURE__ */ (function() {
       }
     );
   } }, { key: "showGroupHelp", value: function showGroupHelp(metadata, group, key) {
-    (0, import_kolmafia5.printHtml)("");
-    (0, import_kolmafia5.printHtml)(`<b>${group.name}:</b>`);
+    (0, import_kolmafia7.printHtml)("");
+    (0, import_kolmafia7.printHtml)(`<b>${group.name}:</b>`);
   } }, {
     key: "showArgHelp",
     value: function showArgHelp(metadata, arg, key, maxOptionsToDisplay) {
-      var nameText = `<font color='${(0, import_kolmafia5.isDarkMode)() ? "yellow" : "blue"}'>${arg.key ?? key}</font>`;
+      var nameText = `<font color='${(0, import_kolmafia7.isDarkMode)() ? "yellow" : "blue"}'>${arg.key ?? key}</font>`;
       var valueText = arg.valueHelpName === "FLAG" ? "" : `<font color='purple'>${arg.valueHelpName}</font>`;
       var helpText = arg.help ?? "";
       var defaultText = "default" in arg ? `<font color='#888888'>[default: ${arg.default}]</font>` : "";
       var settingText = arg.setting === "" ? "" : `<font color='#888888'>[setting: ${arg.setting ?? `${metadata.scriptName}_${arg.key ?? key}`}]</font>`;
       var aliasesText = arg.aliases && arg.aliases.length > 0 ? `<font color='#888888'>[aliases: ${arg.aliases.join(", ")}]</font>` : "";
-      (0, import_kolmafia5.printHtml)(
+      (0, import_kolmafia7.printHtml)(
         `&nbsp;&nbsp;${[nameText, valueText, "-", helpText, defaultText, settingText, aliasesText].filter(Boolean).join(" ")}`
       );
       var valueOptions = arg.options ?? [];
       if (valueOptions.length < (maxOptionsToDisplay ?? Number.MAX_VALUE)) {
-        var _iterator4 = _createForOfIteratorHelper4(
+        var _iterator4 = _createForOfIteratorHelper5(
           valueOptions
         ), _step4;
         try {
           for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
             var option = _step4.value;
             if (option.length === 1 || option[1] === void 0) {
-              (0, import_kolmafia5.printHtml)(
+              (0, import_kolmafia7.printHtml)(
                 `&nbsp;&nbsp;&nbsp;&nbsp;<font color='blue'>${nameText}</font> ${option[0]}`
               );
             } else {
-              (0, import_kolmafia5.printHtml)(
+              (0, import_kolmafia7.printHtml)(
                 `&nbsp;&nbsp;&nbsp;&nbsp;<font color='blue'>${nameText}</font> ${option[0]} - ${option[1]}`
               );
             }
@@ -3052,9 +3775,9 @@ var Args = /* @__PURE__ */ (function() {
     return new WrappedArgMetadata(args2);
   } }]);
 })();
-var ParseError = /* @__PURE__ */ _createClass3(
+var ParseError = /* @__PURE__ */ _createClass5(
   function ParseError2(message) {
-    _classCallCheck3(this, ParseError2);
+    _classCallCheck5(this, ParseError2);
     this.message = message;
   }
 );
@@ -3070,24 +3793,24 @@ function parseAndValidate(arg, source, value) {
     parsed_value = void 0;
   }
   if (parsed_value === void 0) {
-    (0, import_kolmafia5.abort)(
+    (0, import_kolmafia7.abort)(
       `${source} expected ${arg.valueHelpName} but could not parse ${value}`
     );
   }
   if (parsed_value instanceof ParseError) {
-    (0, import_kolmafia5.abort)(`${source} ${parsed_value.message}`);
+    (0, import_kolmafia7.abort)(`${source} ${parsed_value.message}`);
   }
   return parsed_value;
 }
 var WrappedArgMetadata = /* @__PURE__ */ (function() {
   function WrappedArgMetadata2(args2) {
-    _classCallCheck3(this, WrappedArgMetadata2);
+    _classCallCheck5(this, WrappedArgMetadata2);
     this.spec = args2[specSymbol];
     this.scriptName = args2[scriptSymbol];
     this.scriptHelp = args2[scriptHelpSymbol];
     this.options = args2[optionsSymbol];
   }
-  return _createClass3(WrappedArgMetadata2, [{
+  return _createClass5(WrappedArgMetadata2, [{
     key: "loadDefaultValues",
     value: function loadDefaultValues() {
       return _loadDefaultValues(this.spec);
@@ -3171,7 +3894,7 @@ function _traverse(spec, process, onGroup) {
 }
 var CommandParser = /* @__PURE__ */ (function() {
   function CommandParser2(command, keys, flags, positionalArgs, caseSensitive) {
-    _classCallCheck3(this, CommandParser2);
+    _classCallCheck5(this, CommandParser2);
     this.command = command;
     this.index = 0;
     this.keys = keys;
@@ -3180,7 +3903,7 @@ var CommandParser = /* @__PURE__ */ (function() {
     this.positionalArgsParsed = 0;
     this.caseSensitive = caseSensitive;
   }
-  return _createClass3(CommandParser2, [{
+  return _createClass5(CommandParser2, [{
     key: "parse",
     value: function parse() {
       this.index = 0;
@@ -3198,7 +3921,7 @@ var CommandParser = /* @__PURE__ */ (function() {
         var lowerKey = this.caseSensitive ? _key : _key.toLowerCase();
         var resolvedKey = this.flags.get(lowerKey) ?? this.keys.get(lowerKey) ?? lowerKey;
         if (result.has(resolvedKey)) {
-          (0, import_kolmafia5.abort)(
+          (0, import_kolmafia7.abort)(
             `Duplicate key ${_key} (first set to ${result.get(resolvedKey) ?? ""})`
           );
         }
@@ -3254,7 +3977,7 @@ var CommandParser = /* @__PURE__ */ (function() {
             this.consume([" "]);
           }
           if (result.has(positionalKey)) {
-            (0, import_kolmafia5.abort)(
+            (0, import_kolmafia7.abort)(
               `Cannot assign ${_value4} to ${positionalKey} (positionally) since ${positionalKey} was already set to ${result.get(positionalKey) ?? ""}`
             );
           }
@@ -3264,11 +3987,11 @@ var CommandParser = /* @__PURE__ */ (function() {
           );
         } else {
           if (this.prevUnquotedKey && this.peek() !== "=") {
-            (0, import_kolmafia5.abort)(
+            (0, import_kolmafia7.abort)(
               `Unknown argument: ${_key} (if this should have been parsed as part of ${this.prevUnquotedKey}, you should surround the entire value in quotes)`
             );
           } else {
-            (0, import_kolmafia5.abort)(`Unknown argument: ${_key}`);
+            (0, import_kolmafia7.abort)(`Unknown argument: ${_key}`);
           }
         }
       }
@@ -3317,7 +4040,7 @@ var CommandParser = /* @__PURE__ */ (function() {
     key: "consume",
     value: function consume(allowed) {
       if (this.finished()) {
-        (0, import_kolmafia5.abort)(`Expected ${allowed}`);
+        (0, import_kolmafia7.abort)(`Expected ${allowed}`);
       }
       if (allowed.includes(this.peek() ?? "")) {
         this.index += 1;
@@ -3333,7 +4056,7 @@ var CommandParser = /* @__PURE__ */ (function() {
     key: "findNext",
     value: function findNext(searchValue) {
       var result = this.command.length;
-      var _iterator5 = _createForOfIteratorHelper4(
+      var _iterator5 = _createForOfIteratorHelper5(
         searchValue
       ), _step5;
       try {
@@ -3412,18 +4135,18 @@ var CommandParser = /* @__PURE__ */ (function() {
       out += ch;
       this.index++;
     }
-    (0, import_kolmafia5.abort)(`No closing ${quote} found for ${quote}${out}`);
+    (0, import_kolmafia7.abort)(`No closing ${quote} found for ${quote}${out}`);
   } }]);
 })();
 
 // src/index.ts
-function _slicedToArray3(r, e) {
-  return _iterableToArrayLimit3(r, e) || _unsupportedIterableToArray6(r, e) || _nonIterableRest3();
+function _slicedToArray4(r, e) {
+  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray7(r, e) || _nonIterableRest4();
 }
-function _nonIterableRest3() {
+function _nonIterableRest4() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArrayLimit3(r, l) {
+function _iterableToArrayLimit4(r, l) {
   var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
   if (null != t) {
@@ -3445,14 +4168,14 @@ function _iterableToArrayLimit3(r, l) {
     return o;
   }
 }
-function _toConsumableArray4(r) {
-  var a = _iterableToArray4(r);
-  return a === r ? _arrayLikeToArray6(r) : a || _unsupportedIterableToArray6(r) || _nonIterableSpread4();
+function _toConsumableArray6(r) {
+  var a = _iterableToArray6(r);
+  return a === r ? _arrayLikeToArray7(r) : a || _unsupportedIterableToArray7(r) || _nonIterableSpread6();
 }
-function _nonIterableSpread4() {
+function _nonIterableSpread6() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray4(r) {
+function _iterableToArray6(r) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
   if (null != e) {
@@ -3460,10 +4183,10 @@ function _iterableToArray4(r) {
     return o;
   }
 }
-function _createForOfIteratorHelper5(r, t) {
+function _createForOfIteratorHelper6(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray6(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray7(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -3494,57 +4217,68 @@ function _createForOfIteratorHelper5(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray6(r, a) {
+function _unsupportedIterableToArray7(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray6(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray7(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray6(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
   }
 }
-function _arrayLikeToArray6(r, a) {
+function _arrayLikeToArray7(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _classCallCheck4(a, o) {
+function _classCallCheck6(a, o) {
   if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function");
 }
-function _defineProperties4(e, r) {
+function _defineProperties6(e, r) {
   for (var t = 0; t < r.length; t++) {
     var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey4(o.key), o);
+    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey6(o.key), o);
   }
 }
-function _createClass4(e, r, t) {
-  return r && _defineProperties4(e.prototype, r), t && _defineProperties4(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
+function _createClass6(e, r, t) {
+  return r && _defineProperties6(e.prototype, r), t && _defineProperties6(e, t), Object.defineProperty(e, "prototype", { writable: false }), e;
 }
-function _defineProperty4(e, r, t) {
-  return (r = _toPropertyKey4(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+function _defineProperty6(e, r, t) {
+  return (r = _toPropertyKey6(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
-function _toPropertyKey4(t) {
-  var i = _toPrimitive4(t, "string");
+function _toPropertyKey6(t) {
+  var i = _toPrimitive6(t, "string");
   return "symbol" == typeof i ? i : i + "";
 }
-function _toPrimitive4(t, e) {
+function _toPrimitive6(t, e) {
   if ("object" != typeof t && "function" != typeof t || !t) return t;
-  for (var i, o, r = _toPrimitive4.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  for (var i, o, r = _toPrimitive6.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
   throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 var args = Args.create(
   "crimbo_26",
   `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options`,
   {
-    zone: Args.string({
-      help: "Initials of a room to find, eg 'pdl' for 'The Polar Dry-Ice Library'. Letters can be in any order, use * or leave one out for any letter. Or the full zone name"
-    }),
     targetpoi: Args.strings({
-      help: `Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi="sober demon, meat mound"'`,
+      help: `Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi="sober demon, meat mound"', you can change this to a lot of POI names, do 'targetpoi="abc"' if you want to see possibilities. You can do partials 'targetpoi="stench gems"' instead of typing it all out.`,
       default: [
         "Pile of Spooky Gems",
         "Pile of Sleaze Gems",
         "Pile of Cold Gems",
         "Pile of Hot Gems",
         "Pile of Stench Gems"
+      ]
+    }),
+    zone: Args.string({
+      help: "Initials of a room to find, eg 'pdl' for 'The Polar Dry-Ice Library'. Letters can be in any order, use * or leave one out for any letter. Or the full zone name"
+    }),
+    element: Args.string({
+      help: "Only visit the POI in this element, use 'none' to avoid elemental zones (eg, for diamonds)",
+      options: [
+        ["hot"],
+        ["cold"],
+        ["stench"],
+        ["spooky"],
+        ["sleaze"],
+        ["none"]
       ]
     }),
     demonprice: Args.number({
@@ -3590,44 +4324,44 @@ var POI_TYPES = [
 var PILE_RESIST_PREF = "crimbo26PileResist";
 var HellLabyrinth = /* @__PURE__ */ (function() {
   function HellLabyrinth2() {
-    _classCallCheck4(this, HellLabyrinth2);
-    _defineProperty4(
+    _classCallCheck6(this, HellLabyrinth2);
+    _defineProperty6(
       this,
       "roomsFile",
       "crimbo26_rooms.txt"
     );
-    _defineProperty4(
+    _defineProperty6(
       this,
       "stateFile",
       "crimbo26_state.json"
     );
-    _defineProperty4(
+    _defineProperty6(
       this,
       "rooms",
       /* @__PURE__ */ new Map()
     );
-    _defineProperty4(this, "protos", {});
-    _defineProperty4(
+    _defineProperty6(this, "protos", {});
+    _defineProperty6(
       this,
       "towers",
       {}
     );
-    _defineProperty4(
+    _defineProperty6(
       this,
       "used",
       []
     );
-    _defineProperty4(this, "pileResist", /* @__PURE__ */ new Map());
-    _defineProperty4(
+    _defineProperty6(this, "pileResist", /* @__PURE__ */ new Map());
+    _defineProperty6(
       this,
       "stopAtTurn",
       Infinity
     );
-    _defineProperty4(this, "keepAdvs", 0);
-    _defineProperty4(this, "seq", 0);
+    _defineProperty6(this, "keepAdvs", 0);
+    _defineProperty6(this, "seq", 0);
   }
-  return _createClass4(HellLabyrinth2, [{ key: "loadRooms", value: function loadRooms() {
-    var _iterator = _createForOfIteratorHelper5((0, import_kolmafia6.fileToBuffer)(this.roomsFile).split("\n")), _step;
+  return _createClass6(HellLabyrinth2, [{ key: "loadRooms", value: function loadRooms() {
+    var _iterator = _createForOfIteratorHelper6((0, import_kolmafia8.fileToBuffer)(this.roomsFile).split("\n")), _step;
     try {
       for (_iterator.s(); !(_step = _iterator.n()).done; ) {
         var line = _step.value;
@@ -3642,7 +4376,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     } finally {
       _iterator.f();
     }
-    var state = (0, import_kolmafia6.fileToBuffer)(this.stateFile);
+    var state = (0, import_kolmafia8.fileToBuffer)(this.stateFile);
     if (state !== "") {
       var json = JSON.parse(state);
       this.seq = json.seq;
@@ -3652,10 +4386,10 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     var more = true;
     while (more) {
       var json = JSON.parse(
-        (0, import_kolmafia6.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}`, false)
+        (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}`, false)
       );
       var newLines = "";
-      var _iterator2 = _createForOfIteratorHelper5(
+      var _iterator2 = _createForOfIteratorHelper6(
         json.rooms
       ), _step2;
       try {
@@ -3670,21 +4404,21 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       } finally {
         _iterator2.f();
       }
-      (0, import_kolmafia6.appendBufferToFile)(newLines, this.roomsFile);
+      (0, import_kolmafia8.appendBufferToFile)(newLines, this.roomsFile);
       Object.assign(this.protos, json.protos);
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
       if (json.spent || json.towersused) {
-        this.used = [].concat(_toConsumableArray4(json.spent ?? []), _toConsumableArray4(json.towersused ?? []));
+        this.used = [].concat(_toConsumableArray6(json.spent ?? []), _toConsumableArray6(json.towersused ?? []));
       }
       more = json.more;
-      (0, import_kolmafia6.bufferToFile)(
+      (0, import_kolmafia8.bufferToFile)(
         JSON.stringify({ seq: this.seq, protos: this.protos }),
         this.stateFile
       );
     }
   } }, { key: "getRooms", value: function getRooms() {
-    var rooms = _toConsumableArray4(this.rooms.values());
+    var rooms = _toConsumableArray6(this.rooms.values());
     rooms.sort((a, b) => this.getMinResist(b) - this.getMinResist(a));
     return rooms;
   } }, { key: "getMinResist", value: function getMinResist(room) {
@@ -3773,7 +4507,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
     return this.getRooms().filter((room) => {
       var letters = this.getCode(room).split("");
-      var _iterator3 = _createForOfIteratorHelper5(
+      var _iterator3 = _createForOfIteratorHelper6(
         search.split("")
       ), _step3;
       try {
@@ -3798,12 +4532,12 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
   } }, { key: "printZones", value: function printZones(search) {
     var rooms = this.findZones(search);
     if (rooms.length === 0) {
-      (0, import_kolmafia6.printHtml)(
+      (0, import_kolmafia8.printHtml)(
         `<font color="red">Couldn't find any zones for ${search}</font>`
       );
       return;
     }
-    var _iterator4 = _createForOfIteratorHelper5(rooms), _step4;
+    var _iterator4 = _createForOfIteratorHelper6(rooms), _step4;
     try {
       for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
         var room = _step4.value;
@@ -3811,7 +4545,7 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         if (this.isLocked(room)) {
           line += ` <font color="red">(locked)</font>`;
         }
-        (0, import_kolmafia6.printHtml)(line);
+        (0, import_kolmafia8.printHtml)(line);
       }
     } catch (err) {
       _iterator4.e(err);
@@ -3827,134 +4561,177 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     );
     var rooms = tower ? [tower] : this.findZones(search).filter((room2) => !this.isLocked(room2));
     if (rooms.length !== 1) {
-      (0, import_kolmafia6.printHtml)(
+      (0, import_kolmafia8.printHtml)(
         `<font color="red">Found ${rooms.length} unlocked zones for ${search}, need exactly one to farm</font>`
       );
       this.printZones(search);
       return;
     }
     var room = rooms[0];
-    (0, import_kolmafia6.printHtml)(
+    (0, import_kolmafia8.printHtml)(
       `Farming <font color="blue">${tower ? this.getPoiName(room) : this.getZoneName(room)}</font> at <font color="green">${this.getPos(room)}</font>`
     );
-    (0, import_kolmafia6.setProperty)("_lastCombatLost", "false");
+    (0, import_kolmafia8.setProperty)("_lastCombatLost", "false");
     while (true) {
-      if ((0, import_kolmafia6.getProperty)("_lastCombatLost") === "true") {
-        (0, import_kolmafia6.print)("Lost last combat", "red");
+      if ((0, import_kolmafia8.getProperty)("_lastCombatLost") === "true") {
+        (0, import_kolmafia8.print)("Lost last combat", "red");
         return;
-      } else if ((0, import_kolmafia6.myAdventures)() === 0) {
-        (0, import_kolmafia6.print)("Out of advs", "red");
+      } else if ((0, import_kolmafia8.myAdventures)() === 0) {
+        (0, import_kolmafia8.print)("Out of advs", "red");
         return;
       } else if (this.reachedTurnLimit()) {
-        (0, import_kolmafia6.print)(`Reached turn limit of ${args.turns}`, "red");
+        (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "red");
         return;
-      } else if ((0, import_kolmafia6.myMp)() <= 100) {
-        (0, import_kolmafia6.print)("Out of MP", "red");
+      } else if ((0, import_kolmafia8.myMp)() <= 100) {
+        (0, import_kolmafia8.print)("Out of MP", "red");
         return;
       }
-      if ((0, import_kolmafia6.myHp)() < (0, import_kolmafia6.myMaxhp)()) {
-        (0, import_kolmafia6.useSkill)(
+      if ((0, import_kolmafia8.myHp)() < (0, import_kolmafia8.myMaxhp)()) {
+        (0, import_kolmafia8.useSkill)(
           $skill`Cannelloni Cocoon`,
-          Math.ceil(((0, import_kolmafia6.myMaxhp)() - (0, import_kolmafia6.myHp)()) / 1e3)
+          Math.ceil(((0, import_kolmafia8.myMaxhp)() - (0, import_kolmafia8.myHp)()) / 1e3)
         );
       }
       if (tower) {
-        (0, import_kolmafia6.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
-        if (!(0, import_kolmafia6.handlingChoice)()) {
-          (0, import_kolmafia6.print)(
+        (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
+        if (!(0, import_kolmafia8.handlingChoice)()) {
+          (0, import_kolmafia8.print)(
             `The tower has stopped giving a choice, seems like you're done here.`,
             "red"
           );
           return;
         }
-        (0, import_kolmafia6.runChoice)(1);
-        (0, import_kolmafia6.visitUrl)("main.php");
+        (0, import_kolmafia8.runChoice)(1);
+        (0, import_kolmafia8.visitUrl)("main.php");
       } else {
-        (0, import_kolmafia6.visitUrl)(
+        (0, import_kolmafia8.visitUrl)(
           `crimbo26.php?action=adventure&pos=${this.getPos(room)}`,
           false
         );
       }
-      if ((0, import_kolmafia6.currentRound)() === 0) {
-        (0, import_kolmafia6.abort)("Adventured but didn't get a fight!");
+      if ((0, import_kolmafia8.currentRound)() === 0) {
+        (0, import_kolmafia8.abort)("Adventured but didn't get a fight!");
       }
       Macro.skill($skill`Saucegeyser`).repeat().submit();
     }
   } }, { key: "reachedTurnLimit", value: function reachedTurnLimit() {
-    return (0, import_kolmafia6.myTurncount)() >= this.stopAtTurn || (0, import_kolmafia6.myAdventures)() <= this.keepAdvs;
+    return (0, import_kolmafia8.myTurncount)() >= this.stopAtTurn || (0, import_kolmafia8.myAdventures)() <= this.keepAdvs;
   } }, { key: "shouldFeedDemon", value: function shouldFeedDemon(page, room) {
     var match = page.match(/descitem\((\d+)\)/);
-    if (import_kolmafia6.sessionStorage.getItem("checkedMall") !== "true") {
-      import_kolmafia6.sessionStorage.setItem("checkedmall", "true");
-      (0, import_kolmafia6.cliExecute)("mallcheck");
+    if (import_kolmafia8.sessionStorage.getItem("checkedMall") !== "true") {
+      import_kolmafia8.sessionStorage.setItem("checkedmall", "true");
+      (0, import_kolmafia8.cliExecute)("mallcheck");
     }
     if (!match) {
-      (0, import_kolmafia6.print)(
+      (0, import_kolmafia8.print)(
         `Couldn't figure out what the demon at ${this.getPos(room)} wants`,
         "red"
       );
       return false;
     }
-    var item = (0, import_kolmafia6.descToItem)(match[1]);
-    if ((0, import_kolmafia6.historicalPrice)(item) > args.demonprice) {
-      (0, import_kolmafia6.print)(
-        `Demon wants ${item} but that's ${(0, import_kolmafia6.historicalPrice)(item)} meat, skipping`,
+    var item = (0, import_kolmafia8.descToItem)(match[1]);
+    if ((0, import_kolmafia8.historicalPrice)(item) > args.demonprice) {
+      (0, import_kolmafia8.print)(
+        `Demon wants ${item} but that's ${(0, import_kolmafia8.historicalPrice)(item)} meat, skipping`,
         "gray"
       );
       return false;
     }
-    if ((0, import_kolmafia6.itemAmount)(item) === 0) {
+    if ((0, import_kolmafia8.itemAmount)(item) === 0) {
       if (args.demonbuy) {
-        var result = (0, import_kolmafia6.buy)(item, 1);
+        var result = (0, import_kolmafia8.buy)(item, 1);
         if (result) {
-          (0, import_kolmafia6.print)(`Demon wanted ${item} which you now have...`, "gray");
+          (0, import_kolmafia8.print)(`Demon wanted ${item} which you now have...`, "gray");
           return true;
         }
       }
-      (0, import_kolmafia6.print)(`Demon wants ${item} but you don't have any, skipping`, "gray");
+      (0, import_kolmafia8.print)(`Demon wants ${item} but you don't have any, skipping`, "gray");
       return false;
     }
     return true;
-  } }, { key: "visitPoi", value: function visitPoi(room) {
-    var page = (0, import_kolmafia6.visitUrl)(
-      `crimbo26.php?action=poi&pos=${this.getPos(room)}`,
-      false
-    );
-    if (!(0, import_kolmafia6.handlingChoice)()) {
-      var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
-      var name = this.getPoiName(room).replace(/^(A|An|The) /, "");
-      var reason = `No choice at ${this.getPos(room)}? You likely failed a ${ELEMENTS[room[1] & 7]} resistance test.`;
-      if (requires) {
-        this.pileResist.set(this.getPos(room), parseInt(requires[2]));
-        reason = `The <font color="${ELEMENT_COLORS[ELEMENTS[room[1] & 7]]}">${name}</font> at ${this.getPos(room)} ${requires[1]}`;
-      } else if ((0, import_kolmafia6.myAdventures)() <= 0) {
-        reason = `${name} has no choice at ${this.getPos(room)}, <font color="red">NOTE: You're out of adventures.</font>`;
+  } }, {
+    key: "visitPoi",
+    value: function visitPoi(room) {
+      var page = (0, import_kolmafia8.visitUrl)(
+        `crimbo26.php?action=poi&pos=${this.getPos(room)}`,
+        false
+      );
+      if (!(0, import_kolmafia8.handlingChoice)()) {
+        var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
+        var name = this.getPoiName(room).replace(/^(A|An|The) /, "");
+        var reason = `No choice at ${this.getPos(room)}? You likely failed a ${ELEMENTS[room[1] & 7]} resistance test.`;
+        if (requires) {
+          this.pileResist.set(this.getPos(room), parseInt(requires[2]));
+          reason = `The <font color="${ELEMENT_COLORS[ELEMENTS[room[1] & 7]]}">${name}</font> at ${this.getPos(room)} ${requires[1]}`;
+        } else if ((0, import_kolmafia8.myAdventures)() <= 0) {
+          reason = `${name} has no choice at ${this.getPos(room)}, <font color="red">NOTE: You're out of adventures.</font>`;
+        }
+        var _loop = function _loop2() {
+          var _Object$entries$_i = _slicedToArray4(_Object$entries[_i2], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
+          var modifier = `${element.charAt(0).toUpperCase()}${element.slice(1)} Resistance`;
+          reason = reason.replace(
+            new RegExp(`(\\d+ )?${element} resistance`, "g"),
+            (text) => `<font color="${color}">${text}</font> (You have ${(0, import_kolmafia8.numericModifier)(modifier)})`
+          );
+        };
+        for (var _i2 = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i2 < _Object$entries.length; _i2++) {
+          _loop();
+        }
+        (0, import_kolmafia8.printHtml)(reason);
+      } else if (this.getPoiName(room) !== "A Sober Demon" || this.shouldFeedDemon(page, room)) {
+        if (!(0, import_kolmafia8.handlingChoice)()) {
+          (0, import_kolmafia8.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
+        }
+        (0, import_kolmafia8.runChoice)(1);
       }
-      var _loop = function _loop2() {
-        var _Object$entries$_i = _slicedToArray3(_Object$entries[_i2], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
-        var modifier = `${element.charAt(0).toUpperCase()}${element.slice(1)} Resistance`;
-        reason = reason.replace(
-          new RegExp(`(\\d+ )?${element} resistance`, "g"),
-          (text) => `<font color="${color}">${text}</font> (You have ${(0, import_kolmafia6.numericModifier)(modifier)})`
-        );
-      };
-      for (var _i2 = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i2 < _Object$entries.length; _i2++) {
-        _loop();
-      }
-      (0, import_kolmafia6.printHtml)(reason);
-    } else if (this.getPoiName(room) !== "A Sober Demon" || this.shouldFeedDemon(page, room)) {
-      if (!(0, import_kolmafia6.handlingChoice)()) {
-        (0, import_kolmafia6.visitUrl)(`crimbo26.php?action=poi&pos=${this.getPos(room)}`, false);
-      }
-      (0, import_kolmafia6.runChoice)(1);
+      (0, import_kolmafia8.visitUrl)("crimbo26.php?action=leave", false);
     }
-    (0, import_kolmafia6.visitUrl)("crimbo26.php?action=leave", false);
-  } }, { key: "visitPois", value: function visitPois(targets) {
-    var _iterator5 = _createForOfIteratorHelper5((0, import_kolmafia6.getProperty)(PILE_RESIST_PREF).split(",")), _step5;
+    /**
+     * Attempts to conversvatively maximize and buff to cap the res test
+     */
+  }, { key: "prepareResistance", value: function prepareResistance(element, needed) {
+    var resist = () => (0, import_kolmafia8.numericModifier)(`${element} Resistance`);
+    if (resist() < needed) {
+      maximizeCached(
+        [
+          `${element} Resistance, +switch left-hand man, +switch Exotic Parrot, +switch Cooler Yeti, +switch Mu, +switch Gross Prophet, -tie`
+        ]
+      );
+    }
+    var _iterator5 = _createForOfIteratorHelper6($effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`), _step5;
     try {
       for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        var entry = _step5.value;
-        var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray3(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
+        var effect = _step5.value;
+        if (resist() >= needed) {
+          break;
+        }
+        if (have(effect) || !have((0, import_kolmafia8.toSkill)(effect)) || (0, import_kolmafia8.numericModifier)(effect, `${element} Resistance`) <= 0 || (0, import_kolmafia8.mpCost)((0, import_kolmafia8.toSkill)(effect)) >= (0, import_kolmafia8.myMp)()) {
+          continue;
+        }
+        if (effect === $effect`Scariersauce`) {
+          if (!have($item`velour viscometer`)) continue;
+          if ((0, import_kolmafia8.equippedAmount)($item`velour viscometer`) === 0) {
+            var oldEquip = (0, import_kolmafia8.equippedItem)($slot`acc1`);
+            (0, import_kolmafia8.equip)($slot`acc1`, $item`velour viscometer`);
+            (0, import_kolmafia8.useSkill)((0, import_kolmafia8.toSkill)(effect));
+            (0, import_kolmafia8.equip)($slot`acc1`, oldEquip);
+            continue;
+          }
+        }
+        (0, import_kolmafia8.useSkill)((0, import_kolmafia8.toSkill)(effect));
+      }
+    } catch (err) {
+      _iterator5.e(err);
+    } finally {
+      _iterator5.f();
+    }
+    return resist();
+  } }, { key: "visitPois", value: function visitPois(targets) {
+    var _iterator6 = _createForOfIteratorHelper6((0, import_kolmafia8.getProperty)(PILE_RESIST_PREF).split(",")), _step6;
+    try {
+      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
+        var entry = _step6.value;
+        var _entry$split = entry.split(":"), _entry$split2 = _slicedToArray4(_entry$split, 3), x = _entry$split2[0], y = _entry$split2[1], resist = _entry$split2[2];
         var _room = this.rooms.get(
           (parseInt(y) + 666) * 1333 + parseInt(x) + 666
         );
@@ -3963,23 +4740,23 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         }
       }
     } catch (err) {
-      _iterator5.e(err);
+      _iterator6.e(err);
     } finally {
-      _iterator5.f();
+      _iterator6.f();
     }
-    var poiNames = _toConsumableArray4(
+    var poiNames = _toConsumableArray6(
       new Set(
         this.getRooms().filter((room2) => room2[3] !== 10).map((room2) => this.getPoiName(room2))
       )
     ).filter((poi) => poi !== "");
     var wanted = [];
     var failed = false;
-    var _iterator6 = _createForOfIteratorHelper5(
+    var _iterator7 = _createForOfIteratorHelper6(
       targets
-    ), _step6;
+    ), _step7;
     try {
       var _loop2 = function _loop22() {
-        var target = _step6.value;
+        var target = _step7.value;
         var search = ` ${target.toLowerCase().trim()} `;
         var matches = poiNames.filter(
           (poi) => ` ${poi.toLowerCase()} `.includes(search)
@@ -3990,58 +4767,89 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         }
         failed = true;
         if (matches.length === 0) {
-          (0, import_kolmafia6.print)(`Don't know the POI: ${target}`, "red");
+          (0, import_kolmafia8.print)(`Don't know the POI: ${target}`, "red");
         } else {
-          (0, import_kolmafia6.print)(
+          (0, import_kolmafia8.print)(
             `'${target}' matches too many POIs: ${matches.join(", ")}`,
             "red"
           );
         }
       };
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
+      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
         if (_loop2()) continue;
       }
     } catch (err) {
-      _iterator6.e(err);
+      _iterator7.e(err);
     } finally {
-      _iterator6.f();
+      _iterator7.f();
     }
     if (failed) {
-      (0, import_kolmafia6.printHtml)(
+      (0, import_kolmafia8.printHtml)(
         `<font color="purple">Valid POIs are: ${poiNames.sort().map(
           (s, ind) => `<font color="${ind % 2 === 0 ? "darkgreen" : "lightgreen"}">${s}</font>`
         ).join(", ")}</font>`
       );
       return;
     }
+    var rooms = this.getRooms().filter(
+      (room2) => wanted.includes(this.getPoiName(room2)) && !this.isUsed(room2) && !this.isLocked(room2) && (args.element === void 0 || ELEMENTS[room2[1] & 7] === (args.element === "none" ? "" : args.element))
+    );
+    var highest = /* @__PURE__ */ new Map();
+    var _iterator8 = _createForOfIteratorHelper6(
+      rooms
+    ), _step8;
+    try {
+      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
+        var _room2 = _step8.value;
+        if (_room2[3] === 7) {
+          var element = ELEMENTS[_room2[1] & 7];
+          highest.set(
+            element,
+            Math.max(highest.get(element) ?? 0, this.getMinResist(_room2))
+          );
+        }
+      }
+    } catch (err) {
+      _iterator8.e(err);
+    } finally {
+      _iterator8.f();
+    }
+    var reached = /* @__PURE__ */ new Map();
+    var _iterator9 = _createForOfIteratorHelper6(
+      highest
+    ), _step9;
+    try {
+      for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
+        var _step9$value = _slicedToArray4(_step9.value, 2), _element = _step9$value[0], needed = _step9$value[1];
+        reached.set(_element, this.prepareResistance(_element, needed));
+      }
+    } catch (err) {
+      _iterator9.e(err);
+    } finally {
+      _iterator9.f();
+    }
     var toVisit = [];
     var skipped = [];
-    var _iterator7 = _createForOfIteratorHelper5(
-      this.getRooms()
-    ), _step7;
+    var _iterator0 = _createForOfIteratorHelper6(
+      rooms
+    ), _step0;
     try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        var _room2 = _step7.value;
-        if (!wanted.includes(this.getPoiName(_room2))) {
-          continue;
-        }
-        if (this.isUsed(_room2) || this.isLocked(_room2)) {
-          continue;
-        }
-        var element = ELEMENTS[_room2[1] & 7];
-        var _resist = (0, import_kolmafia6.numericModifier)(`${element} Resistance`);
-        if (_room2[3] === 7 && _resist < this.getMinResist(_room2)) {
+      for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
+        var _room3 = _step0.value;
+        var _element2 = ELEMENTS[_room3[1] & 7];
+        var _resist = reached.get(_element2) ?? 0;
+        if (_room3[3] === 7 && _resist < this.getMinResist(_room3)) {
           skipped.push(
-            `<font color="gray">Skipping ${this.getPoiName(_room2)} at ${this.getPos(_room2)}, needs at least <font color="${ELEMENT_COLORS[element]}">${this.getMinResist(_room2)} ${element} resistance</font>, you have ${_resist}</font>`
+            `<font color="gray">Skipping ${this.getPoiName(_room3)} at ${this.getPos(_room3)}, needs at least <font color="${ELEMENT_COLORS[_element2]}">${this.getMinResist(_room3)} ${_element2} resistance</font>, you have ${_resist}</font>`
           );
           continue;
         }
-        toVisit.push(_room2);
+        toVisit.push(_room3);
       }
     } catch (err) {
-      _iterator7.e(err);
+      _iterator0.e(err);
     } finally {
-      _iterator7.f();
+      _iterator0.f();
     }
     if (skipped.length > 10) {
       skipped.splice(
@@ -4052,26 +4860,32 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
     }
     for (var _i3 = 0, _skipped = skipped; _i3 < _skipped.length; _i3++) {
       var line = _skipped[_i3];
-      (0, import_kolmafia6.printHtml)(line);
+      (0, import_kolmafia8.printHtml)(line);
     }
     try {
       for (var _i4 = 0, _toVisit = toVisit; _i4 < _toVisit.length; _i4++) {
         var room = _toVisit[_i4];
-        if ((0, import_kolmafia6.myAdventures)() <= 0) {
-          (0, import_kolmafia6.print)(`Not continuing, you're out of adventures.`, "red");
+        if ((0, import_kolmafia8.myAdventures)() <= 0) {
+          (0, import_kolmafia8.print)(`Not continuing, you're out of adventures.`, "red");
           return;
         }
         if (this.reachedTurnLimit()) {
-          (0, import_kolmafia6.print)(`Reached turn limit of ${args.turns}`, "blue");
+          (0, import_kolmafia8.print)(`Reached turn limit of ${args.turns}`, "blue");
           return;
+        }
+        if (room[3] === 7) {
+          this.prepareResistance(
+            ELEMENTS[room[1] & 7],
+            this.getMinResist(room)
+          );
         }
         this.visitPoi(room);
       }
     } finally {
-      (0, import_kolmafia6.setProperty)(
+      (0, import_kolmafia8.setProperty)(
         PILE_RESIST_PREF,
-        _toConsumableArray4(this.pileResist).map((_ref) => {
-          var _ref2 = _slicedToArray3(_ref, 2), pos = _ref2[0], resist2 = _ref2[1];
+        _toConsumableArray6(this.pileResist).map((_ref) => {
+          var _ref2 = _slicedToArray4(_ref, 2), pos = _ref2[0], resist2 = _ref2[1];
           return `${pos.replace(",", ":")}:${resist2}`;
         }).join(",")
       );
@@ -4083,12 +4897,12 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
       "# used: you already did this POI",
       "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
     ];
-    var _iterator8 = _createForOfIteratorHelper5(
+    var _iterator1 = _createForOfIteratorHelper6(
       this.getRooms()
-    ), _step8;
+    ), _step1;
     try {
-      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-        var room = _step8.value;
+      for (_iterator1.s(); !(_step1 = _iterator1.n()).done; ) {
+        var room = _step1.value;
         var fields = [
           room[0],
           this.getX(room),
@@ -4106,13 +4920,13 @@ var HellLabyrinth = /* @__PURE__ */ (function() {
         lines.push(fields.join("	"));
       }
     } catch (err) {
-      _iterator8.e(err);
+      _iterator1.e(err);
     } finally {
-      _iterator8.f();
+      _iterator1.f();
     }
-    (0, import_kolmafia6.bufferToFile)(`${lines.join("\n")}
+    (0, import_kolmafia8.bufferToFile)(`${lines.join("\n")}
 `, "crimbo26_poi_dump.tsv");
-    (0, import_kolmafia6.print)(`Dumped ${this.rooms.size} rooms to crimbo26_poi_dump.tsv`, "blue");
+    (0, import_kolmafia8.print)(`Dumped ${this.rooms.size} rooms to crimbo26_poi_dump.tsv`, "blue");
   } }]);
 })();
 function main() {
@@ -4128,7 +4942,7 @@ function main() {
   if (args.turns !== void 0 && args.turns < 0) {
     labyrinth.keepAdvs = -args.turns;
   } else if (args.turns !== void 0) {
-    labyrinth.stopAtTurn = (0, import_kolmafia6.myTurncount)() + args.turns;
+    labyrinth.stopAtTurn = (0, import_kolmafia8.myTurncount)() + args.turns;
   }
   if (args.dump) {
     labyrinth.dumpRooms();
