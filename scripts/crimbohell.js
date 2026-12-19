@@ -4754,7 +4754,7 @@ function _arrayLikeToArray9(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-var GEM_PICKS = $items`Dwarvern mattock, Merkin digpick, Dwarvish War Mattock`;
+var GEM_PICKS = $items`7-Foot Dwarven mattock, Merkin digpick, Dwarvish War Mattock`;
 function visitPois(labyrinth, targets) {
   labyrinth.loadPileResist();
   var wanted = resolveTargets(labyrinth, targets);
