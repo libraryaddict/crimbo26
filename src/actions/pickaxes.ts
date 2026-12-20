@@ -28,8 +28,6 @@ import { $effect, $item, $items, $skill, $slot, get, have, sum } from "libram";
 import { args } from "../args";
 
 const PRICE_JUMP = 100_000;
-// Five Finger Discount (5, skill) + pants (5) + coupon (10) + sleaze jelly (10)
-const MAX_DISCOUNT_PERCENT = 30;
 
 const PICKAXE = $item`Crimbonium pickaxe`;
 
@@ -64,42 +62,9 @@ type PlannedPickaxe = {
 };
 
 export function buyPickaxes(amount: number) {
-  const pickaxeMallPrice = mallPrice(PICKAXE);
-  const shop = readShop();
+  const buying = planPickaxes(amount, readShop());
 
-  let planAmount = amount;
-
-  // Find the largest buy that works for us
-  if (!args.force && pickaxeMallPrice > 0) {
-    planAmount = 0;
-
-    while (planAmount < amount) {
-      const fullPrice = shop.currentBasePrice + planAmount * PRICE_JUMP;
-      const bestPrice = (fullPrice * (100 - MAX_DISCOUNT_PERCENT)) / 100;
-
-      if (bestPrice >= pickaxeMallPrice) {
-        break;
-      }
-
-      planAmount++;
-    }
-  }
-
-  const wanted = planPickaxes(planAmount, shop);
-  let buying = wanted;
-
-  // Iterate over the plan until we find something that we're comfortable with.
-  while (
-    !args.force &&
-    pickaxeMallPrice > 0 &&
-    buying.length > 0 &&
-    totalCost(buying[buying.length - 1]) >= pickaxeMallPrice
-  ) {
-    buying = planPickaxes(buying.length - 1, shop);
-  }
-
-  // Print off the plan
-  printPlan(amount, buying, wanted, pickaxeMallPrice);
+  printPlan(buying);
 
   const meatNeeded = sum(buying, meatToSpend);
 
@@ -431,15 +396,9 @@ function getItem(item: Item, source: ItemSource, maxPrice: number) {
   }
 }
 
-function printPlan(
-  amount: number,
-  buying: PlannedPickaxe[],
-  wanted: PlannedPickaxe[],
-  pickaxeMallPrice: number,
-) {
-  for (let i = 0; i < wanted.length; i++) {
-    const isBuying = i < buying.length;
-    const pickaxe = isBuying ? buying[i] : wanted[i];
+function printPlan(buying: PlannedPickaxe[]) {
+  for (let i = 0; i < buying.length; i++) {
+    const pickaxe = buying[i];
     const discounts: string[] = [];
 
     if (pickaxe.fiveFingerDiscount) {
@@ -462,12 +421,8 @@ function printPlan(
       }
     }
 
-    const number = isBuying
-      ? `<b>#${i + 1}</b>`
-      : `<font color="red"><b>#${i + 1}</b></font>`;
-
     printHtml(
-      `${number} <font color="blue">${commas(pickaxe.fullPrice)} &rarr; ${commas(pickaxe.discountedPrice)}</font> ${discounts.join(", ")}`,
+      `<b>#${i + 1}</b> <font color="blue">${commas(pickaxe.fullPrice)} &rarr; ${commas(pickaxe.discountedPrice)}</font> ${discounts.join(", ")}`,
     );
   }
 
@@ -479,12 +434,6 @@ function printPlan(
   printHtml(
     `Buying <b>${buying.length}</b> pickaxes for <font color="blue">${commas(shopMeat)} meat</font> instead of <font color="blue">${commas(fullMeat)} meat</font>. Discounts (including rough organ value) costs <font color="blue">${commas(extraCost)} meat</font>, saving <font color="blue">${commas(saved)} meat</font> overall.`,
   );
-
-  if (buying.length < amount) {
-    printHtml(
-      `The remaining ${amount - buying.length} pickaxes are cheaper in mall at <font color="blue">${commas(pickaxeMallPrice)} meat</font>, buy those instead? Or provide "force"`,
-    );
-  }
 }
 
 function discountText(discount: Discount): string {

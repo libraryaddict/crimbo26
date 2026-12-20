@@ -61,7 +61,7 @@ export const args = Args.create(
       default: true,
     }),
     force: Args.flag({
-      help: "Makes 'pickaxes' ignore any buyer protections, buys from npc even if mall is cheaper, you don't have enough meat (speculation) or when script doesn't get the expected price right",
+      help: "Makes 'pickaxes' ignore any buyer protections, you don't have enough meat (speculation) or when script doesn't get the expected price right",
     }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv",
