@@ -3821,7 +3821,7 @@ var args = Args.create(
       default: true
     }),
     force: Args.flag({
-      help: "Makes 'pickaxes' ignore any buyer protections, buys from npc even if mall is cheaper, you don't have enough meat (speculation) or when script doesn't get the expected price right"
+      help: "Makes 'pickaxes' ignore any buyer protections, you don't have enough meat (speculation) or when script doesn't get the expected price right"
     }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv"
@@ -4510,29 +4510,10 @@ function farmZone(labyrinth, search) {
 // src/actions/pickaxes.ts
 var import_kolmafia11 = require("kolmafia");
 var PRICE_JUMP = 1e5;
-var MAX_DISCOUNT_PERCENT = 30;
 var PICKAXE = $item`Crimbonium pickaxe`;
 function buyPickaxes(amount) {
-  var pickaxeMallPrice = (0, import_kolmafia11.mallPrice)(PICKAXE);
-  var shop = readShop();
-  var planAmount = amount;
-  if (!args.force && pickaxeMallPrice > 0) {
-    planAmount = 0;
-    while (planAmount < amount) {
-      var fullPrice = shop.currentBasePrice + planAmount * PRICE_JUMP;
-      var bestPrice = fullPrice * (100 - MAX_DISCOUNT_PERCENT) / 100;
-      if (bestPrice >= pickaxeMallPrice) {
-        break;
-      }
-      planAmount++;
-    }
-  }
-  var wanted = planPickaxes(planAmount, shop);
-  var buying = wanted;
-  while (!args.force && pickaxeMallPrice > 0 && buying.length > 0 && totalCost(buying[buying.length - 1]) >= pickaxeMallPrice) {
-    buying = planPickaxes(buying.length - 1, shop);
-  }
-  printPlan(amount, buying, wanted, pickaxeMallPrice);
+  var buying = planPickaxes(amount, readShop());
+  printPlan(buying);
   var meatNeeded = sum(buying, meatToSpend);
   if (meatNeeded > (0, import_kolmafia11.myMeat)()) {
     (0, import_kolmafia11.printHtml)(
@@ -4778,10 +4759,9 @@ function getItem2(item, source, maxPrice) {
     (0, import_kolmafia11.abort)(`Couldn't buy a ${item} for ${commas(maxPrice)} meat or less`);
   }
 }
-function printPlan(amount, buying, wanted, pickaxeMallPrice) {
-  for (var i = 0; i < wanted.length; i++) {
-    var isBuying = i < buying.length;
-    var pickaxe = isBuying ? buying[i] : wanted[i];
+function printPlan(buying) {
+  for (var i = 0; i < buying.length; i++) {
+    var pickaxe = buying[i];
     var discounts = [];
     if (pickaxe.fiveFingerDiscount) {
       discounts.push(`Five Finger Discount <font color="green">-5%</font>`);
@@ -4798,9 +4778,8 @@ function printPlan(amount, buying, wanted, pickaxeMallPrice) {
         discounts.push(discountText(discount));
       }
     }
-    var number = isBuying ? `<b>#${i + 1}</b>` : `<font color="red"><b>#${i + 1}</b></font>`;
     (0, import_kolmafia11.printHtml)(
-      `${number} <font color="blue">${commas(pickaxe.fullPrice)} &rarr; ${commas(pickaxe.discountedPrice)}</font> ${discounts.join(", ")}`
+      `<b>#${i + 1}</b> <font color="blue">${commas(pickaxe.fullPrice)} &rarr; ${commas(pickaxe.discountedPrice)}</font> ${discounts.join(", ")}`
     );
   }
   var fullMeat = sum(buying, (pickaxe2) => pickaxe2.fullPrice);
@@ -4810,11 +4789,6 @@ function printPlan(amount, buying, wanted, pickaxeMallPrice) {
   (0, import_kolmafia11.printHtml)(
     `Buying <b>${buying.length}</b> pickaxes for <font color="blue">${commas(shopMeat)} meat</font> instead of <font color="blue">${commas(fullMeat)} meat</font>. Discounts (including rough organ value) costs <font color="blue">${commas(extraCost)} meat</font>, saving <font color="blue">${commas(saved)} meat</font> overall.`
   );
-  if (buying.length < amount) {
-    (0, import_kolmafia11.printHtml)(
-      `The remaining ${amount - buying.length} pickaxes are cheaper in mall at <font color="blue">${commas(pickaxeMallPrice)} meat</font>, buy those instead? Or provide "force"`
-    );
-  }
 }
 function discountText(discount) {
   if (discount.source === "alreadyActive") {
