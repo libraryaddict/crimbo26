@@ -16,3 +16,4 @@ Then run `crimbohell`, or `crimbohell help` for the options.
 - `zone` - Find zones by their initials (abc) or from the full (or partial) name. Can do "ab" and it'll assume the last letter is * for wildcard
 - `farm` - Not recommended, super basic farming script. Not intended for public use but I'm too lazy to strip it out
 - `dump` - writes a dump of raw data to `crimbo26_poi_dump.tsv`
+- `pickaxes` - buy this many Crimbonium pickaxes, using discounts where they save meat. By default prints the plan only, add `!sim` to buy. `spleen=X` limits spleen use. `food=X` limits food use. Add `force` to ignore any protections - Use 'help' to get more info on this

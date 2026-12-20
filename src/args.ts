@@ -45,6 +45,24 @@ export const args = Args.create(
     nopick: Args.flag({
       help: "Don't require a Dwarvern mattock, Merkin digpick or Dwarvish War Mattock in the weapon slot when visiting a Gem Vein",
     }),
+    pickaxes: Args.number({
+      help: "Buy this many crimbo pickaxes. Uses post-holiday sale coupons, [designer sweatpants/Travoltan trousers], [sleaze jelly/sleaze jelly on toast] for discounts. To execute the plan, provide '!sim'",
+    }),
+    food: Args.number({
+      help: "The max fullness we'll use when buying pickaxes (sleaze jelly). Valued at valueOfAdventure/4, set to 0 to never eat",
+      default: 20,
+    }),
+    spleen: Args.number({
+      help: "The max spleen we'll use when buying pickaxes (sleaze jelly), uses mojo filters if needed. Valued at valueOfAdventure/4, set to 0 to never spleen. Setting to 20 means it'll chew up to 20, using mojo filters as long as total amount remains less than 20",
+      default: 20,
+    }),
+    sim: Args.flag({
+      help: "Default is true, use '!sim' to actually buy pickaxes",
+      default: true,
+    }),
+    force: Args.flag({
+      help: "Makes 'pickaxes' ignore any buyer protections, buys from npc even if mall is cheaper, you don't have enough meat (speculation) or when script doesn't get the expected price right",
+    }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv",
     }),

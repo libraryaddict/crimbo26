@@ -1,4 +1,5 @@
 import { farmZone } from "./actions/farm";
+import { buyPickaxes } from "./actions/pickaxes";
 import { visitPois } from "./actions/poi";
 import { dumpRooms, printZones } from "./actions/zones";
 import { args } from "./args";
@@ -11,6 +12,12 @@ export function main(argString: string = "") {
 
   if (args.help) {
     Args.showHelp(args);
+
+    return;
+  }
+
+  if (args.pickaxes !== undefined) {
+    buyPickaxes(args.pickaxes);
 
     return;
   }
