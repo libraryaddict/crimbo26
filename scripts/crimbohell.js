@@ -3762,7 +3762,7 @@ var CommandParser = /* @__PURE__ */ (function() {
 // src/args.ts
 var args = Args.create(
   "crimbo_26",
-  `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options`,
+  `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options forever. To make the script target Gem Veins, which are the only effective way to farm them at cost, use 'targetpoi="Gem Vein" element=physical' and you will get about 4.5 gem diamonds per adventure.`,
   {
     targetpoi: Args.strings({
       help: `Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi="sober demon, meat mound"', you can change this to a lot of POI names, do 'targetpoi="abc"' if you want to see possibilities. You can do partials 'targetpoi="stench gems"' instead of typing it all out.`,
