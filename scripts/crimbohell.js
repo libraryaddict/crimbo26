@@ -3766,6 +3766,7 @@ var args = Args.create(
   {
     targetpoi: Args.strings({
       help: `Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi="sober demon, meat mound"', you can change this to a lot of POI names, do 'targetpoi="abc"' if you want to see possibilities. You can do partials 'targetpoi="stench gems"' instead of typing it all out.`,
+      aliases: ["poi"],
       default: [
         "Pile of Spooky Gems",
         "Pile of Sleaze Gems",
@@ -3779,6 +3780,7 @@ var args = Args.create(
     }),
     element: Args.string({
       help: "Only visit the POI in this element",
+      aliases: ["ele"],
       options: [
         ["hot"],
         ["cold"],
