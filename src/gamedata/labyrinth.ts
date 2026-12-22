@@ -59,7 +59,10 @@ export class Labyrinth {
 
     while (more) {
       const json = JSON.parse(
-        visitUrl(`crimbo26.php?action=updates&since=${this.seq}`, false),
+        visitUrl(
+          `crimbo26.php?action=updates&since=${this.seq}&mine=1`,
+          false,
+        ),
       );
       let newLines = "";
 
@@ -74,9 +77,7 @@ export class Labyrinth {
 
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
-      if (json.spent || json.towersused) {
-        this.used = [...(json.spent ?? []), ...(json.towersused ?? [])];
-      }
+      this.used = json.spent ?? this.used;
       more = json.more;
 
       bufferToFile(
