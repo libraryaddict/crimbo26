@@ -11,6 +11,7 @@ import {
 } from "kolmafia";
 import { $effect, $effects, $item, $slot, have, maximizeCached } from "libram";
 
+import { args } from "../args";
 import { ELEMENTS } from "../gamedata/data";
 
 // -tie speeds up the maximizer
@@ -20,6 +21,10 @@ const ALL_RES_MAXIMIZE = `all res, ${MAXIMIZE_SWITCHES}`;
 const RESIST_BUFFS = $effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`;
 
 function wear(expr: string, element: string, target: number) {
+  if (args.nomaximize) {
+    return;
+  }
+
   maximizeCached([expr]);
 
   // Cached outfit can be stale
@@ -38,7 +43,10 @@ export class ResistancePlanner {
   private bestSpecialized: Map<string, number> = new Map();
 
   wearAllRes() {
-    maximizeCached([ALL_RES_MAXIMIZE]);
+    if (!args.nomaximize) {
+      maximizeCached([ALL_RES_MAXIMIZE]);
+    }
+
     this.readAllRes();
   }
 

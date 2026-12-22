@@ -124,7 +124,7 @@ export function visitPois(labyrinth: Labyrinth, targets: string[]) {
         planner.mightReach(room.element, needed)
       ) {
         printHtml(
-          `<font color="gray"><font color="${ELEMENT_COLORS[room.element]}">${labyrinth.poiName(room)}</font> at ${room.pos} needs at least <font color="${ELEMENT_COLORS[room.element]}">${needed} ${room.element} resistance</font>, you have ${resistance(room.element)}, switching outfits...</font>`,
+          `<font color="gray"><font color="${ELEMENT_COLORS[room.element]}">${labyrinth.poiName(room)}</font> at ${room.pos} needs at least <font color="${ELEMENT_COLORS[room.element]}">${needed} ${room.element} resistance</font>, you have ${resistance(room.element)}, ${args.nomaximize ? "trying buffs" : "switching outfits"}...</font>`,
         );
       }
 

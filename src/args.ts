@@ -47,6 +47,9 @@ export const args = Args.create(
     nopick: Args.flag({
       help: "Don't require a Dwarvern mattock, Merkin digpick or Dwarvish War Mattock in the weapon slot when visiting a Gem Vein",
     }),
+    nomaximize: Args.flag({
+      help: "Uses what you're wearing instead of running maximizer. Res buffs are still cast",
+    }),
     pickaxes: Args.number({
       help: "Buy this many crimbo pickaxes. Uses post-holiday sale coupons, [designer sweatpants/Travoltan trousers], [sleaze jelly/sleaze jelly on toast] for discounts. To execute the plan, provide '!sim'",
     }),
