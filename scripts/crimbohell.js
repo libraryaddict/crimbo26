@@ -3807,6 +3807,9 @@ var args = Args.create(
     nopick: Args.flag({
       help: "Don't require a Dwarvern mattock, Merkin digpick or Dwarvish War Mattock in the weapon slot when visiting a Gem Vein"
     }),
+    nomaximize: Args.flag({
+      help: "Uses what you're wearing instead of running maximizer. Res buffs are still cast"
+    }),
     pickaxes: Args.number({
       help: "Buy this many crimbo pickaxes. Uses post-holiday sale coupons, [designer sweatpants/Travoltan trousers], [sleaze jelly/sleaze jelly on toast] for discounts. To execute the plan, provide '!sim'"
     }),
@@ -4942,6 +4945,9 @@ var MAXIMIZE_SWITCHES = "+switch left-hand man, +switch Exotic Parrot, +switch C
 var ALL_RES_MAXIMIZE = `all res, ${MAXIMIZE_SWITCHES}`;
 var RESIST_BUFFS = $effects`Elemental Saucesphere, Astral Shell, Scariersauce, Scarysauce`;
 function wear(expr, element, target) {
+  if (args.nomaximize) {
+    return;
+  }
   maximizeCached([expr]);
   if (resistance(element) < target) {
     (0, import_kolmafia12.maximize)(expr, 0, 0, -1, "equip");
@@ -4965,7 +4971,9 @@ var ResistancePlanner = /* @__PURE__ */ (function() {
     );
   }
   return _createClass7(ResistancePlanner2, [{ key: "wearAllRes", value: function wearAllRes() {
-    maximizeCached([ALL_RES_MAXIMIZE]);
+    if (!args.nomaximize) {
+      maximizeCached([ALL_RES_MAXIMIZE]);
+    }
     this.readAllRes();
   } }, { key: "mightReach", value: function mightReach(element, needed) {
     return (this.allResOutfit.get(element) ?? 0) >= needed || (this.bestSpecialized.get(element) ?? Infinity) >= needed;
@@ -5191,7 +5199,7 @@ function visitPois(labyrinth, targets) {
         var needed = labyrinth.minResist(room2);
         if (resistance(room2.element) < needed && planner.mightReach(room2.element, needed)) {
           (0, import_kolmafia13.printHtml)(
-            `<font color="gray"><font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos} needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}, switching outfits...</font>`
+            `<font color="gray"><font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos} needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}, ${args.nomaximize ? "trying buffs" : "switching outfits"}...</font>`
           );
         }
         if (!planner.reach(room2.element, needed)) {
