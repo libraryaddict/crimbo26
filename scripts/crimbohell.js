@@ -4574,7 +4574,7 @@ function buyPickaxes(amount) {
       (0, import_kolmafia11.equip)($slot`pants`, oldPants);
     }
   }
-  (0, import_kolmafia11.printHtml)(`Bought ${buying.length} ${PICKAXE}`);
+  (0, import_kolmafia11.printHtml)(`<font color="blue">Bought ${buying.length} ${PICKAXE}</font>`);
 }
 function planPickaxes(amount, shop) {
   var hasFiveFinger = (0, import_kolmafia11.haveSkill)($skill`Five Finger Discount`);
@@ -5267,6 +5267,10 @@ function visitPois(labyrinth, targets) {
         }
       }
     }
+    var remaining = skippedPiles.length + remainingDemons.length;
+    (0, import_kolmafia13.printHtml)(
+      `<font color="blue">Done${remaining > 0 ? `, you have ${remaining} remaining.` : ", nothing to do."}</font>`
+    );
   } finally {
     if (skippedPiles.length > 10) {
       skippedPiles.splice(
