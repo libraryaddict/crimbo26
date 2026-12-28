@@ -4454,10 +4454,39 @@ function dumpRooms(labyrinth) {
 }
 
 // src/actions/farm.ts
+function _toConsumableArray6(r) {
+  var a = _iterableToArray6(r);
+  return a === r ? _arrayLikeToArray8(r) : a || _unsupportedIterableToArray8(r) || _nonIterableSpread6();
+}
+function _nonIterableSpread6() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray8(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray8(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
+  }
+}
+function _iterableToArray6(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray8(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
 function farmZone(labyrinth, search) {
-  var tower = labyrinth.sortedRooms().find(
-    (room2) => room2.poiType === GUARD_TOWER && (room2.pos === search || labyrinth.poiName(room2).toLowerCase().includes(search.toLowerCase()))
-  );
+  var tower = labyrinth.sortedRooms(
+    _toConsumableArray6(labyrinth.rooms.values()).filter(
+      (room2) => room2.poiType === GUARD_TOWER && (room2.pos === search || labyrinth.poiName(room2).toLowerCase().includes(search.toLowerCase()))
+    )
+  )[0];
   var rooms = tower ? [tower] : labyrinth.findZones(search).filter((room2) => !labyrinth.isLocked(room2));
   if (rooms.length !== 1) {
     (0, import_kolmafia10.printHtml)(
@@ -4874,7 +4903,7 @@ var import_kolmafia12 = require("kolmafia");
 function _createForOfIteratorHelper7(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray8(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray9(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -4905,14 +4934,14 @@ function _createForOfIteratorHelper7(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray8(r, a) {
+function _unsupportedIterableToArray9(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray8(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray9(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
   }
 }
-function _arrayLikeToArray8(r, a) {
+function _arrayLikeToArray9(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -5051,7 +5080,7 @@ function specialize(element, needed) {
 
 // src/actions/poi.ts
 function _slicedToArray4(r, e) {
-  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray9(r, e) || _nonIterableRest4();
+  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray10(r, e) || _nonIterableRest4();
 }
 function _nonIterableRest4() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
@@ -5078,25 +5107,10 @@ function _iterableToArrayLimit4(r, l) {
     return o;
   }
 }
-function _toConsumableArray6(r) {
-  var a = _iterableToArray6(r);
-  return a === r ? _arrayLikeToArray9(r) : a || _unsupportedIterableToArray9(r) || _nonIterableSpread6();
-}
-function _nonIterableSpread6() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArray6(r) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-  if (null != e) {
-    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
-    return o;
-  }
-}
 function _createForOfIteratorHelper8(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray9(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray10(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -5127,14 +5141,29 @@ function _createForOfIteratorHelper8(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray9(r, a) {
+function _toConsumableArray7(r) {
+  var a = _iterableToArray7(r);
+  return a === r ? _arrayLikeToArray10(r) : a || _unsupportedIterableToArray10(r) || _nonIterableSpread7();
+}
+function _nonIterableSpread7() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray10(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray9(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray10(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray10(r, a) : void 0;
   }
 }
-function _arrayLikeToArray9(r, a) {
+function _iterableToArray7(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray10(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -5146,8 +5175,10 @@ function visitPois(labyrinth, targets) {
   if (!wanted) {
     return;
   }
-  var rooms = labyrinth.sortedRooms().filter(
-    (room2) => wanted.includes(labyrinth.poiName(room2)) && !labyrinth.isUsed(room2) && !labyrinth.isLocked(room2) && matchesElementArg(room2)
+  var rooms = labyrinth.sortedRooms(
+    _toConsumableArray7(labyrinth.rooms.values()).filter(
+      (room2) => wanted.includes(labyrinth.poiName(room2)) && !labyrinth.isUsed(room2) && !labyrinth.isLocked(room2) && matchesElementArg(room2)
+    )
   );
   if (rooms.some((room2) => room2.poiType === GEM_VEIN) && !equipGemVeinTool()) {
     return;
@@ -5289,7 +5320,7 @@ function printWantedDrinks(labyrinth, demons) {
   } finally {
     _iterator2.f();
   }
-  var drinks = _toConsumableArray6(wanted).map((_ref) => {
+  var drinks = _toConsumableArray7(wanted).map((_ref) => {
     var _ref2 = _slicedToArray4(_ref, 2), descid2 = _ref2[0], count2 = _ref2[1];
     return { item: (0, import_kolmafia13.descToItem)(descid2), count: count2 };
   }).sort((a, b) => (0, import_kolmafia13.historicalPrice)(a.item) - (0, import_kolmafia13.historicalPrice)(b.item)).slice(0, 10);
@@ -5340,9 +5371,9 @@ function buyDrinks(labyrinth, demons) {
   return planned;
 }
 function resolveTargets(labyrinth, targets) {
-  var poiNames = _toConsumableArray6(
+  var poiNames = _toConsumableArray7(
     new Set(
-      _toConsumableArray6(labyrinth.rooms.values()).filter((room) => room.poiType !== GUARD_TOWER).map((room) => labyrinth.poiName(room))
+      _toConsumableArray7(labyrinth.rooms.values()).filter((room) => room.poiType !== GUARD_TOWER).map((room) => labyrinth.poiName(room))
     )
   ).filter((poi) => poi !== "");
   var wanted = [];
@@ -5478,7 +5509,7 @@ function shouldFeedItem(item) {
 // src/gamedata/labyrinth.ts
 var import_kolmafia14 = require("kolmafia");
 function _slicedToArray5(r, e) {
-  return _iterableToArrayLimit5(r, e) || _unsupportedIterableToArray10(r, e) || _nonIterableRest5();
+  return _iterableToArrayLimit5(r, e) || _unsupportedIterableToArray11(r, e) || _nonIterableRest5();
 }
 function _nonIterableRest5() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
@@ -5505,14 +5536,14 @@ function _iterableToArrayLimit5(r, l) {
     return o;
   }
 }
-function _toConsumableArray7(r) {
-  var a = _iterableToArray7(r);
-  return a === r ? _arrayLikeToArray10(r) : a || _unsupportedIterableToArray10(r) || _nonIterableSpread7();
+function _toConsumableArray8(r) {
+  var a = _iterableToArray8(r);
+  return a === r ? _arrayLikeToArray11(r) : a || _unsupportedIterableToArray11(r) || _nonIterableSpread8();
 }
-function _nonIterableSpread7() {
+function _nonIterableSpread8() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _iterableToArray7(r) {
+function _iterableToArray8(r) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
   if (null != e) {
@@ -5523,7 +5554,7 @@ function _iterableToArray7(r) {
 function _createForOfIteratorHelper9(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray10(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray11(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -5554,14 +5585,14 @@ function _createForOfIteratorHelper9(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray10(r, a) {
+function _unsupportedIterableToArray11(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray10(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray11(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray10(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray11(r, a) : void 0;
   }
 }
-function _arrayLikeToArray10(r, a) {
+function _arrayLikeToArray11(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -5619,7 +5650,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     _defineProperty7(
       this,
       "used",
-      []
+      /* @__PURE__ */ new Set()
     );
     _defineProperty7(
       this,
@@ -5658,10 +5689,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     var more = true;
     while (more) {
       var json = JSON.parse(
-        (0, import_kolmafia14.visitUrl)(
-          `crimbo26.php?action=updates&since=${this.seq}&mine=1`,
-          false
-        )
+        (0, import_kolmafia14.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}&mine=1`, false)
       );
       var newLines = "";
       for (var _i = 0, _arr = json.rooms; _i < _arr.length; _i++) {
@@ -5674,7 +5702,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
       Object.assign(this.protos, json.protos);
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
-      this.used = json.spent ?? this.used;
+      this.used = json.spent ? new Set(json.spent) : this.used;
       more = json.more;
       (0, import_kolmafia14.bufferToFile)(
         JSON.stringify({ seq: this.seq, protos: this.protos }),
@@ -5699,7 +5727,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     } finally {
       _iterator2.f();
     }
-    var unknownPiles = _toConsumableArray7(this.rooms.values()).filter(
+    var unknownPiles = _toConsumableArray8(this.rooms.values()).filter(
       (room2) => this.isUnknownPile(room2) && !this.isUsed(room2) && !this.isLocked(room2)
     );
     if (!args.nofetch && unknownPiles.length > 2) {
@@ -5774,7 +5802,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
   } }, { key: "saveDemonDrinks", value: function saveDemonDrinks() {
     (0, import_kolmafia14.setProperty)(
       DEMON_DRINKS_PREF,
-      _toConsumableArray7(this.demonDrinks).map((_ref) => {
+      _toConsumableArray8(this.demonDrinks).map((_ref) => {
         var _ref2 = _slicedToArray5(_ref, 2), pos = _ref2[0], descid = _ref2[1];
         return `${pos.replace(",", ":")}:${descid}`;
       }).join(",")
@@ -5784,7 +5812,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     value: function savePileResist() {
       (0, import_kolmafia14.setProperty)(
         PILE_RESIST_PREF,
-        _toConsumableArray7(this.pileResist).map((_ref3) => {
+        _toConsumableArray8(this.pileResist).map((_ref3) => {
           var _ref4 = _slicedToArray5(_ref3, 2), pos = _ref4[0], resist = _ref4[1];
           return `${pos.replace(",", ":")}:${resist}`;
         }).join(",")
@@ -5792,7 +5820,8 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     // Furthest out first, for the highest rewards
   }, { key: "sortedRooms", value: function sortedRooms() {
-    return _toConsumableArray7(this.rooms.values()).sort(
+    var rooms = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : _toConsumableArray8(this.rooms.values());
+    return rooms.sort(
       (a, b) => (
         // Unknown piles are prioritized as they're probably "larger"
         Number(this.isUnknownPile(b)) - Number(this.isUnknownPile(a)) || this.minResist(b) - this.minResist(a) || // Groups elements together
@@ -5823,20 +5852,20 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     return false;
   } }, { key: "isUsed", value: function isUsed(room) {
-    return this.used.includes(room.id);
+    return this.used.has(room.id);
   } }, { key: "findZones", value: function findZones(search) {
     search = search.toLowerCase();
-    var rooms = this.sortedRooms();
+    var rooms = _toConsumableArray8(this.rooms.values());
     var posSearch = rooms.filter((room) => room.pos === search);
     if (posSearch.length) {
       return posSearch;
     }
     if (search.length > 3) {
-      return rooms.filter(
-        (room) => room.zoneName.toLowerCase().includes(search)
+      return this.sortedRooms(
+        rooms.filter((room) => room.zoneName.toLowerCase().includes(search))
       );
     }
-    return rooms.filter((room) => {
+    var matches = rooms.filter((room) => {
       var letters = room.code.split("");
       var _iterator6 = _createForOfIteratorHelper9(
         search.split("")
@@ -5860,6 +5889,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
       }
       return true;
     });
+    return this.sortedRooms(matches);
   } }]);
 })();
 
