@@ -45,15 +45,15 @@ export function visitPois(labyrinth: Labyrinth, targets: string[]) {
     return;
   }
 
-  const rooms = labyrinth
-    .sortedRooms()
-    .filter(
+  const rooms = labyrinth.sortedRooms(
+    [...labyrinth.rooms.values()].filter(
       (room) =>
         wanted.includes(labyrinth.poiName(room)) &&
         !labyrinth.isUsed(room) &&
         !labyrinth.isLocked(room) &&
         matchesElementArg(room),
-    );
+    ),
+  );
 
   if (rooms.some((room) => room.poiType === GEM_VEIN) && !equipGemVeinTool()) {
     return;

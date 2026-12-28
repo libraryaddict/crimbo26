@@ -25,7 +25,7 @@ export class Labyrinth {
   readonly demonDrinks: Map<string, string> = new Map();
   private protos: { [id: string]: { n: string } } = {};
   private towers: { [id: string]: [number, number] } = {};
-  private used: number[] = [];
+  private used: Set<number> = new Set();
   private seq = 0;
 
   load() {
@@ -59,10 +59,7 @@ export class Labyrinth {
 
     while (more) {
       const json = JSON.parse(
-        visitUrl(
-          `crimbo26.php?action=updates&since=${this.seq}&mine=1`,
-          false,
-        ),
+        visitUrl(`crimbo26.php?action=updates&since=${this.seq}&mine=1`, false),
       );
       let newLines = "";
 
@@ -77,7 +74,7 @@ export class Labyrinth {
 
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
-      this.used = json.spent ?? this.used;
+      this.used = json.spent ? new Set(json.spent) : this.used;
       more = json.more;
 
       bufferToFile(
@@ -176,8 +173,8 @@ export class Labyrinth {
   }
 
   // Furthest out first, for the highest rewards
-  sortedRooms(): Room[] {
-    return [...this.rooms.values()].sort(
+  sortedRooms(rooms: Room[] = [...this.rooms.values()]): Room[] {
+    return rooms.sort(
       (a, b) =>
         // Unknown piles are prioritized as they're probably "larger"
         Number(this.isUnknownPile(b)) - Number(this.isUnknownPile(a)) ||
@@ -225,13 +222,13 @@ export class Labyrinth {
   }
 
   isUsed(room: Room): boolean {
-    return this.used.includes(room.id);
+    return this.used.has(room.id);
   }
 
   findZones(search: string): Room[] {
     search = search.toLowerCase();
 
-    const rooms = this.sortedRooms();
+    const rooms = [...this.rooms.values()];
     const posSearch = rooms.filter((room) => room.pos === search);
 
     if (posSearch.length) {
@@ -240,12 +237,12 @@ export class Labyrinth {
 
     // Longer than initials
     if (search.length > 3) {
-      return rooms.filter((room) =>
-        room.zoneName.toLowerCase().includes(search),
+      return this.sortedRooms(
+        rooms.filter((room) => room.zoneName.toLowerCase().includes(search)),
       );
     }
 
-    return rooms.filter((room) => {
+    const matches = rooms.filter((room) => {
       const letters = room.code.split("");
 
       for (const letter of search.split("")) {
@@ -264,5 +261,7 @@ export class Labyrinth {
 
       return true;
     });
+
+    return this.sortedRooms(matches);
   }
 }

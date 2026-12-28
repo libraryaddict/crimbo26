@@ -23,14 +23,14 @@ import { reachedTurnLimit } from "../turns";
 import { printZones } from "./zones";
 
 export function farmZone(labyrinth: Labyrinth, search: string) {
-  const tower = labyrinth
-    .sortedRooms()
-    .find(
+  const tower = labyrinth.sortedRooms(
+    [...labyrinth.rooms.values()].filter(
       (room) =>
         room.poiType === GUARD_TOWER &&
         (room.pos === search ||
           labyrinth.poiName(room).toLowerCase().includes(search.toLowerCase())),
-    );
+    ),
+  )[0];
   const rooms = tower
     ? [tower]
     : labyrinth.findZones(search).filter((room) => !labyrinth.isLocked(room));
