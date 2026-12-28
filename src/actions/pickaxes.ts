@@ -98,7 +98,7 @@ export function buyPickaxes(amount: number) {
     }
   }
 
-  printHtml(`Bought ${buying.length} ${PICKAXE}`);
+  printHtml(`<font color="blue">Bought ${buying.length} ${PICKAXE}</font>`);
 }
 
 function planPickaxes(amount: number, shop: Shop): PlannedPickaxe[] {

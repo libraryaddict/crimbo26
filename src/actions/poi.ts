@@ -158,6 +158,12 @@ export function visitPois(labyrinth: Labyrinth, targets: string[]) {
         }
       }
     }
+
+    const remaining = skippedPiles.length + remainingDemons.length;
+
+    printHtml(
+      `<font color="blue">Done${remaining > 0 ? `, you have ${remaining} remaining.` : ", nothing to do."}</font>`,
+    );
   } finally {
     if (skippedPiles.length > 10) {
       // Keeps the first 5 and last 5
