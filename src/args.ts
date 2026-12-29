@@ -2,7 +2,7 @@ import { Args } from "./GrimArgs";
 
 export const args = Args.create(
   "crimbo_26",
-  "A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi=\"Sober Demon\"'. You can also set the preferences to set those options forever. To make the script target Gem Veins, which are the only effective way to farm them at cost, use 'targetpoi=\"Gem Vein\" element=physical' and you will get about 4.5 gem diamonds per adventure.",
+  "A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi=\"Sober Demon\"'. You can also set the preferences to set those options forever. To make the script target Gem Veins, which are the only effective way to farm diamonds, use 'targetpoi=\"Gem Vein\" element=physical' and you will get about 4.5 gem diamonds per adventure.",
   {
     targetpoi: Args.strings({
       help: "Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi=\"sober demon, meat mound\"', you can change this to a lot of POI names, do 'targetpoi=\"abc\"' if you want to see possibilities. You can do partials 'targetpoi=\"stench gems\"' instead of typing it all out.",
@@ -67,6 +67,12 @@ export const args = Args.create(
     }),
     force: Args.flag({
       help: "Makes 'pickaxes' ignore any buyer protections, you don't have enough meat (speculation) or when script doesn't get the expected price right",
+    }),
+    stomach: Args.number({
+      help: "Visits the elves and eats each food once, checked against your consumption history. Will fill your stomach up to this number, eg 'stomach=15'. Smallest first to fit the most in, doesn't use cleaners",
+    }),
+    liver: Args.number({
+      help: "Visits the elves and drinks each booze once, checked against your consumption history. Will fill your liver up to this number, eg 'liver=15'. Smallest first to fit the most in, doesn't use cleaners. Will not overdrink",
     }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv",

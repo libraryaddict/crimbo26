@@ -15,5 +15,6 @@ Then run `crimbohell`, or `crimbohell help` for the options.
 - `demonprice` - for 'A Sober Demon', max worth of a drink to consider giving to that demon. Doesn't buy from mall. Defaults to 100
 - `zone` - Find zones by their initials (abc) or from the full (or partial) name. Can do "ab" and it'll assume the last letter is * for wildcard
 - `farm` - Not recommended, super basic farming script. Not intended for public use but I'm too lazy to strip it out
+- `stomach` / `liver` - Visit the elves and consumes each item once, checking your consumption history. Will fill stomach / liver up to the specified number, does not overdrink or use cleaners.
 - `dump` - writes a dump of raw data to `crimbo26_poi_dump.tsv`
 - `pickaxes` - buy this many Crimbonium pickaxes, using discounts where they save meat. By default prints the plan only, add `!sim` to buy. `spleen=X` limits spleen use. `food=X` limits food use. Add `force` to ignore any protections - Use 'help' to get more info on this

@@ -1,3 +1,4 @@
+import { consumeElves } from "./actions/consume";
 import { farmZone } from "./actions/farm";
 import { buyPickaxes } from "./actions/pickaxes";
 import { visitPois } from "./actions/poi";
@@ -31,6 +32,8 @@ export function main(argString: string = "") {
     dumpRooms(labyrinth);
   } else if (args.zone) {
     printZones(labyrinth, args.zone);
+  } else if (args.stomach !== undefined || args.liver !== undefined) {
+    consumeElves();
   } else if (args.farm) {
     farmZone(labyrinth, args.farm);
   } else {
