@@ -24,8 +24,8 @@ __export(index_exports, {
 });
 module.exports = __toCommonJS(index_exports);
 
-// src/actions/farm.ts
-var import_kolmafia10 = require("kolmafia");
+// src/actions/consume.ts
+var import_kolmafia9 = require("kolmafia");
 
 // node_modules/libram/dist/combat.js
 var import_kolmafia5 = require("kolmafia");
@@ -3762,7 +3762,7 @@ var CommandParser = /* @__PURE__ */ (function() {
 // src/args.ts
 var args = Args.create(
   "crimbo_26",
-  `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options forever. To make the script target Gem Veins, which are the only effective way to farm them at cost, use 'targetpoi="Gem Vein" element=physical' and you will get about 4.5 gem diamonds per adventure.`,
+  `A helper script for the ol' 26 Crimbo. To use these options, you'll want to either say their name eg 'crimbohell dump' or set them to an option such as 'crimbohell targetpoi="Sober Demon"'. You can also set the preferences to set those options forever. To make the script target Gem Veins, which are the only effective way to farm diamonds, use 'targetpoi="Gem Vein" element=physical' and you will get about 4.5 gem diamonds per adventure.`,
   {
     targetpoi: Args.strings({
       help: `Comma separated names of the POIs to visit, beware they all take adventures. Can use partial names, but only exact matches & whole words. Eg 'targetpoi="sober demon, meat mound"', you can change this to a lot of POI names, do 'targetpoi="abc"' if you want to see possibilities. You can do partials 'targetpoi="stench gems"' instead of typing it all out.`,
@@ -3828,6 +3828,12 @@ var args = Args.create(
     force: Args.flag({
       help: "Makes 'pickaxes' ignore any buyer protections, you don't have enough meat (speculation) or when script doesn't get the expected price right"
     }),
+    stomach: Args.number({
+      help: "Visits the elves and eats each food once, checked against your consumption history. Will fill your stomach up to this number, eg 'stomach=15'. Smallest first to fit the most in, doesn't use cleaners"
+    }),
+    liver: Args.number({
+      help: "Visits the elves and drinks each booze once, checked against your consumption history. Will fill your liver up to this number, eg 'liver=15'. Smallest first to fit the most in, doesn't use cleaners. Will not overdrink"
+    }),
     dump: Args.flag({
       help: "Dumps all known POI into crimbo26_poi_dump.tsv"
     }),
@@ -3836,6 +3842,179 @@ var args = Args.create(
     })
   }
 );
+
+// src/turns.ts
+var import_kolmafia8 = require("kolmafia");
+var stopAtTurn = Infinity;
+var keepAdvs = 0;
+function setTurnLimit(turns) {
+  if (turns === void 0) {
+    return;
+  }
+  if (turns < 0) {
+    keepAdvs = -turns;
+  } else {
+    stopAtTurn = (0, import_kolmafia8.myTurncount)() + turns;
+  }
+}
+function reachedTurnLimit() {
+  return (0, import_kolmafia8.myTurncount)() >= stopAtTurn || (0, import_kolmafia8.myAdventures)() <= keepAdvs;
+}
+function turnsLeft() {
+  return Math.min(stopAtTurn - (0, import_kolmafia8.myTurncount)(), (0, import_kolmafia8.myAdventures)() - keepAdvs);
+}
+
+// src/actions/consume.ts
+function _createForOfIteratorHelper6(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray7(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _toConsumableArray6(r) {
+  var a = _iterableToArray6(r);
+  return a === r ? _arrayLikeToArray7(r) : a || _unsupportedIterableToArray7(r) || _nonIterableSpread6();
+}
+function _nonIterableSpread6() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _unsupportedIterableToArray7(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray7(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
+  }
+}
+function _iterableToArray6(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _arrayLikeToArray7(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+var ELVES_URL = "https://crimbo26.lib.co.nz/elves.json";
+function getConsumed() {
+  var page = (0, import_kolmafia9.visitUrl)("showconsumption.php");
+  return new Set(
+    _toConsumableArray6(page.matchAll(/descitem\([^)]*\);?['"]>(.*?)<\/a>/g)).map(
+      (match) => match[1]
+    )
+  );
+}
+function getDamnedElves() {
+  var json = import_kolmafia9.sessionStorage.getItem("crimbo26DamnedElves");
+  if (json === null) {
+    json = (0, import_kolmafia9.visitUrl)(ELVES_URL, false);
+    import_kolmafia9.sessionStorage.setItem("crimbo26DamnedElves", json);
+  }
+  return JSON.parse(json).elves;
+}
+function hasRoom(elf) {
+  return (0, import_kolmafia9.myFullness)() + (elf.full ?? 0) <= Math.min(args.stomach ?? 0, (0, import_kolmafia9.fullnessLimit)()) && (0, import_kolmafia9.myInebriety)() + (elf.drunk ?? 0) <= Math.min(args.liver ?? 0, (0, import_kolmafia9.inebrietyLimit)());
+}
+function visitElf(elf) {
+  (0, import_kolmafia9.print)(`Will consume ${elf.name} at ${elf.x},${elf.y}`, "blue");
+  (0, import_kolmafia9.visitUrl)("crimbo26.php?action=leave", false);
+  if ((0, import_kolmafia9.haveSkill)($skill`Ode to Booze`) && elf.drunk && elf.drunk > (0, import_kolmafia9.haveEffect)($effect`Ode to Booze`)) {
+    (0, import_kolmafia9.print)("Seeems like we need some ode to booze", "blue");
+    (0, import_kolmafia9.cliExecute)("cast ode to booze");
+  }
+  (0, import_kolmafia9.visitUrl)(`crimbo26.php?action=poi&pos=${elf.x},${elf.y}`, false);
+  if (!(0, import_kolmafia9.handlingChoice)()) {
+    throw new Error(`No choice from the elf at ${elf.x},${elf.y}`);
+  }
+  (0, import_kolmafia9.runChoice)(1);
+  (0, import_kolmafia9.visitUrl)("crimbo26.php?action=leave", false);
+  (0, import_kolmafia9.refreshStatus)();
+}
+function consumeElves() {
+  var elves = getDamnedElves();
+  var consumed = getConsumed();
+  if (!consumed.size) {
+    throw new Error(`Consumption history is empty, something went wrong.`);
+  }
+  elves.sort(
+    (a, b) => (a.full ?? 0) + (a.drunk ?? 0) - (b.full ?? 0) - (b.drunk ?? 0)
+  );
+  var _iterator = _createForOfIteratorHelper6(
+    elves
+  ), _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+      var elf = _step.value;
+      if ((0, import_kolmafia9.myAdventures)() <= 0) {
+        (0, import_kolmafia9.print)(`Not continuing, you're out of adventures.`, "red");
+        return;
+      }
+      if ((0, import_kolmafia9.myMeat)() <= 500) {
+        (0, import_kolmafia9.print)(
+          `You probably can't afford this, not continuing. Need at least 500 meat on hand.`,
+          "red"
+        );
+        return;
+      }
+      if (reachedTurnLimit()) {
+        (0, import_kolmafia9.print)(`Reached turn limit of ${args.turns}`, "blue");
+        return;
+      }
+      var state = `${(0, import_kolmafia9.myFullness)()}|${(0, import_kolmafia9.myInebriety)()}`;
+      if (!consumed.has(elf.name) && hasRoom(elf)) {
+        visitElf(elf);
+        if (state === `${(0, import_kolmafia9.myFullness)()}|${(0, import_kolmafia9.myInebriety)()}`) {
+          throw new Error(
+            `Something went wrong, we didn't consume the elf at ${elf.x},${elf.y} for ${elf.name} with F:${elf.full ?? 0} and D:${elf.drunk ?? 0}`
+          );
+        }
+        consumed.add(elf.name);
+      }
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  (0, import_kolmafia9.print)(
+    `Done consuming elves. You have ${(0, import_kolmafia9.myFullness)()} / ${(0, import_kolmafia9.fullnessLimit)()} stomach, ${(0, import_kolmafia9.myInebriety)()} / ${(0, import_kolmafia9.inebrietyLimit)()} drunk`,
+    "blue"
+  );
+}
+
+// src/actions/farm.ts
+var import_kolmafia11 = require("kolmafia");
 
 // src/gamedata/data.ts
 var ELEMENTS = [
@@ -4320,33 +4499,12 @@ var Room = /* @__PURE__ */ (function() {
   } }]);
 })();
 
-// src/turns.ts
-var import_kolmafia8 = require("kolmafia");
-var stopAtTurn = Infinity;
-var keepAdvs = 0;
-function setTurnLimit(turns) {
-  if (turns === void 0) {
-    return;
-  }
-  if (turns < 0) {
-    keepAdvs = -turns;
-  } else {
-    stopAtTurn = (0, import_kolmafia8.myTurncount)() + turns;
-  }
-}
-function reachedTurnLimit() {
-  return (0, import_kolmafia8.myTurncount)() >= stopAtTurn || (0, import_kolmafia8.myAdventures)() <= keepAdvs;
-}
-function turnsLeft() {
-  return Math.min(stopAtTurn - (0, import_kolmafia8.myTurncount)(), (0, import_kolmafia8.myAdventures)() - keepAdvs);
-}
-
 // src/actions/zones.ts
-var import_kolmafia9 = require("kolmafia");
-function _createForOfIteratorHelper6(r, t) {
+var import_kolmafia10 = require("kolmafia");
+function _createForOfIteratorHelper7(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray7(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray8(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -4377,14 +4535,14 @@ function _createForOfIteratorHelper6(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray7(r, a) {
+function _unsupportedIterableToArray8(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray7(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray8(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray7(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
   }
 }
-function _arrayLikeToArray7(r, a) {
+function _arrayLikeToArray8(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -4393,10 +4551,10 @@ var DUMP_FILE = "crimbo26_poi_dump.tsv";
 function printZones(labyrinth, search) {
   var rooms = labyrinth.findZones(search);
   if (rooms.length === 0) {
-    (0, import_kolmafia9.printHtml)(`<font color="red">Couldn't find any zones for ${search}</font>`);
+    (0, import_kolmafia10.printHtml)(`<font color="red">Couldn't find any zones for ${search}</font>`);
     return;
   }
-  var _iterator = _createForOfIteratorHelper6(
+  var _iterator = _createForOfIteratorHelper7(
     rooms
   ), _step;
   try {
@@ -4406,7 +4564,7 @@ function printZones(labyrinth, search) {
       if (labyrinth.isLocked(room)) {
         line += ` <font color="red">(locked)</font>`;
       }
-      (0, import_kolmafia9.printHtml)(line);
+      (0, import_kolmafia10.printHtml)(line);
     }
   } catch (err) {
     _iterator.e(err);
@@ -4421,7 +4579,7 @@ function dumpRooms(labyrinth) {
     "# used: you already did this POI",
     "id	x	y	element	exits	zone	poiType	poiName	gateTower	locked	used	image"
   ];
-  var _iterator2 = _createForOfIteratorHelper6(
+  var _iterator2 = _createForOfIteratorHelper7(
     labyrinth.sortedRooms()
   ), _step2;
   try {
@@ -4448,27 +4606,27 @@ function dumpRooms(labyrinth) {
   } finally {
     _iterator2.f();
   }
-  (0, import_kolmafia9.bufferToFile)(`${lines.join("\n")}
+  (0, import_kolmafia10.bufferToFile)(`${lines.join("\n")}
 `, DUMP_FILE);
-  (0, import_kolmafia9.print)(`Dumped ${labyrinth.rooms.size} rooms to ${DUMP_FILE}`, "blue");
+  (0, import_kolmafia10.print)(`Dumped ${labyrinth.rooms.size} rooms to ${DUMP_FILE}`, "blue");
 }
 
 // src/actions/farm.ts
-function _toConsumableArray6(r) {
-  var a = _iterableToArray6(r);
-  return a === r ? _arrayLikeToArray8(r) : a || _unsupportedIterableToArray8(r) || _nonIterableSpread6();
+function _toConsumableArray7(r) {
+  var a = _iterableToArray7(r);
+  return a === r ? _arrayLikeToArray9(r) : a || _unsupportedIterableToArray9(r) || _nonIterableSpread7();
 }
-function _nonIterableSpread6() {
+function _nonIterableSpread7() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
-function _unsupportedIterableToArray8(r, a) {
+function _unsupportedIterableToArray9(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray8(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray9(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray8(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
   }
 }
-function _iterableToArray6(r) {
+function _iterableToArray7(r) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
   if (null != e) {
@@ -4476,112 +4634,112 @@ function _iterableToArray6(r) {
     return o;
   }
 }
-function _arrayLikeToArray8(r, a) {
+function _arrayLikeToArray9(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
 function farmZone(labyrinth, search) {
   var tower = labyrinth.sortedRooms(
-    _toConsumableArray6(labyrinth.rooms.values()).filter(
+    _toConsumableArray7(labyrinth.rooms.values()).filter(
       (room2) => room2.poiType === GUARD_TOWER && (room2.pos === search || labyrinth.poiName(room2).toLowerCase().includes(search.toLowerCase()))
     )
   )[0];
   var rooms = tower ? [tower] : labyrinth.findZones(search).filter((room2) => !labyrinth.isLocked(room2));
   if (rooms.length !== 1) {
-    (0, import_kolmafia10.printHtml)(
+    (0, import_kolmafia11.printHtml)(
       `<font color="red">Found ${rooms.length} unlocked zones for ${search}, need exactly one to farm</font>`
     );
     printZones(labyrinth, search);
     return;
   }
   var room = rooms[0];
-  (0, import_kolmafia10.printHtml)(
+  (0, import_kolmafia11.printHtml)(
     `Farming <font color="blue">${tower ? labyrinth.poiName(room) : room.zoneName}</font> at <font color="green">${room.pos}</font>`
   );
-  (0, import_kolmafia10.setProperty)("_lastCombatLost", "false");
+  (0, import_kolmafia11.setProperty)("_lastCombatLost", "false");
   while (true) {
-    if ((0, import_kolmafia10.getProperty)("_lastCombatLost") === "true") {
-      (0, import_kolmafia10.print)("Lost last combat", "red");
+    if ((0, import_kolmafia11.getProperty)("_lastCombatLost") === "true") {
+      (0, import_kolmafia11.print)("Lost last combat", "red");
       return;
-    } else if ((0, import_kolmafia10.myAdventures)() === 0) {
-      (0, import_kolmafia10.print)("Out of advs", "red");
+    } else if ((0, import_kolmafia11.myAdventures)() === 0) {
+      (0, import_kolmafia11.print)("Out of advs", "red");
       return;
     } else if (reachedTurnLimit()) {
-      (0, import_kolmafia10.print)(`Reached turn limit of ${args.turns}`, "red");
+      (0, import_kolmafia11.print)(`Reached turn limit of ${args.turns}`, "red");
       return;
-    } else if ((0, import_kolmafia10.myMp)() <= 100) {
-      (0, import_kolmafia10.print)("Out of MP", "red");
+    } else if ((0, import_kolmafia11.myMp)() <= 100) {
+      (0, import_kolmafia11.print)("Out of MP", "red");
       return;
     }
-    if ((0, import_kolmafia10.myHp)() < (0, import_kolmafia10.myMaxhp)()) {
-      (0, import_kolmafia10.useSkill)(
+    if ((0, import_kolmafia11.myHp)() < (0, import_kolmafia11.myMaxhp)()) {
+      (0, import_kolmafia11.useSkill)(
         $skill`Cannelloni Cocoon`,
-        Math.ceil(((0, import_kolmafia10.myMaxhp)() - (0, import_kolmafia10.myHp)()) / 1e3)
+        Math.ceil(((0, import_kolmafia11.myMaxhp)() - (0, import_kolmafia11.myHp)()) / 1e3)
       );
     }
     if (tower) {
-      (0, import_kolmafia10.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
-      if (!(0, import_kolmafia10.handlingChoice)()) {
-        (0, import_kolmafia10.print)(
+      (0, import_kolmafia11.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+      if (!(0, import_kolmafia11.handlingChoice)()) {
+        (0, import_kolmafia11.print)(
           `The tower has stopped giving a choice, seems like you're done here.`,
           "red"
         );
         return;
       }
-      (0, import_kolmafia10.runChoice)(1);
-      (0, import_kolmafia10.visitUrl)("main.php");
+      (0, import_kolmafia11.runChoice)(1);
+      (0, import_kolmafia11.visitUrl)("main.php");
     } else {
-      (0, import_kolmafia10.visitUrl)(`crimbo26.php?action=adventure&pos=${room.pos}`, false);
+      (0, import_kolmafia11.visitUrl)(`crimbo26.php?action=adventure&pos=${room.pos}`, false);
     }
-    if ((0, import_kolmafia10.currentRound)() === 0) {
-      (0, import_kolmafia10.abort)("Adventured but didn't get a fight!");
+    if ((0, import_kolmafia11.currentRound)() === 0) {
+      (0, import_kolmafia11.abort)("Adventured but didn't get a fight!");
     }
     Macro.skill($skill`Saucegeyser`).repeat().submit();
   }
 }
 
 // src/actions/pickaxes.ts
-var import_kolmafia11 = require("kolmafia");
+var import_kolmafia12 = require("kolmafia");
 var PRICE_JUMP = 1e5;
 var PICKAXE = $item`Crimbonium pickaxe`;
 function buyPickaxes(amount) {
   var buying = planPickaxes(amount, readShop());
   printPlan(buying);
   var meatNeeded = sum(buying, meatToSpend);
-  if (meatNeeded > (0, import_kolmafia11.myMeat)()) {
-    (0, import_kolmafia11.printHtml)(
-      `<font color="red">This needs ${commas(meatNeeded)} meat but you have ${commas((0, import_kolmafia11.myMeat)())} meat</font>`
+  if (meatNeeded > (0, import_kolmafia12.myMeat)()) {
+    (0, import_kolmafia12.printHtml)(
+      `<font color="red">This needs ${commas(meatNeeded)} meat but you have ${commas((0, import_kolmafia12.myMeat)())} meat</font>`
     );
   }
   if (args.sim) {
-    (0, import_kolmafia11.printHtml)(
+    (0, import_kolmafia12.printHtml)(
       'If this plan sounds good to you, run the command again with "!sim".'
     );
     return;
   }
-  if (meatNeeded > (0, import_kolmafia11.myMeat)() && !args.force) {
-    (0, import_kolmafia11.abort)(`Not enough meat to afford this, Use "force" if you know best.`);
+  if (meatNeeded > (0, import_kolmafia12.myMeat)() && !args.force) {
+    (0, import_kolmafia12.abort)(`Not enough meat to afford this, Use "force" if you know best.`);
   }
-  var oldPants = (0, import_kolmafia11.equippedItem)($slot`pants`);
+  var oldPants = (0, import_kolmafia12.equippedItem)($slot`pants`);
   try {
     for (var _i = 0, _buying = buying; _i < _buying.length; _i++) {
       var pickaxe = _buying[_i];
       buyPickaxe(pickaxe);
     }
   } finally {
-    if ((0, import_kolmafia11.equippedItem)($slot`pants`) !== oldPants) {
-      (0, import_kolmafia11.equip)($slot`pants`, oldPants);
+    if ((0, import_kolmafia12.equippedItem)($slot`pants`) !== oldPants) {
+      (0, import_kolmafia12.equip)($slot`pants`, oldPants);
     }
   }
-  (0, import_kolmafia11.printHtml)(`<font color="blue">Bought ${buying.length} ${PICKAXE}</font>`);
+  (0, import_kolmafia12.printHtml)(`<font color="blue">Bought ${buying.length} ${PICKAXE}</font>`);
 }
 function planPickaxes(amount, shop) {
-  var hasFiveFinger = (0, import_kolmafia11.haveSkill)($skill`Five Finger Discount`);
+  var hasFiveFinger = (0, import_kolmafia12.haveSkill)($skill`Five Finger Discount`);
   var hasBlackDay = have($effect`Black Day`);
   var bothPants = $items`designer sweatpants, Travoltan trousers`;
-  var wornPants = bothPants.find((pants) => (0, import_kolmafia11.haveEquipped)(pants));
-  var pantsToUse = wornPants ?? bothPants.find((pants) => (0, import_kolmafia11.itemAmount)(pants) > 0 && (0, import_kolmafia11.canEquip)(pants));
+  var wornPants = bothPants.find((pants) => (0, import_kolmafia12.haveEquipped)(pants));
+  var pantsToUse = wornPants ?? bothPants.find((pants) => (0, import_kolmafia12.itemAmount)(pants) > 0 && (0, import_kolmafia12.canEquip)(pants));
   var knownPercent = (hasFiveFinger ? 5 : 0) + (wornPants ? 5 : 0) + (hasBlackDay ? 10 : 0);
   var hasSleazeJelly = shop.activeDiscount - knownPercent >= 10;
   var pickaxes = [];
@@ -4595,7 +4753,7 @@ function planPickaxes(amount, shop) {
       shouldEquipPants: i === 0 && pantsToUse !== void 0 && wornPants === void 0
     });
   }
-  var price = Math.max((0, import_kolmafia11.mallPrice)($item`post-holiday sale coupon`), 0);
+  var price = Math.max((0, import_kolmafia12.mallPrice)($item`post-holiday sale coupon`), 0);
   var options = [];
   for (var _i2 = 0, _figureOutHowToAcquir = figureOutHowToAcquire(
     $item`post-holiday sale coupon`,
@@ -4664,17 +4822,17 @@ function chooseDiscounts(pickaxes, options, active) {
   return chosen;
 }
 function jellyOptions(amount) {
-  var jellyPrice = Math.max((0, import_kolmafia11.mallPrice)($item`sleaze jelly`), 0);
-  var toastPrice = Math.max((0, import_kolmafia11.mallPrice)($item`toast with sleaze jelly`), 0);
-  var filterPrice = Math.max((0, import_kolmafia11.mallPrice)($item`mojo filter`), 0);
+  var jellyPrice = Math.max((0, import_kolmafia12.mallPrice)($item`sleaze jelly`), 0);
+  var toastPrice = Math.max((0, import_kolmafia12.mallPrice)($item`toast with sleaze jelly`), 0);
+  var filterPrice = Math.max((0, import_kolmafia12.mallPrice)($item`mojo filter`), 0);
   var spleenValue = Math.round(get("valueOfAdventure") / 8);
   var fullnessValue = Math.round(get("valueOfAdventure") / 3);
-  var availableSpleen = (0, import_kolmafia11.spleenLimit)() - (0, import_kolmafia11.mySpleenUse)();
+  var availableSpleen = (0, import_kolmafia12.spleenLimit)() - (0, import_kolmafia12.mySpleenUse)();
   var jellySources = figureOutHowToAcquire(
     $item`sleaze jelly`,
     Math.min(amount, args.spleen)
   );
-  var filterSources = (0, import_kolmafia11.spleenLimit)() > 0 ? figureOutHowToAcquire(
+  var filterSources = (0, import_kolmafia12.spleenLimit)() > 0 ? figureOutHowToAcquire(
     $item`mojo filter`,
     Math.max(3 - get("currentMojoFilters"), 0)
   ) : [];
@@ -4702,7 +4860,7 @@ function jellyOptions(amount) {
     };
     options.push(jelly);
   }
-  var availableFullness = Math.min(args.food, (0, import_kolmafia11.fullnessLimit)() - (0, import_kolmafia11.myFullness)());
+  var availableFullness = Math.min(args.food, (0, import_kolmafia12.fullnessLimit)() - (0, import_kolmafia12.myFullness)());
   var toastAmount = Math.min(
     amount,
     Math.floor(availableFullness / $item`toast with sleaze jelly`.fullness)
@@ -4723,9 +4881,9 @@ function jellyOptions(amount) {
   return options.sort((a, b) => a.totalCost - b.totalCost);
 }
 function figureOutHowToAcquire(item, amount) {
-  var inventory = (0, import_kolmafia11.itemAmount)(item);
-  var closet = (0, import_kolmafia11.closetAmount)(item);
-  var useMall = (0, import_kolmafia11.mallPrice)(item) > 0;
+  var inventory = (0, import_kolmafia12.itemAmount)(item);
+  var closet = (0, import_kolmafia12.closetAmount)(item);
+  var useMall = (0, import_kolmafia12.mallPrice)(item) > 0;
   var sources = [];
   for (var i = 0; i < amount; i++) {
     if (i < inventory) {
@@ -4740,7 +4898,7 @@ function figureOutHowToAcquire(item, amount) {
 }
 function buyPickaxe(pickaxe) {
   if (pickaxe.shouldEquipPants && pickaxe.designerSweatpants) {
-    (0, import_kolmafia11.equip)($slot`pants`, pickaxe.designerSweatpants);
+    (0, import_kolmafia12.equip)($slot`pants`, pickaxe.designerSweatpants);
   }
   for (var _i5 = 0, _arr = [pickaxe.coupon, pickaxe.jelly]; _i5 < _arr.length; _i5++) {
     var discount = _arr[_i5];
@@ -4752,45 +4910,45 @@ function buyPickaxe(pickaxe) {
   }
   var shop = readShop();
   if (shop.currentPrice > pickaxe.discountedPrice) {
-    (0, import_kolmafia11.abort)(
+    (0, import_kolmafia12.abort)(
       `Expected to pay ${commas(pickaxe.discountedPrice)} meat for ${PICKAXE}, but shop wants ${commas(shop.currentPrice)} meat`
     );
   }
-  var pickaxesBefore = (0, import_kolmafia11.itemAmount)(PICKAXE);
-  (0, import_kolmafia11.visitUrl)(
-    `shop.php?whichshop=unclep&action=buyitem&quantity=1&whichrow=1761&pwd=${(0, import_kolmafia11.myHash)()}`
+  var pickaxesBefore = (0, import_kolmafia12.itemAmount)(PICKAXE);
+  (0, import_kolmafia12.visitUrl)(
+    `shop.php?whichshop=unclep&action=buyitem&quantity=1&whichrow=1761&pwd=${(0, import_kolmafia12.myHash)()}`
   );
-  if ((0, import_kolmafia11.itemAmount)(PICKAXE) <= pickaxesBefore) {
-    (0, import_kolmafia11.abort)(`Failed to buy a ${PICKAXE} from Uncle P`);
+  if ((0, import_kolmafia12.itemAmount)(PICKAXE) <= pickaxesBefore) {
+    (0, import_kolmafia12.abort)(`Failed to buy a ${PICKAXE} from Uncle P`);
   }
 }
 function useDiscount(discount, maxOverpay) {
   if (discount.source === "alreadyActive") {
     return;
   }
-  if (discount.mojoFilter && (0, import_kolmafia11.mySpleenUse)() > 0) {
+  if (discount.mojoFilter && (0, import_kolmafia12.mySpleenUse)() > 0) {
     getItem2(
       $item`mojo filter`,
       discount.mojoFilter.source,
       discount.mojoFilter.mallPrice + maxOverpay
     );
-    (0, import_kolmafia11.use)(1, $item`mojo filter`);
+    (0, import_kolmafia12.use)(1, $item`mojo filter`);
   }
   getItem2(discount.item, discount.source, discount.mallPrice + maxOverpay);
   if (discount.action === "use") {
-    (0, import_kolmafia11.use)(1, discount.item);
+    (0, import_kolmafia12.use)(1, discount.item);
   } else if (discount.action === "chew") {
-    (0, import_kolmafia11.chew)(1, discount.item);
+    (0, import_kolmafia12.chew)(1, discount.item);
   } else {
-    (0, import_kolmafia11.eat)(1, discount.item);
+    (0, import_kolmafia12.eat)(1, discount.item);
   }
 }
 function getItem2(item, source, maxPrice) {
   if (source === "closet") {
-    (0, import_kolmafia11.takeCloset)(1, item);
+    (0, import_kolmafia12.takeCloset)(1, item);
   }
-  if (source === "mall" && !(0, import_kolmafia11.buy)(item, 1, Math.floor(maxPrice)) || (0, import_kolmafia11.itemAmount)(item) < 1) {
-    (0, import_kolmafia11.abort)(`Couldn't buy a ${item} for ${commas(maxPrice)} meat or less`);
+  if (source === "mall" && !(0, import_kolmafia12.buy)(item, 1, Math.floor(maxPrice)) || (0, import_kolmafia12.itemAmount)(item) < 1) {
+    (0, import_kolmafia12.abort)(`Couldn't buy a ${item} for ${commas(maxPrice)} meat or less`);
   }
 }
 function printPlan(buying) {
@@ -4812,7 +4970,7 @@ function printPlan(buying) {
         discounts.push(discountText(discount));
       }
     }
-    (0, import_kolmafia11.printHtml)(
+    (0, import_kolmafia12.printHtml)(
       `<b>#${i + 1}</b> <font color="blue">${commas(pickaxe.fullPrice)} &rarr; ${commas(pickaxe.discountedPrice)}</font> ${discounts.join(", ")}`
     );
   }
@@ -4820,7 +4978,7 @@ function printPlan(buying) {
   var shopMeat = sum(buying, (pickaxe2) => pickaxe2.discountedPrice);
   var extraCost = sum(buying, totalCost) - shopMeat;
   var saved = fullMeat - shopMeat - extraCost;
-  (0, import_kolmafia11.printHtml)(
+  (0, import_kolmafia12.printHtml)(
     `Buying <b>${buying.length}</b> pickaxes for <font color="blue">${commas(shopMeat)} meat</font> instead of <font color="blue">${commas(fullMeat)} meat</font>. Discounts (including rough organ value) costs <font color="blue">${commas(extraCost)} meat</font>, saving <font color="blue">${commas(saved)} meat</font> overall.`
   );
 }
@@ -4869,11 +5027,11 @@ function meatToSpend(pickaxe) {
   return meat;
 }
 function readShop() {
-  var page = (0, import_kolmafia11.visitUrl)("shop.php?whichshop=unclep");
+  var page = (0, import_kolmafia12.visitUrl)("shop.php?whichshop=unclep");
   var pick = page.match(/Crimbonium pickaxe<\/b>[\s\S]*?<b>([\d,]+)<\/b>/);
   var villa = page.match(/'Villa' document<\/b>[\s\S]*?<b>([\d,]+)<\/b>/);
   if (pick === null || villa === null) {
-    (0, import_kolmafia11.abort)(`Couldn't read the pickaxe price from Uncle P's Antiques`);
+    (0, import_kolmafia12.abort)(`Couldn't read the pickaxe price from Uncle P's Antiques`);
   }
   var nextPrice = parseInt(pick[1].replaceAll(",", ""));
   var villaPrice = parseInt(villa[1].replaceAll(",", ""));
@@ -4896,14 +5054,14 @@ function commas(number) {
 }
 
 // src/actions/poi.ts
-var import_kolmafia13 = require("kolmafia");
+var import_kolmafia14 = require("kolmafia");
 
 // src/actions/resistance.ts
-var import_kolmafia12 = require("kolmafia");
-function _createForOfIteratorHelper7(r, t) {
+var import_kolmafia13 = require("kolmafia");
+function _createForOfIteratorHelper8(r, t) {
   var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray9(r)) || t && r && "number" == typeof r.length) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray10(r)) || t && r && "number" == typeof r.length) {
       e && (r = e);
       var _n = 0, F = function F2() {
       };
@@ -4934,14 +5092,14 @@ function _createForOfIteratorHelper7(r, t) {
     }
   } };
 }
-function _unsupportedIterableToArray9(r, a) {
+function _unsupportedIterableToArray10(r, a) {
   if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray9(r, a);
+    if ("string" == typeof r) return _arrayLikeToArray10(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray9(r, a) : void 0;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray10(r, a) : void 0;
   }
 }
-function _arrayLikeToArray9(r, a) {
+function _arrayLikeToArray10(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -4979,11 +5137,11 @@ function wear(expr, element, target) {
   }
   maximizeCached([expr]);
   if (resistance(element) < target) {
-    (0, import_kolmafia12.maximize)(expr, 0, 0, -1, "equip");
+    (0, import_kolmafia13.maximize)(expr, 0, 0, -1, "equip");
   }
 }
 function resistance(element) {
-  return (0, import_kolmafia12.numericModifier)(`${element} Resistance`);
+  return (0, import_kolmafia13.numericModifier)(`${element} Resistance`);
 }
 var ResistancePlanner = /* @__PURE__ */ (function() {
   function ResistancePlanner2() {
@@ -5021,7 +5179,7 @@ var ResistancePlanner = /* @__PURE__ */ (function() {
     }
     return resistance(element) >= needed;
   } }, { key: "readAllRes", value: function readAllRes() {
-    var _iterator = _createForOfIteratorHelper7(
+    var _iterator = _createForOfIteratorHelper8(
       ELEMENTS.filter((s) => s)
     ), _step;
     try {
@@ -5038,15 +5196,15 @@ var ResistancePlanner = /* @__PURE__ */ (function() {
 })();
 function castableResist(element) {
   return RESIST_BUFFS.filter(
-    (effect) => !have(effect) && have((0, import_kolmafia12.toSkill)(effect))
+    (effect) => !have(effect) && have((0, import_kolmafia13.toSkill)(effect))
   ).reduce(
-    (total, effect) => total + Math.max(0, (0, import_kolmafia12.numericModifier)(effect, `${element} Resistance`)),
+    (total, effect) => total + Math.max(0, (0, import_kolmafia13.numericModifier)(effect, `${element} Resistance`)),
     0
   );
 }
 function specialize(element, needed) {
   wear(`${element} Resistance, ${MAXIMIZE_SWITCHES}`, element, needed);
-  var _iterator2 = _createForOfIteratorHelper7(
+  var _iterator2 = _createForOfIteratorHelper8(
     RESIST_BUFFS
   ), _step2;
   try {
@@ -5055,20 +5213,20 @@ function specialize(element, needed) {
       if (resistance(element) >= needed) {
         break;
       }
-      if (have(effect) || !have((0, import_kolmafia12.toSkill)(effect)) || (0, import_kolmafia12.numericModifier)(effect, `${element} Resistance`) <= 0 || (0, import_kolmafia12.mpCost)((0, import_kolmafia12.toSkill)(effect)) >= (0, import_kolmafia12.myMp)()) {
+      if (have(effect) || !have((0, import_kolmafia13.toSkill)(effect)) || (0, import_kolmafia13.numericModifier)(effect, `${element} Resistance`) <= 0 || (0, import_kolmafia13.mpCost)((0, import_kolmafia13.toSkill)(effect)) >= (0, import_kolmafia13.myMp)()) {
         continue;
       }
       if (effect === $effect`Scariersauce`) {
         if (!have($item`velour viscometer`)) continue;
-        if ((0, import_kolmafia12.equippedAmount)($item`velour viscometer`) === 0) {
-          var oldEquip = (0, import_kolmafia12.equippedItem)($slot`acc1`);
-          (0, import_kolmafia12.equip)($slot`acc1`, $item`velour viscometer`);
-          (0, import_kolmafia12.useSkill)((0, import_kolmafia12.toSkill)(effect));
-          (0, import_kolmafia12.equip)($slot`acc1`, oldEquip);
+        if ((0, import_kolmafia13.equippedAmount)($item`velour viscometer`) === 0) {
+          var oldEquip = (0, import_kolmafia13.equippedItem)($slot`acc1`);
+          (0, import_kolmafia13.equip)($slot`acc1`, $item`velour viscometer`);
+          (0, import_kolmafia13.useSkill)((0, import_kolmafia13.toSkill)(effect));
+          (0, import_kolmafia13.equip)($slot`acc1`, oldEquip);
           continue;
         }
       }
-      (0, import_kolmafia12.useSkill)((0, import_kolmafia12.toSkill)(effect));
+      (0, import_kolmafia13.useSkill)((0, import_kolmafia13.toSkill)(effect));
     }
   } catch (err) {
     _iterator2.e(err);
@@ -5080,7 +5238,7 @@ function specialize(element, needed) {
 
 // src/actions/poi.ts
 function _slicedToArray4(r, e) {
-  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray10(r, e) || _nonIterableRest4();
+  return _iterableToArrayLimit4(r, e) || _unsupportedIterableToArray11(r, e) || _nonIterableRest4();
 }
 function _nonIterableRest4() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
@@ -5104,454 +5262,6 @@ function _iterableToArrayLimit4(r, l) {
         if (f) throw n;
       }
     }
-    return o;
-  }
-}
-function _createForOfIteratorHelper8(r, t) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!e) {
-    if (Array.isArray(r) || (e = _unsupportedIterableToArray10(r)) || t && r && "number" == typeof r.length) {
-      e && (r = e);
-      var _n = 0, F = function F2() {
-      };
-      return { s: F, n: function n() {
-        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
-      }, e: function e2(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, i = false;
-  return { s: function s() {
-    e = e.call(r);
-  }, n: function n() {
-    var r2 = e.next();
-    return a = r2.done, r2;
-  }, e: function e2(r2) {
-    i = true, o = r2;
-  }, f: function f() {
-    try {
-      if (!a) {
-        var r2 = e.return;
-        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
-      }
-    } finally {
-      if (i) throw o;
-    }
-  } };
-}
-function _toConsumableArray7(r) {
-  var a = _iterableToArray7(r);
-  return a === r ? _arrayLikeToArray10(r) : a || _unsupportedIterableToArray10(r) || _nonIterableSpread7();
-}
-function _nonIterableSpread7() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _unsupportedIterableToArray10(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray10(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray10(r, a) : void 0;
-  }
-}
-function _iterableToArray7(r) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-  if (null != e) {
-    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
-    return o;
-  }
-}
-function _arrayLikeToArray10(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var GEM_PICKS = $items`7-Foot Dwarven mattock, Merkin digpick, Dwarvish War Mattock`;
-function visitPois(labyrinth, targets) {
-  labyrinth.loadPileResist();
-  var wanted = resolveTargets(labyrinth, targets);
-  if (!wanted) {
-    return;
-  }
-  var rooms = labyrinth.sortedRooms(
-    _toConsumableArray7(labyrinth.rooms.values()).filter(
-      (room2) => wanted.includes(labyrinth.poiName(room2)) && !labyrinth.isUsed(room2) && !labyrinth.isLocked(room2) && matchesElementArg(room2)
-    )
-  );
-  if (rooms.some((room2) => room2.poiType === GEM_VEIN) && !equipGemVeinTool()) {
-    return;
-  }
-  var planner = new ResistancePlanner();
-  if (rooms.some((room2) => room2.poiType === PILE_OF_GEMS)) {
-    planner.wearAllRes();
-  }
-  var hasDemons = rooms.some((room2) => room2.poiType === SOBER_DEMON);
-  if (hasDemons) {
-    labyrinth.loadDemonDrinks();
-  }
-  var remainingDemons = [];
-  var skippedPiles = [];
-  try {
-    var _iterator = _createForOfIteratorHelper8(
-      rooms
-    ), _step;
-    try {
-      var _loop = function _loop2() {
-        var room2 = _step.value;
-        if ((0, import_kolmafia13.myAdventures)() <= 0) {
-          (0, import_kolmafia13.print)(`Not continuing, you're out of adventures.`, "red");
-          return { v: void 0 };
-        }
-        if (reachedTurnLimit()) {
-          (0, import_kolmafia13.print)(`Reached turn limit of ${args.turns}`, "blue");
-          return { v: void 0 };
-        }
-        if (room2.poiType === SOBER_DEMON) {
-          var drink = labyrinth.demonDrinks.get(room2.pos);
-          if (drink !== void 0 && !shouldFeedItem((0, import_kolmafia13.descToItem)(drink))) {
-            remainingDemons.push(room2);
-          } else if (!visitPoi(labyrinth, room2)) {
-            remainingDemons.push(room2);
-          }
-          return 0;
-        }
-        if (room2.poiType === GEM_VEIN && !equipGemVeinTool()) {
-          return { v: void 0 };
-        }
-        var needsVisit = () => room2.poiType !== PILE_OF_GEMS || !labyrinth.pileResist.has(room2.pos);
-        if (needsVisit()) {
-          visitPoi(labyrinth, room2);
-          if (needsVisit()) {
-            return 0;
-          }
-        }
-        var needed = labyrinth.minResist(room2);
-        if (resistance(room2.element) < needed && planner.mightReach(room2.element, needed)) {
-          (0, import_kolmafia13.printHtml)(
-            `<font color="gray"><font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos} needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}, ${args.nomaximize ? "trying buffs" : "switching outfits"}...</font>`
-          );
-        }
-        if (!planner.reach(room2.element, needed)) {
-          skippedPiles.push(
-            `<font color="gray">Skipping <font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos}, needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}</font>`
-          );
-          return 0;
-        }
-        visitPoi(labyrinth, room2);
-      }, _ret;
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        _ret = _loop();
-        if (_ret === 0) continue;
-        if (_ret) return _ret.v;
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-    if (args.buy) {
-      for (var _i = 0, _buyDrinks = buyDrinks(labyrinth, remainingDemons); _i < _buyDrinks.length; _i++) {
-        var room = _buyDrinks[_i];
-        if ((0, import_kolmafia13.myAdventures)() <= 0) {
-          (0, import_kolmafia13.print)(`Not continuing, you're out of adventures.`, "red");
-          return;
-        }
-        if (reachedTurnLimit()) {
-          (0, import_kolmafia13.print)(`Reached turn limit of ${args.turns}`, "blue");
-          return;
-        }
-        if (visitPoi(labyrinth, room)) {
-          remainingDemons.splice(remainingDemons.indexOf(room), 1);
-        }
-      }
-    }
-    var remaining = skippedPiles.length + remainingDemons.length;
-    (0, import_kolmafia13.printHtml)(
-      `<font color="blue">Done${remaining > 0 ? `, you have ${remaining} remaining.` : ", nothing to do."}</font>`
-    );
-  } finally {
-    if (skippedPiles.length > 10) {
-      skippedPiles.splice(
-        5,
-        skippedPiles.length - 10,
-        `<font color="gray">(${skippedPiles.length - 10} piles skipped...)</font>`
-      );
-    }
-    for (var _i2 = 0, _skippedPiles = skippedPiles; _i2 < _skippedPiles.length; _i2++) {
-      var line = _skippedPiles[_i2];
-      (0, import_kolmafia13.printHtml)(line);
-    }
-    printWantedDrinks(labyrinth, remainingDemons);
-    if (args.nofetch) {
-      labyrinth.savePileResist();
-      if (hasDemons) {
-        labyrinth.saveDemonDrinks();
-      }
-    }
-  }
-}
-function equipGemVeinTool() {
-  if (args.nopick || GEM_PICKS.includes((0, import_kolmafia13.equippedItem)($slot`weapon`))) {
-    return true;
-  }
-  var tool = GEM_PICKS.find((tool2) => have(tool2) && (0, import_kolmafia13.canEquip)(tool2));
-  if (tool !== void 0 && (0, import_kolmafia13.equip)($slot`weapon`, tool)) {
-    return true;
-  }
-  (0, import_kolmafia13.print)(
-    `For optimal reasons, a 'Gem Vein' needs one of ${GEM_PICKS.join(", ")} in your weapon slot, but we couldn't equip one. Use 'nopick' to go ahead anyways.`,
-    "red"
-  );
-  return false;
-}
-function printWantedDrinks(labyrinth, demons) {
-  var wanted = /* @__PURE__ */ new Map();
-  var _iterator2 = _createForOfIteratorHelper8(
-    demons
-  ), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      var room = _step2.value;
-      var descid = labyrinth.demonDrinks.get(room.pos);
-      if (descid !== void 0) {
-        wanted.set(descid, (wanted.get(descid) ?? 0) + 1);
-      }
-    }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
-  }
-  var drinks = _toConsumableArray7(wanted).map((_ref) => {
-    var _ref2 = _slicedToArray4(_ref, 2), descid2 = _ref2[0], count2 = _ref2[1];
-    return { item: (0, import_kolmafia13.descToItem)(descid2), count: count2 };
-  }).sort((a, b) => (0, import_kolmafia13.historicalPrice)(a.item) - (0, import_kolmafia13.historicalPrice)(b.item)).slice(0, 10);
-  if (drinks.length === 0) {
-    return;
-  }
-  (0, import_kolmafia13.print)(`Cheapest drinks the remaining demons want:`, "blue");
-  var _iterator3 = _createForOfIteratorHelper8(
-    drinks
-  ), _step3;
-  try {
-    for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-      var _step3$value = _step3.value, item = _step3$value.item, count = _step3$value.count;
-      (0, import_kolmafia13.print)(`${count}x ${item} (${(0, import_kolmafia13.historicalPrice)(item)} meat each)`, "gray");
-    }
-  } catch (err) {
-    _iterator3.e(err);
-  } finally {
-    _iterator3.f();
-  }
-}
-function buyDrinks(labyrinth, demons) {
-  var demonPrice = (room) => (0, import_kolmafia13.historicalPrice)((0, import_kolmafia13.descToItem)(labyrinth.demonDrinks.get(room.pos)));
-  var planned = demons.filter(
-    (room) => labyrinth.demonDrinks.has(room.pos) && demonPrice(room) <= args.demonprice
-  ).sort((a, b) => demonPrice(a) - demonPrice(b)).slice(0, Math.max(0, turnsLeft()));
-  var drinks = planned.map((room) => labyrinth.demonDrinks.get(room.pos));
-  var _iterator4 = _createForOfIteratorHelper8(
-    new Set(drinks)
-  ), _step4;
-  try {
-    var _loop2 = function _loop22() {
-      var descid = _step4.value;
-      var item = (0, import_kolmafia13.descToItem)(descid);
-      var missing = drinks.filter((drink) => drink === descid).length - (0, import_kolmafia13.itemAmount)(item);
-      if (missing > 0) {
-        (0, import_kolmafia13.buy)(item, missing, args.demonprice);
-      }
-    };
-    for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-      _loop2();
-    }
-  } catch (err) {
-    _iterator4.e(err);
-  } finally {
-    _iterator4.f();
-  }
-  return planned;
-}
-function resolveTargets(labyrinth, targets) {
-  var poiNames = _toConsumableArray7(
-    new Set(
-      _toConsumableArray7(labyrinth.rooms.values()).filter((room) => room.poiType !== GUARD_TOWER).map((room) => labyrinth.poiName(room))
-    )
-  ).filter((poi) => poi !== "");
-  var wanted = [];
-  var _iterator5 = _createForOfIteratorHelper8(
-    targets
-  ), _step5;
-  try {
-    var _loop3 = function _loop32() {
-      var target = _step5.value;
-      var search = ` ${target.toLowerCase().trim()} `;
-      var matches = poiNames.filter(
-        (poi) => ` ${poi.toLowerCase()} `.includes(search)
-      );
-      if (matches.length === 1) {
-        wanted.push(matches[0]);
-        return 1;
-      }
-      if (matches.length === 0) {
-        (0, import_kolmafia13.print)(`Don't know the POI: ${target}`, "red");
-      } else {
-        (0, import_kolmafia13.print)(`'${target}' matches too many POIs: ${matches.join(", ")}`, "red");
-      }
-    };
-    for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-      if (_loop3()) continue;
-    }
-  } catch (err) {
-    _iterator5.e(err);
-  } finally {
-    _iterator5.f();
-  }
-  if (wanted.length === targets.length) {
-    return wanted;
-  }
-  (0, import_kolmafia13.printHtml)(
-    `<font color="purple">Valid POIs are: ${poiNames.sort().map(
-      (s, ind) => `<font color="${ind % 2 === 0 ? "darkgreen" : "lightgreen"}">${s}</font>`
-    ).join(", ")}</font>`
-  );
-  return void 0;
-}
-function matchesElementArg(room) {
-  return args.element === void 0 || room.element === (args.element === "none" ? "" : args.element);
-}
-function visitPoi(labyrinth, room) {
-  var retried = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
-  var page = (0, import_kolmafia13.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
-  var used = false;
-  if ((0, import_kolmafia13.handlingChoice)()) {
-    if (labyrinth.poiName(room) !== "A Sober Demon" || shouldFeedDemon(labyrinth, page, room)) {
-      if (!(0, import_kolmafia13.handlingChoice)()) {
-        (0, import_kolmafia13.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
-      }
-      (0, import_kolmafia13.runChoice)(1);
-      used = true;
-    }
-  } else {
-    var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
-    if (requires) {
-      var firstFailure = !labyrinth.pileResist.has(room.pos);
-      labyrinth.pileResist.set(room.pos, parseInt(requires[2]));
-      if (firstFailure) {
-        (0, import_kolmafia13.visitUrl)("crimbo26.php?action=leave", false);
-        return false;
-      }
-    } else if ((0, import_kolmafia13.myAdventures)() > 0 && !retried) {
-      return visitPoi(labyrinth, room, true);
-    }
-    (0, import_kolmafia13.printHtml)(
-      highlightResistances(describeNoChoice(labyrinth, room, requires))
-    );
-  }
-  (0, import_kolmafia13.visitUrl)("crimbo26.php?action=leave", false);
-  return used;
-}
-function describeNoChoice(labyrinth, room, requires) {
-  var name = labyrinth.poiName(room).replace(/^(A|An|The) /, "");
-  if (requires) {
-    return `The <font color="${ELEMENT_COLORS[room.element]}">${name}</font> at ${room.pos} ${requires[1]}`;
-  }
-  if ((0, import_kolmafia13.myAdventures)() <= 0) {
-    return `${name} has no choice at ${room.pos}, <font color="red">NOTE: You're out of adventures.</font>`;
-  }
-  return `No choice at ${room.pos}? You likely failed a ${room.element} resistance test.`;
-}
-function highlightResistances(text) {
-  var _loop4 = function _loop42() {
-    var _Object$entries$_i = _slicedToArray4(_Object$entries[_i3], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
-    text = text.replace(
-      new RegExp(`(\\d+ )?${element} resistance`, "g"),
-      (match) => `<font color="${color}">${match}</font> (You have ${(0, import_kolmafia13.numericModifier)(`${element} Resistance`)})`
-    );
-  };
-  for (var _i3 = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i3 < _Object$entries.length; _i3++) {
-    _loop4();
-  }
-  return text;
-}
-function shouldFeedDemon(labyrinth, page, room) {
-  var match = page.match(/descitem\((\d+)\)/);
-  if (!match) {
-    (0, import_kolmafia13.print)(`Couldn't figure out what the demon at ${room.pos} wants`, "red");
-    return false;
-  }
-  labyrinth.demonDrinks.set(room.pos, match[1]);
-  return shouldFeedItem((0, import_kolmafia13.descToItem)(match[1]));
-}
-function shouldFeedItem(item) {
-  if (import_kolmafia13.sessionStorage.getItem("checkedMall") !== "true") {
-    import_kolmafia13.sessionStorage.setItem("checkedMall", "true");
-    (0, import_kolmafia13.cliExecute)("mallcheck");
-    var totalAge = () => import_kolmafia13.Item.all().filter((i) => i.tradeable).slice(0, 50).map((i) => Math.min(2, (0, import_kolmafia13.historicalAge)(i))).reduce((l, r) => l + r, 0);
-    if (totalAge() > 25) {
-      (0, import_kolmafia13.mallPrices)("allitems");
-    }
-  }
-  if ((0, import_kolmafia13.historicalPrice)(item) > args.demonprice) {
-    (0, import_kolmafia13.print)(
-      `Demon wants ${item} but that's ${(0, import_kolmafia13.historicalPrice)(item)} meat, skipping`,
-      "gray"
-    );
-    return false;
-  }
-  if ((0, import_kolmafia13.itemAmount)(item) === 0) {
-    if (!args.buy) {
-      (0, import_kolmafia13.print)(`Demon wants ${item} but you don't have any, skipping...`, "gray");
-    }
-    return false;
-  }
-  return true;
-}
-
-// src/gamedata/labyrinth.ts
-var import_kolmafia14 = require("kolmafia");
-function _slicedToArray5(r, e) {
-  return _iterableToArrayLimit5(r, e) || _unsupportedIterableToArray11(r, e) || _nonIterableRest5();
-}
-function _nonIterableRest5() {
-  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArrayLimit5(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
-  if (null != t) {
-    var e, n, i, a, o = [], u = true, f = false;
-    try {
-      if (i = (t = t.call(r)).next, 0 === l) {
-        if (Object(t) !== t) return;
-        u = false;
-      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
-    } catch (r2) {
-      f = true, n = r2;
-    } finally {
-      try {
-        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
-      } finally {
-        if (f) throw n;
-      }
-    }
-    return o;
-  }
-}
-function _toConsumableArray8(r) {
-  var a = _iterableToArray8(r);
-  return a === r ? _arrayLikeToArray11(r) : a || _unsupportedIterableToArray11(r) || _nonIterableSpread8();
-}
-function _nonIterableSpread8() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-function _iterableToArray8(r) {
-  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-  if (null != e) {
-    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
     return o;
   }
 }
@@ -5589,6 +5299,13 @@ function _createForOfIteratorHelper9(r, t) {
     }
   } };
 }
+function _toConsumableArray8(r) {
+  var a = _iterableToArray8(r);
+  return a === r ? _arrayLikeToArray11(r) : a || _unsupportedIterableToArray11(r) || _nonIterableSpread8();
+}
+function _nonIterableSpread8() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
 function _unsupportedIterableToArray11(r, a) {
   if (r) {
     if ("string" == typeof r) return _arrayLikeToArray11(r, a);
@@ -5596,7 +5313,448 @@ function _unsupportedIterableToArray11(r, a) {
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray11(r, a) : void 0;
   }
 }
+function _iterableToArray8(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
 function _arrayLikeToArray11(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+var GEM_PICKS = $items`7-Foot Dwarven mattock, Merkin digpick, Dwarvish War Mattock`;
+function visitPois(labyrinth, targets) {
+  labyrinth.loadPileResist();
+  var wanted = resolveTargets(labyrinth, targets);
+  if (!wanted) {
+    return;
+  }
+  var rooms = labyrinth.sortedRooms(
+    _toConsumableArray8(labyrinth.rooms.values()).filter(
+      (room2) => wanted.includes(labyrinth.poiName(room2)) && !labyrinth.isUsed(room2) && !labyrinth.isLocked(room2) && matchesElementArg(room2)
+    )
+  );
+  if (rooms.some((room2) => room2.poiType === GEM_VEIN) && !equipGemVeinTool()) {
+    return;
+  }
+  var planner = new ResistancePlanner();
+  if (rooms.some((room2) => room2.poiType === PILE_OF_GEMS)) {
+    planner.wearAllRes();
+  }
+  var hasDemons = rooms.some((room2) => room2.poiType === SOBER_DEMON);
+  if (hasDemons) {
+    labyrinth.loadDemonDrinks();
+  }
+  var remainingDemons = [];
+  var skippedPiles = [];
+  try {
+    var _iterator = _createForOfIteratorHelper9(
+      rooms
+    ), _step;
+    try {
+      var _loop = function _loop2() {
+        var room2 = _step.value;
+        if ((0, import_kolmafia14.myAdventures)() <= 0) {
+          (0, import_kolmafia14.print)(`Not continuing, you're out of adventures.`, "red");
+          return { v: void 0 };
+        }
+        if (reachedTurnLimit()) {
+          (0, import_kolmafia14.print)(`Reached turn limit of ${args.turns}`, "blue");
+          return { v: void 0 };
+        }
+        if (room2.poiType === SOBER_DEMON) {
+          var drink = labyrinth.demonDrinks.get(room2.pos);
+          if (drink !== void 0 && !shouldFeedItem((0, import_kolmafia14.descToItem)(drink))) {
+            remainingDemons.push(room2);
+          } else if (!visitPoi(labyrinth, room2)) {
+            remainingDemons.push(room2);
+          }
+          return 0;
+        }
+        if (room2.poiType === GEM_VEIN && !equipGemVeinTool()) {
+          return { v: void 0 };
+        }
+        var needsVisit = () => room2.poiType !== PILE_OF_GEMS || !labyrinth.pileResist.has(room2.pos);
+        if (needsVisit()) {
+          visitPoi(labyrinth, room2);
+          if (needsVisit()) {
+            return 0;
+          }
+        }
+        var needed = labyrinth.minResist(room2);
+        if (resistance(room2.element) < needed && planner.mightReach(room2.element, needed)) {
+          (0, import_kolmafia14.printHtml)(
+            `<font color="gray"><font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos} needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}, ${args.nomaximize ? "trying buffs" : "switching outfits"}...</font>`
+          );
+        }
+        if (!planner.reach(room2.element, needed)) {
+          skippedPiles.push(
+            `<font color="gray">Skipping <font color="${ELEMENT_COLORS[room2.element]}">${labyrinth.poiName(room2)}</font> at ${room2.pos}, needs at least <font color="${ELEMENT_COLORS[room2.element]}">${needed} ${room2.element} resistance</font>, you have ${resistance(room2.element)}</font>`
+          );
+          return 0;
+        }
+        visitPoi(labyrinth, room2);
+      }, _ret;
+      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+        _ret = _loop();
+        if (_ret === 0) continue;
+        if (_ret) return _ret.v;
+      }
+    } catch (err) {
+      _iterator.e(err);
+    } finally {
+      _iterator.f();
+    }
+    if (args.buy) {
+      for (var _i = 0, _buyDrinks = buyDrinks(labyrinth, remainingDemons); _i < _buyDrinks.length; _i++) {
+        var room = _buyDrinks[_i];
+        if ((0, import_kolmafia14.myAdventures)() <= 0) {
+          (0, import_kolmafia14.print)(`Not continuing, you're out of adventures.`, "red");
+          return;
+        }
+        if (reachedTurnLimit()) {
+          (0, import_kolmafia14.print)(`Reached turn limit of ${args.turns}`, "blue");
+          return;
+        }
+        if (visitPoi(labyrinth, room)) {
+          remainingDemons.splice(remainingDemons.indexOf(room), 1);
+        }
+      }
+    }
+    var remaining = skippedPiles.length + remainingDemons.length;
+    (0, import_kolmafia14.printHtml)(
+      `<font color="blue">Done${remaining > 0 ? `, you have ${remaining} remaining.` : ", nothing to do."}</font>`
+    );
+  } finally {
+    if (skippedPiles.length > 10) {
+      skippedPiles.splice(
+        5,
+        skippedPiles.length - 10,
+        `<font color="gray">(${skippedPiles.length - 10} piles skipped...)</font>`
+      );
+    }
+    for (var _i2 = 0, _skippedPiles = skippedPiles; _i2 < _skippedPiles.length; _i2++) {
+      var line = _skippedPiles[_i2];
+      (0, import_kolmafia14.printHtml)(line);
+    }
+    printWantedDrinks(labyrinth, remainingDemons);
+    if (args.nofetch) {
+      labyrinth.savePileResist();
+      if (hasDemons) {
+        labyrinth.saveDemonDrinks();
+      }
+    }
+  }
+}
+function equipGemVeinTool() {
+  if (args.nopick || GEM_PICKS.includes((0, import_kolmafia14.equippedItem)($slot`weapon`))) {
+    return true;
+  }
+  var tool = GEM_PICKS.find((tool2) => have(tool2) && (0, import_kolmafia14.canEquip)(tool2));
+  if (tool !== void 0 && (0, import_kolmafia14.equip)($slot`weapon`, tool)) {
+    return true;
+  }
+  (0, import_kolmafia14.print)(
+    `For optimal reasons, a 'Gem Vein' needs one of ${GEM_PICKS.join(", ")} in your weapon slot, but we couldn't equip one. Use 'nopick' to go ahead anyways.`,
+    "red"
+  );
+  return false;
+}
+function printWantedDrinks(labyrinth, demons) {
+  var wanted = /* @__PURE__ */ new Map();
+  var _iterator2 = _createForOfIteratorHelper9(
+    demons
+  ), _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
+      var room = _step2.value;
+      var descid = labyrinth.demonDrinks.get(room.pos);
+      if (descid !== void 0) {
+        wanted.set(descid, (wanted.get(descid) ?? 0) + 1);
+      }
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
+  var drinks = _toConsumableArray8(wanted).map((_ref) => {
+    var _ref2 = _slicedToArray4(_ref, 2), descid2 = _ref2[0], count2 = _ref2[1];
+    return { item: (0, import_kolmafia14.descToItem)(descid2), count: count2 };
+  }).sort((a, b) => (0, import_kolmafia14.historicalPrice)(a.item) - (0, import_kolmafia14.historicalPrice)(b.item)).slice(0, 10);
+  if (drinks.length === 0) {
+    return;
+  }
+  (0, import_kolmafia14.print)(`Cheapest drinks the remaining demons want:`, "blue");
+  var _iterator3 = _createForOfIteratorHelper9(
+    drinks
+  ), _step3;
+  try {
+    for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
+      var _step3$value = _step3.value, item = _step3$value.item, count = _step3$value.count;
+      (0, import_kolmafia14.print)(`${count}x ${item} (${(0, import_kolmafia14.historicalPrice)(item)} meat each)`, "gray");
+    }
+  } catch (err) {
+    _iterator3.e(err);
+  } finally {
+    _iterator3.f();
+  }
+}
+function buyDrinks(labyrinth, demons) {
+  var demonPrice = (room) => (0, import_kolmafia14.historicalPrice)((0, import_kolmafia14.descToItem)(labyrinth.demonDrinks.get(room.pos)));
+  var planned = demons.filter(
+    (room) => labyrinth.demonDrinks.has(room.pos) && demonPrice(room) <= args.demonprice
+  ).sort((a, b) => demonPrice(a) - demonPrice(b)).slice(0, Math.max(0, turnsLeft()));
+  var drinks = planned.map((room) => labyrinth.demonDrinks.get(room.pos));
+  var _iterator4 = _createForOfIteratorHelper9(
+    new Set(drinks)
+  ), _step4;
+  try {
+    var _loop2 = function _loop22() {
+      var descid = _step4.value;
+      var item = (0, import_kolmafia14.descToItem)(descid);
+      var missing = drinks.filter((drink) => drink === descid).length - (0, import_kolmafia14.itemAmount)(item);
+      if (missing > 0) {
+        (0, import_kolmafia14.buy)(item, missing, args.demonprice);
+      }
+    };
+    for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
+      _loop2();
+    }
+  } catch (err) {
+    _iterator4.e(err);
+  } finally {
+    _iterator4.f();
+  }
+  return planned;
+}
+function resolveTargets(labyrinth, targets) {
+  var poiNames = _toConsumableArray8(
+    new Set(
+      _toConsumableArray8(labyrinth.rooms.values()).filter((room) => room.poiType !== GUARD_TOWER).map((room) => labyrinth.poiName(room))
+    )
+  ).filter((poi) => poi !== "");
+  var wanted = [];
+  var _iterator5 = _createForOfIteratorHelper9(
+    targets
+  ), _step5;
+  try {
+    var _loop3 = function _loop32() {
+      var target = _step5.value;
+      var search = ` ${target.toLowerCase().trim()} `;
+      var matches = poiNames.filter(
+        (poi) => ` ${poi.toLowerCase()} `.includes(search)
+      );
+      if (matches.length === 1) {
+        wanted.push(matches[0]);
+        return 1;
+      }
+      if (matches.length === 0) {
+        (0, import_kolmafia14.print)(`Don't know the POI: ${target}`, "red");
+      } else {
+        (0, import_kolmafia14.print)(`'${target}' matches too many POIs: ${matches.join(", ")}`, "red");
+      }
+    };
+    for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
+      if (_loop3()) continue;
+    }
+  } catch (err) {
+    _iterator5.e(err);
+  } finally {
+    _iterator5.f();
+  }
+  if (wanted.length === targets.length) {
+    return wanted;
+  }
+  (0, import_kolmafia14.printHtml)(
+    `<font color="purple">Valid POIs are: ${poiNames.sort().map(
+      (s, ind) => `<font color="${ind % 2 === 0 ? "darkgreen" : "lightgreen"}">${s}</font>`
+    ).join(", ")}</font>`
+  );
+  return void 0;
+}
+function matchesElementArg(room) {
+  return args.element === void 0 || room.element === (args.element === "none" ? "" : args.element);
+}
+function visitPoi(labyrinth, room) {
+  var retried = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
+  var page = (0, import_kolmafia14.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+  var used = false;
+  if ((0, import_kolmafia14.handlingChoice)()) {
+    if (labyrinth.poiName(room) !== "A Sober Demon" || shouldFeedDemon(labyrinth, page, room)) {
+      if (!(0, import_kolmafia14.handlingChoice)()) {
+        (0, import_kolmafia14.visitUrl)(`crimbo26.php?action=poi&pos=${room.pos}`, false);
+      }
+      (0, import_kolmafia14.runChoice)(1);
+      used = true;
+    }
+  } else {
+    var requires = page.match(/\((requires (\d+) [a-zA-Z ]+)\)/);
+    if (requires) {
+      var firstFailure = !labyrinth.pileResist.has(room.pos);
+      labyrinth.pileResist.set(room.pos, parseInt(requires[2]));
+      if (firstFailure) {
+        (0, import_kolmafia14.visitUrl)("crimbo26.php?action=leave", false);
+        return false;
+      }
+    } else if ((0, import_kolmafia14.myAdventures)() > 0 && !retried) {
+      return visitPoi(labyrinth, room, true);
+    }
+    (0, import_kolmafia14.printHtml)(
+      highlightResistances(describeNoChoice(labyrinth, room, requires))
+    );
+  }
+  (0, import_kolmafia14.visitUrl)("crimbo26.php?action=leave", false);
+  return used;
+}
+function describeNoChoice(labyrinth, room, requires) {
+  var name = labyrinth.poiName(room).replace(/^(A|An|The) /, "");
+  if (requires) {
+    return `The <font color="${ELEMENT_COLORS[room.element]}">${name}</font> at ${room.pos} ${requires[1]}`;
+  }
+  if ((0, import_kolmafia14.myAdventures)() <= 0) {
+    return `${name} has no choice at ${room.pos}, <font color="red">NOTE: You're out of adventures.</font>`;
+  }
+  return `No choice at ${room.pos}? You likely failed a ${room.element} resistance test.`;
+}
+function highlightResistances(text) {
+  var _loop4 = function _loop42() {
+    var _Object$entries$_i = _slicedToArray4(_Object$entries[_i3], 2), element = _Object$entries$_i[0], color = _Object$entries$_i[1];
+    text = text.replace(
+      new RegExp(`(\\d+ )?${element} resistance`, "g"),
+      (match) => `<font color="${color}">${match}</font> (You have ${(0, import_kolmafia14.numericModifier)(`${element} Resistance`)})`
+    );
+  };
+  for (var _i3 = 0, _Object$entries = Object.entries(ELEMENT_COLORS); _i3 < _Object$entries.length; _i3++) {
+    _loop4();
+  }
+  return text;
+}
+function shouldFeedDemon(labyrinth, page, room) {
+  var match = page.match(/descitem\((\d+)\)/);
+  if (!match) {
+    (0, import_kolmafia14.print)(`Couldn't figure out what the demon at ${room.pos} wants`, "red");
+    return false;
+  }
+  labyrinth.demonDrinks.set(room.pos, match[1]);
+  return shouldFeedItem((0, import_kolmafia14.descToItem)(match[1]));
+}
+function shouldFeedItem(item) {
+  if (import_kolmafia14.sessionStorage.getItem("checkedMall") !== "true") {
+    import_kolmafia14.sessionStorage.setItem("checkedMall", "true");
+    (0, import_kolmafia14.cliExecute)("mallcheck");
+    var totalAge = () => import_kolmafia14.Item.all().filter((i) => i.tradeable).slice(0, 50).map((i) => Math.min(2, (0, import_kolmafia14.historicalAge)(i))).reduce((l, r) => l + r, 0);
+    if (totalAge() > 25) {
+      (0, import_kolmafia14.mallPrices)("allitems");
+    }
+  }
+  if ((0, import_kolmafia14.historicalPrice)(item) > args.demonprice) {
+    (0, import_kolmafia14.print)(
+      `Demon wants ${item} but that's ${(0, import_kolmafia14.historicalPrice)(item)} meat, skipping`,
+      "gray"
+    );
+    return false;
+  }
+  if ((0, import_kolmafia14.itemAmount)(item) === 0) {
+    if (!args.buy) {
+      (0, import_kolmafia14.print)(`Demon wants ${item} but you don't have any, skipping...`, "gray");
+    }
+    return false;
+  }
+  return true;
+}
+
+// src/gamedata/labyrinth.ts
+var import_kolmafia15 = require("kolmafia");
+function _slicedToArray5(r, e) {
+  return _iterableToArrayLimit5(r, e) || _unsupportedIterableToArray12(r, e) || _nonIterableRest5();
+}
+function _nonIterableRest5() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArrayLimit5(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
+  if (null != t) {
+    var e, n, i, a, o = [], u = true, f = false;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        u = false;
+      } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = true) ;
+    } catch (r2) {
+      f = true, n = r2;
+    } finally {
+      try {
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
+      } finally {
+        if (f) throw n;
+      }
+    }
+    return o;
+  }
+}
+function _toConsumableArray9(r) {
+  var a = _iterableToArray9(r);
+  return a === r ? _arrayLikeToArray12(r) : a || _unsupportedIterableToArray12(r) || _nonIterableSpread9();
+}
+function _nonIterableSpread9() {
+  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _iterableToArray9(r) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done; ) o.push(t.value);
+    return o;
+  }
+}
+function _createForOfIteratorHelper10(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray12(r)) || t && r && "number" == typeof r.length) {
+      e && (r = e);
+      var _n = 0, F = function F2() {
+      };
+      return { s: F, n: function n() {
+        return _n >= r.length ? { done: true } : { done: false, value: r[_n++] };
+      }, e: function e2(r2) {
+        throw r2;
+      }, f: F };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  var o, a = true, i = false;
+  return { s: function s() {
+    e = e.call(r);
+  }, n: function n() {
+    var r2 = e.next();
+    return a = r2.done, r2;
+  }, e: function e2(r2) {
+    i = true, o = r2;
+  }, f: function f() {
+    try {
+      if (!a) {
+        var r2 = e.return;
+        if (null != r2 && (r2 = r2.call(e), Object(r2) !== r2)) throw TypeError("iterator result is not an object");
+      }
+    } finally {
+      if (i) throw o;
+    }
+  } };
+}
+function _unsupportedIterableToArray12(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray12(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray12(r, a) : void 0;
+  }
+}
+function _arrayLikeToArray12(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -5666,8 +5824,8 @@ var Labyrinth = /* @__PURE__ */ (function() {
     this.loadFiles();
     this.fetchUpdates();
   } }, { key: "loadFiles", value: function loadFiles() {
-    var _iterator = _createForOfIteratorHelper9(
-      (0, import_kolmafia14.fileToBuffer)(ROOMS_FILE).split("\n")
+    var _iterator = _createForOfIteratorHelper10(
+      (0, import_kolmafia15.fileToBuffer)(ROOMS_FILE).split("\n")
     ), _step;
     try {
       for (_iterator.s(); !(_step = _iterator.n()).done; ) {
@@ -5683,7 +5841,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     } finally {
       _iterator.f();
     }
-    var state = (0, import_kolmafia14.fileToBuffer)(STATE_FILE);
+    var state = (0, import_kolmafia15.fileToBuffer)(STATE_FILE);
     if (state !== "") {
       var json = JSON.parse(state);
       this.seq = json.seq;
@@ -5693,7 +5851,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     var more = true;
     while (more) {
       var json = JSON.parse(
-        (0, import_kolmafia14.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}&mine=1`, false)
+        (0, import_kolmafia15.visitUrl)(`crimbo26.php?action=updates&since=${this.seq}&mine=1`, false)
       );
       var newLines = "";
       for (var _i = 0, _arr = json.rooms; _i < _arr.length; _i++) {
@@ -5702,20 +5860,20 @@ var Labyrinth = /* @__PURE__ */ (function() {
         newLines += `${JSON.stringify(raw)}
 `;
       }
-      (0, import_kolmafia14.appendBufferToFile)(newLines, ROOMS_FILE);
+      (0, import_kolmafia15.appendBufferToFile)(newLines, ROOMS_FILE);
       Object.assign(this.protos, json.protos);
       this.seq = json.seq;
       this.towers = json.towers ?? this.towers;
       this.used = json.spent ? new Set(json.spent) : this.used;
       more = json.more;
-      (0, import_kolmafia14.bufferToFile)(
+      (0, import_kolmafia15.bufferToFile)(
         JSON.stringify({ seq: this.seq, protos: this.protos }),
         STATE_FILE
       );
     }
   } }, { key: "loadPileResist", value: function loadPileResist() {
-    var _iterator2 = _createForOfIteratorHelper9(
-      (0, import_kolmafia14.getProperty)(PILE_RESIST_PREF).split(",")
+    var _iterator2 = _createForOfIteratorHelper10(
+      (0, import_kolmafia15.getProperty)(PILE_RESIST_PREF).split(",")
     ), _step2;
     try {
       for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
@@ -5731,7 +5889,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     } finally {
       _iterator2.f();
     }
-    var unknownPiles = _toConsumableArray8(this.rooms.values()).filter(
+    var unknownPiles = _toConsumableArray9(this.rooms.values()).filter(
       (room2) => this.isUnknownPile(room2) && !this.isUsed(room2) && !this.isLocked(room2)
     );
     if (!args.nofetch && unknownPiles.length > 2) {
@@ -5740,11 +5898,11 @@ var Labyrinth = /* @__PURE__ */ (function() {
   } }, { key: "loadSharedPileResist", value: function loadSharedPileResist() {
     var piles;
     try {
-      piles = JSON.parse((0, import_kolmafia14.visitUrl)(PILE_RESIST_URL, false)).piles;
+      piles = JSON.parse((0, import_kolmafia15.visitUrl)(PILE_RESIST_URL, false)).piles;
     } catch (_unused) {
       return;
     }
-    var _iterator3 = _createForOfIteratorHelper9(
+    var _iterator3 = _createForOfIteratorHelper10(
       piles
     ), _step3;
     try {
@@ -5761,8 +5919,8 @@ var Labyrinth = /* @__PURE__ */ (function() {
       _iterator3.f();
     }
   } }, { key: "loadDemonDrinks", value: function loadDemonDrinks() {
-    var _iterator4 = _createForOfIteratorHelper9(
-      (0, import_kolmafia14.getProperty)(DEMON_DRINKS_PREF).split(",")
+    var _iterator4 = _createForOfIteratorHelper10(
+      (0, import_kolmafia15.getProperty)(DEMON_DRINKS_PREF).split(",")
     ), _step4;
     try {
       for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
@@ -5783,11 +5941,11 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     var demons;
     try {
-      demons = JSON.parse((0, import_kolmafia14.visitUrl)(DEMON_DRINKS_URL, false)).demons;
+      demons = JSON.parse((0, import_kolmafia15.visitUrl)(DEMON_DRINKS_URL, false)).demons;
     } catch (_unused2) {
       return;
     }
-    var _iterator5 = _createForOfIteratorHelper9(
+    var _iterator5 = _createForOfIteratorHelper10(
       demons
     ), _step5;
     try {
@@ -5804,9 +5962,9 @@ var Labyrinth = /* @__PURE__ */ (function() {
       _iterator5.f();
     }
   } }, { key: "saveDemonDrinks", value: function saveDemonDrinks() {
-    (0, import_kolmafia14.setProperty)(
+    (0, import_kolmafia15.setProperty)(
       DEMON_DRINKS_PREF,
-      _toConsumableArray8(this.demonDrinks).map((_ref) => {
+      _toConsumableArray9(this.demonDrinks).map((_ref) => {
         var _ref2 = _slicedToArray5(_ref, 2), pos = _ref2[0], descid = _ref2[1];
         return `${pos.replace(",", ":")}:${descid}`;
       }).join(",")
@@ -5814,9 +5972,9 @@ var Labyrinth = /* @__PURE__ */ (function() {
   } }, {
     key: "savePileResist",
     value: function savePileResist() {
-      (0, import_kolmafia14.setProperty)(
+      (0, import_kolmafia15.setProperty)(
         PILE_RESIST_PREF,
-        _toConsumableArray8(this.pileResist).map((_ref3) => {
+        _toConsumableArray9(this.pileResist).map((_ref3) => {
           var _ref4 = _slicedToArray5(_ref3, 2), pos = _ref4[0], resist = _ref4[1];
           return `${pos.replace(",", ":")}:${resist}`;
         }).join(",")
@@ -5824,7 +5982,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     // Furthest out first, for the highest rewards
   }, { key: "sortedRooms", value: function sortedRooms() {
-    var rooms = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : _toConsumableArray8(this.rooms.values());
+    var rooms = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : _toConsumableArray9(this.rooms.values());
     return rooms.sort(
       (a, b) => (
         // Unknown piles are prioritized as they're probably "larger"
@@ -5859,7 +6017,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     return this.used.has(room.id);
   } }, { key: "findZones", value: function findZones(search) {
     search = search.toLowerCase();
-    var rooms = _toConsumableArray8(this.rooms.values());
+    var rooms = _toConsumableArray9(this.rooms.values());
     var posSearch = rooms.filter((room) => room.pos === search);
     if (posSearch.length) {
       return posSearch;
@@ -5871,7 +6029,7 @@ var Labyrinth = /* @__PURE__ */ (function() {
     }
     var matches = rooms.filter((room) => {
       var letters = room.code.split("");
-      var _iterator6 = _createForOfIteratorHelper9(
+      var _iterator6 = _createForOfIteratorHelper10(
         search.split("")
       ), _step6;
       try {
@@ -5916,6 +6074,8 @@ function main() {
     dumpRooms(labyrinth);
   } else if (args.zone) {
     printZones(labyrinth, args.zone);
+  } else if (args.stomach !== void 0 || args.liver !== void 0) {
+    consumeElves();
   } else if (args.farm) {
     farmZone(labyrinth, args.farm);
   } else {
