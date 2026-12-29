@@ -10,12 +10,13 @@ import {
   myInebriety,
   myMeat,
   print,
+  printHtml,
   refreshStatus,
   runChoice,
   sessionStorage,
   visitUrl,
 } from "kolmafia";
-import { $effect, $skill } from "libram";
+import { $effect, $skill, sum } from "libram";
 
 import { args } from "../args";
 import { reachedTurnLimit } from "../turns";
@@ -134,8 +135,19 @@ export function consumeElves() {
     }
   }
 
-  print(
-    `Done consuming elves. You have ${myFullness()} / ${fullnessLimit()} stomach, ${myInebriety()} / ${inebrietyLimit()} drunk`,
-    "blue",
+  const items = [...new Map(elves.map((elf) => [elf.name, elf])).values()];
+  const foods = items.filter((elf) => elf.full);
+  const drinks = items.filter((elf) => elf.drunk);
+  const uneaten = foods.filter((elf) => !consumed.has(elf.name));
+  const undrunk = drinks.filter((elf) => !consumed.has(elf.name));
+  const fullLeft = sum(uneaten, (elf) => elf.full ?? 0);
+  const drunkLeft = sum(undrunk, (elf) => elf.drunk ?? 0);
+
+  printHtml(`<font color="blue">Done consuming elves.</font>`);
+  printHtml(
+    `<font color="blue">You've eaten <font color="purple">${foods.length - uneaten.length} / ${foods.length}</font> foods, the remaining foods need <font color="purple">${fullLeft}</font> stomach total. You have <font color="purple">${myFullness()} / ${fullnessLimit()}</font> stomach.</font>`,
+  );
+  printHtml(
+    `<font color="blue">You've drunk <font color="purple">${drinks.length - undrunk.length} / ${drinks.length}</font> boozes, the remaining boozes need <font color="purple">${drunkLeft}</font> liver total. You have <font color="purple">${myInebriety()} / ${inebrietyLimit()}</font> liver.</font>`,
   );
 }
