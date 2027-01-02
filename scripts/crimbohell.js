@@ -3931,7 +3931,7 @@ function getConsumed() {
   var page = (0, import_kolmafia9.visitUrl)("showconsumption.php");
   return new Set(
     _toConsumableArray6(page.matchAll(/descitem\([^)]*\);?['"]>(.*?)<\/a>/g)).map(
-      (match) => match[1]
+      (match) => match[1].trim()
     )
   );
 }
@@ -4007,9 +4007,19 @@ function consumeElves() {
   } finally {
     _iterator.f();
   }
-  (0, import_kolmafia9.print)(
-    `Done consuming elves. You have ${(0, import_kolmafia9.myFullness)()} / ${(0, import_kolmafia9.fullnessLimit)()} stomach, ${(0, import_kolmafia9.myInebriety)()} / ${(0, import_kolmafia9.inebrietyLimit)()} drunk`,
-    "blue"
+  var items = _toConsumableArray6(new Map(elves.map((elf2) => [elf2.name, elf2])).values());
+  var foods = items.filter((elf2) => elf2.full);
+  var drinks = items.filter((elf2) => elf2.drunk);
+  var uneaten = foods.filter((elf2) => !consumed.has(elf2.name));
+  var undrunk = drinks.filter((elf2) => !consumed.has(elf2.name));
+  var fullLeft = sum(uneaten, (elf2) => elf2.full ?? 0);
+  var drunkLeft = sum(undrunk, (elf2) => elf2.drunk ?? 0);
+  (0, import_kolmafia9.printHtml)(`<font color="blue">Done consuming elves.</font>`);
+  (0, import_kolmafia9.printHtml)(
+    `<font color="blue">You've eaten <font color="purple">${foods.length - uneaten.length} / ${foods.length}</font> foods, the remaining foods need <font color="purple">${fullLeft}</font> stomach total. You have <font color="purple">${(0, import_kolmafia9.myFullness)()} / ${(0, import_kolmafia9.fullnessLimit)()}</font> stomach.</font>`
+  );
+  (0, import_kolmafia9.printHtml)(
+    `<font color="blue">You've drunk <font color="purple">${drinks.length - undrunk.length} / ${drinks.length}</font> boozes, the remaining boozes need <font color="purple">${drunkLeft}</font> liver total. You have <font color="purple">${(0, import_kolmafia9.myInebriety)()} / ${(0, import_kolmafia9.inebrietyLimit)()}</font> liver.</font>`
   );
 }
 
