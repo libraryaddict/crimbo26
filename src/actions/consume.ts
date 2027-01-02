@@ -36,7 +36,7 @@ function getConsumed(): Set<string> {
 
   return new Set(
     [...page.matchAll(/descitem\([^)]*\);?['"]>(.*?)<\/a>/g)].map(
-      (match) => match[1],
+      (match) => match[1].trim(),
     ),
   );
 }
